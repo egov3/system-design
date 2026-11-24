@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { Button } from "~baseComponents";
+import { Button, Checkbox } from "~baseComponents";
 
 import { Dialog } from "../../baseComponents/Dialog";
 
@@ -31,6 +31,27 @@ const DialogWithState: React.FC<DialogProps> = (args) => {
         />
       )}
     </>
+  );
+};
+
+const CheckboxList = () => {
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {["Повышенная температура", "Боли", "Затруднение дыхания"].map(
+        (label) => (
+          <Checkbox
+            key={label}
+            label={label}
+            checked={Boolean(checked[label])}
+            setChecked={(value) =>
+              setChecked((prev) => ({ ...prev, [label]: value }))
+            }
+          />
+        ),
+      )}
+    </div>
   );
 };
 
@@ -77,3 +98,47 @@ export default meta;
 type Story = StoryObj<typeof Dialog>;
 
 export const Default: Story = {};
+
+export const WithStep: Story = {
+  args: {
+    header: {
+      stepText: "Раздел 1 из 1",
+      title: "Dialog Header",
+    },
+  },
+};
+
+export const WithoutFooter: Story = {
+  args: {
+    additionalButton: undefined,
+    footerButtons: undefined,
+  },
+};
+
+export const LongTitle: Story = {
+  args: {
+    header: {
+      stepText: "Раздел 1 из 1",
+      title:
+        "Dialog header can wrap onto multiple lines and is displayed in full",
+    },
+  },
+};
+
+export const WithScrollableContent: Story = {
+  args: {
+    isDividerTop: true,
+    isDividerBottom: true,
+    header: {
+      title: "Что вас беспокоит?",
+    },
+    children: <CheckboxList />,
+    isContentScroll: true,
+  },
+};
+
+export const WithOutOverlay: Story = {
+  args: {
+    isWithOverlay: false,
+  },
+};
