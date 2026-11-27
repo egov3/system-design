@@ -79,8 +79,10 @@ export type {
 } from "./Services/PrecheckList";
 export { PrecheckList } from "./Services/PrecheckList";
 export type {
+  IS022OfferTableLesson,
   IS022OfferTableProps,
   IS022OfferTableVacancy,
+  TS022OfferTableType,
 } from "./Services/S022/S022OfferTable";
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
