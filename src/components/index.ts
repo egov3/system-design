@@ -70,6 +70,12 @@ export type {
   IS022OfferTableVacancy,
 } from "./Services/S022/S022OfferTable";
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
+export type {
+  IPrecheckListItem,
+  IPrecheckListProps,
+  TPrecheckStatus,
+} from "./Services/PrecheckList";
+export { PrecheckList } from "./Services/PrecheckList";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
 export { SelectFieldModal } from "./Services/SelectFieldModal";
 export { ServiceCardComponent } from "./Services/ServiceCardComponent";
