@@ -1,7 +1,6 @@
 import type { ILangProps } from "~interfaces/common";
 
-import { Label } from "~baseComponents";
-
+import { Label } from "../../../baseComponents/Label";
 import {
   type IHelpQuestionAnswerProps,
   HelpQuestionAnswer,
