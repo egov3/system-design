@@ -18,6 +18,7 @@ const ALL_STATES: TStatusStepState[] = [
   "current",
   "pending",
   "error",
+  "default",
 ];
 
 const DEFAULT_ICON_BY_STATE: Record<TStatusStepState, string> = {
@@ -25,7 +26,7 @@ const DEFAULT_ICON_BY_STATE: Record<TStatusStepState, string> = {
   current: "HourglassIcon",
   pending: "HourglassIcon",
   error: "CheckIcon",
-  default: "default",
+  default: "EditNoteIcon",
 };
 
 const stepsForAllStates = (variant?: IStatusStepItem["variant"]) =>
@@ -168,7 +169,7 @@ describe("StatusStepper", () => {
         aria-label="Статус заявки"
         className="customClass"
         steps={[{ id: "sent", title: "Запрос отправлен", state: "completed" }]}
-        isPresale={false}
+        isPresale={true}
       />,
     );
 
