@@ -85,14 +85,14 @@
   color: var(--text-accent);
 }
 
-.btn-text.btn--mini,
-.btn-text.btn--small,
-.btn-text.btn--medium,
-.btn-text.btn--large,
-.btn-text--disabled.btn--mini,
-.btn-text--disabled.btn--small,
-.btn-text--disabled.btn--medium,
-.btn-text--disabled.btn--large {
+.btn-text.btn--mini:not(.btn--mini--icon),
+.btn-text.btn--small:not(.btn--small--icon),
+.btn-text.btn--medium:not(.btn--medium--icon),
+.btn-text.btn--large:not(.btn--large--icon),
+.btn-text--disabled.btn--mini:not(.btn--mini--icon),
+.btn-text--disabled.btn--small:not(.btn--small--icon),
+.btn-text--disabled.btn--medium:not(.btn--medium--icon),
+.btn-text--disabled.btn--large:not(.btn--large--icon) {
   padding-left: 0;
   padding-right: 0;
 }
