@@ -44,15 +44,3 @@ export const Default: Story = {
     );
   },
 };
-
-export const Opened: Story = {
-  args: { openQuestionId: HELP_POPULAR_QUESTIONS[0].id },
-};
-
-export const OpenedKk: Story = {
-  args: {
-    lang: "kk",
-    title: "Танымал сұрақтар",
-    openQuestionId: HELP_POPULAR_QUESTIONS[0].id,
-  },
-};
