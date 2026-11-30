@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { Dialog } from "src/baseComponents/Dialog";
+import { Dialog } from "../../baseComponents/Dialog";
 
 const meta: Meta<typeof Dialog> = {
   title: "BaseComponents/Dialog",

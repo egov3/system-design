@@ -1,4 +1,4 @@
-import React, { type Dispatch } from "react";
+import type React from "react";
 
 import { CloseIcon } from "@egov3/graphics/General/Close";
 
@@ -21,8 +21,7 @@ export interface IDialogHeader {
 }
 
 export interface IDialogProps extends ILangProps {
-  isOpen?: boolean;
-  setIsOpen?: Dispatch<React.SetStateAction<boolean>>;
+  onClose?: () => void;
   header?: IDialogHeader;
   size?: TDialogSize;
   isDividerTop?: boolean;
@@ -44,8 +43,7 @@ const PlainWrapper = (
 
 export const Dialog = ({
   lang,
-  isOpen,
-  setIsOpen,
+  onClose,
   header,
   size = "S",
   isDividerTop = false,
@@ -98,11 +96,7 @@ export const Dialog = ({
                 aria-label={i18n.Common.CloseBtn[lang]}
                 className={styles.closeButton}
                 data-testid="DialogHeaderBtn_CLOSE"
-                onClick={() => {
-                  if (setIsOpen) {
-                    setIsOpen(!isOpen);
-                  }
-                }}
+                onClick={onClose}
               >
                 <CloseIcon data-testid="DialogClose_ICON" />
               </Button>
