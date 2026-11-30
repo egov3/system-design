@@ -37,10 +37,8 @@ export const Default: Story = {
       <HelpPopularQuestions
         {...args}
         openQuestionId={openQuestionId}
-        onToggle={(questionId) => {
-          updateArgs({
-            openQuestionId: openQuestionId === questionId ? null : questionId,
-          });
+        onToggle={(id) => {
+          updateArgs({ openQuestionId: openQuestionId === id ? null : id });
         }}
       />
     );
