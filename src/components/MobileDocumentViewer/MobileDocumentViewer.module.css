@@ -17,6 +17,7 @@
 }
 
 .title {
+  margin: 0;
   overflow: hidden;
   text-align: center;
   text-overflow: ellipsis;
@@ -27,7 +28,6 @@
   flex: 1;
   overflow: auto;
   padding: 20px 0;
-  -webkit-overflow-scrolling: touch;
 }
 
 .loading {

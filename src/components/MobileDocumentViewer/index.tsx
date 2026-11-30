@@ -11,9 +11,8 @@ import styles from "./MobileDocumentViewer.module.css";
 export interface IMobileDocumentViewerProps {
   title: string;
   backLabel: string;
-  shareLabel?: string;
   onBack: () => void;
-  onShare?: () => void;
+  share?: { label: string; onClick: () => void };
   isLoading: boolean;
   children: ReactNode;
 }
@@ -21,9 +20,8 @@ export interface IMobileDocumentViewerProps {
 export const MobileDocumentViewer = ({
   title,
   backLabel,
-  shareLabel,
   onBack,
-  onShare,
+  share,
   isLoading,
   children,
 }: IMobileDocumentViewerProps) => (
@@ -40,18 +38,18 @@ export const MobileDocumentViewer = ({
         <ChevronLeftIcon aria-hidden="true" width={24} height={24} />
       </Button>
       <Typography
-        tag="span"
+        tag="h1"
         fontClass="subtitles2"
         className={styles.title}
         data-testid="MobileDocumentViewer_TITLE"
       >
         {title}
       </Typography>
-      {onShare && shareLabel && (
+      {share && (
         <Button
-          aria-label={shareLabel}
+          aria-label={share.label}
           data-testid="MobileDocumentViewer_SHARE_BTN"
-          onClick={onShare}
+          onClick={share.onClick}
           isIcon
           size="large"
           variant="text"

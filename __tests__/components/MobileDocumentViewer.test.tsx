@@ -1,41 +1,37 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { MobileDocumentViewer } from "../../src/components/MobileDocumentViewer";
+import { MobileDocumentViewer } from "~components";
 
 describe("MobileDocumentViewer", () => {
-  it("(1) Should show document actions and loading state", () => {
-    const onBack = jest.fn();
-    const onShare = jest.fn();
-    const props = {
-      title: "Документ заявки №101000000004945",
-      backLabel: "Вернуться",
-      shareLabel: "Поделиться",
-      onBack,
-      onShare,
-      isLoading: false,
-      children: <div data-testid="Document_CONTENT">PDF</div>,
-    };
-    const { rerender } = render(<MobileDocumentViewer {...props} />);
+  const props = {
+    title: "Документ заявки №101000000004945",
+    backLabel: "Вернуться",
+    onBack: jest.fn(),
+    isLoading: false,
+    children: <div data-testid="Document_CONTENT">PDF</div>,
+  };
 
-    expect(
-      screen.getByTestId("MobileDocumentViewer_HEADER"),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId("MobileDocumentViewer_BODY")).toBeInTheDocument();
-    expect(screen.queryByRole("main")).not.toBeInTheDocument();
-    expect(screen.getByTestId("MobileDocumentViewer_TITLE")).toHaveTextContent(
-      props.title,
-    );
+  it("(1) Should render the document and a semantic title", () => {
+    render(<MobileDocumentViewer {...props} />);
+    expect(screen.getByRole("heading")).toHaveTextContent(props.title);
     expect(screen.getByTestId("Document_CONTENT")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: props.backLabel }));
-    fireEvent.click(screen.getByRole("button", { name: props.shareLabel }));
-    expect(onBack).toHaveBeenCalledTimes(1);
-    expect(onShare).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("MobileDocumentViewer_SHARE_BTN")).toBeNull();
+  });
 
-    rerender(<MobileDocumentViewer {...props} isLoading onShare={undefined} />);
+  it("(2) Should call the back and share actions", () => {
+    const share = { label: "Поделиться", onClick: jest.fn() };
+    render(<MobileDocumentViewer {...props} share={share} />);
+    fireEvent.click(screen.getByRole("button", { name: props.backLabel }));
+    fireEvent.click(screen.getByRole("button", { name: share.label }));
+    expect(props.onBack).toHaveBeenCalledTimes(1);
+    expect(share.onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("(3) Should show the loader instead of the document", () => {
+    render(<MobileDocumentViewer {...props} isLoading />);
     expect(
       screen.getByTestId("MobileDocumentViewer_LOADING"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("Document_CONTENT")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: props.shareLabel })).toBeNull();
+    expect(screen.queryByTestId("Document_CONTENT")).toBeNull();
   });
 });

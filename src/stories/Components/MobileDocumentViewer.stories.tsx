@@ -1,12 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
+import { fn } from "storybook/test";
+
 import { MobileDocumentViewer } from "~components";
-
-import styles from "./MobileDocumentViewer.stories.module.css";
-
-const documentPage = (
-  <div className={styles.documentPage}>Содержимое документа</div>
-);
 
 const meta: Meta<typeof MobileDocumentViewer> = {
   title: "Components/MobileDocumentViewer",
@@ -16,11 +12,22 @@ const meta: Meta<typeof MobileDocumentViewer> = {
   args: {
     title: "Документ заявки №101000000004945",
     backLabel: "Вернуться",
-    shareLabel: "Поделиться",
-    onBack: () => {},
-    onShare: () => {},
+    onBack: fn(),
+    share: { label: "Поделиться", onClick: fn() },
     isLoading: false,
-    children: documentPage,
+    children: (
+      <div
+        style={{
+          maxWidth: 595,
+          minHeight: 840,
+          margin: "auto",
+          padding: 32,
+          background: "white",
+        }}
+      >
+        Содержимое документа
+      </div>
+    ),
   },
 };
 
@@ -29,6 +36,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-export const Loading: Story = {
-  args: { isLoading: true },
-};
+export const Loading: Story = { args: { isLoading: true } };
+
+export const WithoutShare: Story = { args: { share: undefined } };
