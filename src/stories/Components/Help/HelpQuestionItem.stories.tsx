@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
 import { HelpQuestionAnswer, HelpQuestionItem } from "~components";
@@ -48,14 +48,14 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => {
-    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [{ isOpen }, updateArgs] = useArgs();
 
     return (
       <HelpQuestionItem
         {...args}
         isOpen={isOpen}
         onToggle={() => {
-          setIsOpen(!isOpen);
+          updateArgs({ isOpen: !isOpen });
         }}
       />
     );
