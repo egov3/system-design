@@ -15,4 +15,8 @@ export const HELP_POPULAR_QUESTIONS = {
     },
     { id: "question-2", title: "Как изменить номер телефона?", answer: null },
   ],
+  TABS: [
+    { key: "category-1", text: "Документы" },
+    { key: "category-2", text: "Профиль" },
+  ],
 };

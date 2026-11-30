@@ -39,3 +39,22 @@ export const Default: Story = {
     );
   },
 };
+
+export const WithTabs: Story = {
+  render: (args) => {
+    const [activeTab, setActiveTab] = useState(
+      HELP_POPULAR_QUESTIONS.TABS[0].key,
+    );
+
+    return (
+      <HelpPopularQuestions
+        {...args}
+        tabs={{
+          items: HELP_POPULAR_QUESTIONS.TABS,
+          activeTab,
+          onChange: setActiveTab,
+        }}
+      />
+    );
+  },
+};

@@ -22,4 +22,27 @@ describe("HelpPopularQuestions", () => {
 
     expect(onToggle).toHaveBeenCalledWith(question.id);
   });
+
+  it("(4) Should call tabs onChange with the clicked tab key", () => {
+    const onChange = jest.fn();
+    render(
+      <HelpPopularQuestions
+        lang="kk"
+        title={HELP_POPULAR_QUESTIONS.TITLE}
+        questions={HELP_POPULAR_QUESTIONS.ITEMS}
+        openQuestionId={null}
+        onToggle={jest.fn()}
+        tabs={{
+          items: HELP_POPULAR_QUESTIONS.TABS,
+          activeTab: HELP_POPULAR_QUESTIONS.TABS[0].key,
+          onChange,
+        }}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: HELP_POPULAR_QUESTIONS.TABS[1].text }),
+    );
+
+    expect(onChange).toHaveBeenCalledWith(HELP_POPULAR_QUESTIONS.TABS[1].key);
+  });
 });
