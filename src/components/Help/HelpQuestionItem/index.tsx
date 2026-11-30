@@ -3,8 +3,7 @@ import type { ReactNode } from "react";
 import { AddIcon } from "@egov3/graphics/General/Add";
 import { ReduceIcon } from "@egov3/graphics/General/Reduce";
 
-import { Typography } from "~baseComponents";
-
+import { Typography } from "../../../baseComponents/Typography";
 import styles from "./HelpQuestionItem.module.css";
 
 export interface IHelpQuestionItemProps {
