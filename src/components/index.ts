@@ -85,7 +85,10 @@ export type { IStepsLabelProps } from "./Services/StepsLabel";
 export { StepsLabel } from "./Services/StepsLabel";
 export type { IUsefulServiceCardProps } from "./Services/UsefulServiceCard";
 export { UsefulServiceCard } from "./Services/UsefulServiceCard";
-export type { IYesNoQuestionProps } from "./Services/YesNoQuestion";
+export type {
+  IYesNoQuestionProps,
+  TYesNoAnswer,
+} from "./Services/YesNoQuestion";
 export { YesNoQuestion } from "./Services/YesNoQuestion";
 export type { IScreenMessageProps } from "./ScreenMessage";
 export { ScreenMessage } from "./ScreenMessage";

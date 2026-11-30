@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { YesNoQuestion } from "~components";
+import { type TYesNoAnswer, YesNoQuestion } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
 
@@ -17,26 +17,26 @@ const meta = {
   argTypes: {
     lang: { control: "select", options: ["ru", "kk", "en"] },
     answer: { table: { disable: true } },
-    setAnswer: { table: { disable: true } },
+    onChange: { table: { disable: true } },
   },
   args: {
     lang: "ru",
     name: "unsubscribe",
     question: "У вас имеется активная подписка. Желаете отписаться?",
-    answer: "",
-    setAnswer: fn(),
+    answer: null,
+    onChange: fn(),
   },
   render: (args) => {
-    const [answer, setAnswer] = useState<string>("");
+    const [answer, setAnswer] = useState<TYesNoAnswer | null>(null);
 
     return (
       <CardWrapperItem>
         <YesNoQuestion
           {...args}
           answer={answer}
-          setAnswer={(value) => {
+          onChange={(value) => {
             setAnswer(value);
-            args.setAnswer(value);
+            args.onChange(value);
           }}
         />
       </CardWrapperItem>

@@ -1,6 +1,5 @@
-span.title {
+h3.title {
   display: inline-block;
   margin-bottom: 16px;
   color: var(--surface-accent);
-  line-height: 20px;
 }

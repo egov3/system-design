@@ -5,25 +5,29 @@ import { i18n } from "~constants/i18n";
 
 const langDic = i18n.YesNoQuestion;
 const question = "У вас имеется активная подписка. Желаете отписаться?";
-
 describe("YesNoQuestion", () => {
-  it("(1) Should render the question with the selected answer and pass the new answer", () => {
-    const setAnswer = jest.fn();
-    render(
+  it("(1) Should render without a selected answer and handles both answers", () => {
+    const onChange = jest.fn();
+    const component = (answer: "yes" | "no" | null) => (
       <YesNoQuestion
         lang="ru"
         name="unsubscribe"
         question={question}
-        answer="no"
-        setAnswer={setAnswer}
-      />,
+        answer={answer}
+        onChange={onChange}
+      />
     );
-
+    const { rerender } = render(component(null));
+    const yes = screen.getByRole("radio", { name: langDic.yes.ru });
+    const no = screen.getByRole("radio", { name: langDic.no.ru });
     expect(screen.getByTestId("StepsLabel_TITLE")).toHaveTextContent(question);
-    expect(screen.getByRole("group", { name: question })).toBeInTheDocument();
-    expect(screen.getByRole("radio", { name: langDic.no.ru })).toBeChecked();
-    fireEvent.click(screen.getByRole("radio", { name: langDic.yes.ru }));
-
-    expect(setAnswer).toHaveBeenCalledWith("yes");
+    expect(yes).not.toBeChecked();
+    expect(no).not.toBeChecked();
+    fireEvent.click(yes);
+    expect(onChange).toHaveBeenCalledWith("yes");
+    rerender(component("yes"));
+    expect(yes).toBeChecked();
+    fireEvent.click(no);
+    expect(onChange).toHaveBeenLastCalledWith("no");
   });
 });

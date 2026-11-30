@@ -5,21 +5,21 @@ import { i18n } from "~constants/i18n";
 import { RadioGroup } from "../../../baseComponents/RadioGroup";
 import { StepsLabel } from "../StepsLabel";
 
+export type TYesNoAnswer = "yes" | "no";
+
 export interface IYesNoQuestionProps extends ILangProps {
   name: string;
   question: string;
-  answer: string;
-  setAnswer: (answer: string) => void;
+  answer: TYesNoAnswer | null;
+  onChange: (answer: TYesNoAnswer) => void;
 }
-
 const langDic = i18n.YesNoQuestion;
-
 export const YesNoQuestion = ({
   lang,
   name,
   question,
   answer,
-  setAnswer,
+  onChange,
 }: IYesNoQuestionProps) => (
   <div data-testid="YesNoQuestion_WRAPPER">
     <StepsLabel label={question} />
@@ -31,8 +31,10 @@ export const YesNoQuestion = ({
         { value: "yes", label: langDic.yes[lang] },
         { value: "no", label: langDic.no[lang] },
       ]}
-      selectedOption={answer}
-      setSelectedOption={setAnswer}
+      selectedOption={answer ?? ""}
+      setSelectedOption={(value) => {
+        onChange(value === "yes" ? "yes" : "no");
+      }}
     />
   </div>
 );
