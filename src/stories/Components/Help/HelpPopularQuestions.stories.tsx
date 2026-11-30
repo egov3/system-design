@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
 import { HelpPopularQuestions } from "~components";
@@ -31,14 +31,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => {
-    const [openQuestionId, setOpenQuestionId] = useState<string | null>(null);
+    const [{ openQuestionId }, updateArgs] = useArgs();
 
     return (
       <HelpPopularQuestions
         {...args}
         openQuestionId={openQuestionId}
         onToggle={(questionId) => {
-          setOpenQuestionId(openQuestionId === questionId ? null : questionId);
+          updateArgs({
+            openQuestionId: openQuestionId === questionId ? null : questionId,
+          });
         }}
       />
     );
