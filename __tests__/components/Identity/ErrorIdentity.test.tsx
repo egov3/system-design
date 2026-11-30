@@ -34,10 +34,10 @@ describe("ErrorIdentity component", () => {
     },
   );
 
-  it("(2) Should support an empty message and call onReturn on click", () => {
+  it("(2) Should omit an absent message and call onReturn on click", () => {
     render(<ErrorIdentity {...defaultProps} message={undefined} />);
 
-    expect(screen.getByTestId("ErrorIdentity_TEXT")).toBeEmptyDOMElement();
+    expect(screen.queryByTestId("ErrorIdentity_TEXT")).not.toBeInTheDocument();
     expect(defaultProps.onReturn).not.toHaveBeenCalled();
     fireEvent.click(screen.getByTestId("ErrorIdentityBtn_RETURN"));
     expect(defaultProps.onReturn).toHaveBeenCalledTimes(1);

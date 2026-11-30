@@ -2,9 +2,10 @@ import { InternetNotAvailableIllustration } from "@egov3/graphics/Illustrations/
 
 import type { ILangProps } from "~interfaces/common";
 
-import { Button, Typography } from "~baseComponents";
 import { i18n } from "~constants/i18n";
 
+import { Button } from "../../../baseComponents/Button";
+import { Typography } from "../../../baseComponents/Typography";
 import styles from "./ErrorIdentity.module.css";
 
 export interface IErrorIdentityProps extends ILangProps {
@@ -34,14 +35,16 @@ export const ErrorIdentity = ({
         >
           {langDic.ErrorTitleAttention[lang]}
         </Typography>
-        <Typography
-          tag="span"
-          fontClass="body2Regular"
-          data-testid="ErrorIdentity_TEXT"
-          aria-label={message}
-        >
-          {message}
-        </Typography>
+        {message && (
+          <Typography
+            tag="span"
+            fontClass="body2Regular"
+            data-testid="ErrorIdentity_TEXT"
+            aria-label={message}
+          >
+            {message}
+          </Typography>
+        )}
       </div>
       <Button
         data-testid="ErrorIdentityBtn_RETURN"
