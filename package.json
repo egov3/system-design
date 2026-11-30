@@ -95,7 +95,7 @@
     "dead-css": "node scripts/analyze-dead-css.ts"
   },
   "dependencies": {
-    "@egov3/graphics": "^1.0.95",
+    "@egov3/graphics": "^1.0.94",
     "dompurify": "^3.4.17",
     "html-react-parser": "^5.2.6",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
