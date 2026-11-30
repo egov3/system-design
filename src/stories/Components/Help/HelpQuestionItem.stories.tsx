@@ -40,13 +40,6 @@ const meta = {
       </CardWrapperItem>
     ),
   ],
-} satisfies Meta<typeof HelpQuestionItem>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
   render: (args) => {
     const [{ isOpen }, updateArgs] = useArgs();
 
@@ -60,12 +53,18 @@ export const Default: Story = {
       />
     );
   },
-};
+} satisfies Meta<typeof HelpQuestionItem>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
 
 export const Opened: Story = {
   args: { isOpen: true },
 };
 
 export const OpenedWithoutAnswer: Story = {
-  args: { isOpen: true, children: null },
+  args: { isOpen: true, children: undefined },
 };

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { JSX } from "react";
 
 import { AddIcon } from "@egov3/graphics/General/Add";
 import { ReduceIcon } from "@egov3/graphics/General/Reduce";
@@ -10,7 +10,7 @@ export interface IHelpQuestionItemProps {
   title: string;
   isOpen: boolean;
   onToggle: () => void;
-  children?: ReactNode;
+  children?: JSX.Element;
 }
 
 export const HelpQuestionItem = ({
@@ -37,13 +37,17 @@ export const HelpQuestionItem = ({
       </Typography>
       {isOpen ? (
         <ReduceIcon
+          aria-hidden="true"
           className={styles.icon}
           data-testid="HelpQuestionItem_ICON_OPEN"
+          fill="currentColor"
         />
       ) : (
         <AddIcon
+          aria-hidden="true"
           className={styles.icon}
           data-testid="HelpQuestionItem_ICON_CLOSED"
+          fill="currentColor"
         />
       )}
     </button>
