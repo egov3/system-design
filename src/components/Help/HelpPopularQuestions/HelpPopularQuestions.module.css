@@ -3,6 +3,10 @@
   border-radius: 12px;
 }
 
+.tabs {
+  padding: 4px 16px;
+}
+
 .list {
   display: grid;
   padding: 16px;

@@ -9,6 +9,7 @@ export { ErrorModal } from "./ErrorModal";
 export type {
   IHelpPopularQuestion,
   IHelpPopularQuestionsProps,
+  IHelpPopularQuestionsTabs,
 } from "./Help/HelpPopularQuestions";
 export { HelpPopularQuestions } from "./Help/HelpPopularQuestions";
 export type { IHelpQuestionAnswerProps } from "./Help/HelpQuestionAnswer";
