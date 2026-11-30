@@ -1005,7 +1005,7 @@
   dependencies:
     "@jridgewell/trace-mapping" "0.3.9"
 
-"@egov3/graphics@^1.0.94":
+"@egov3/graphics@^1.0.95":
   version "1.0.95"
   resolved "https://registry.yarnpkg.com/@egov3/graphics/-/graphics-1.0.95.tgz#24ddf5fde8dc2c0608f305c2a5c2e9e9829899dd"
   integrity sha512-ngtyOJRdMoh0kruslyLERpgcr9QahE8r6M3NA7ITRJWd/vPJTOTefifgetusRXzNK5ZCxHSlWRDB5mZ+hLtHXw==
