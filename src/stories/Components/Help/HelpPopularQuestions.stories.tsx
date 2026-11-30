@@ -1,7 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { useState } from "react";
-import { action } from "storybook/actions";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
@@ -43,20 +41,24 @@ export const Default: Story = {
 };
 
 export const WithTabs: Story = {
+  args: {
+    tabs: {
+      items: HELP_POPULAR_QUESTIONS.TABS,
+      activeTab: HELP_POPULAR_QUESTIONS.TABS[0].key,
+      onChange: fn(),
+    },
+  },
   render: (args) => {
-    const [activeTab, setActiveTab] = useState(
-      HELP_POPULAR_QUESTIONS.TABS[0].key,
-    );
+    const [{ tabs }, updateArgs] = useArgs();
 
     return (
       <HelpPopularQuestions
         {...args}
         tabs={{
-          items: HELP_POPULAR_QUESTIONS.TABS,
-          activeTab,
+          ...tabs,
           onChange: (tabKey) => {
-            setActiveTab(tabKey);
-            action("tabs.onChange")(tabKey);
+            updateArgs({ tabs: { ...tabs, activeTab: tabKey } });
+            args.tabs?.onChange(tabKey);
           },
         }}
       />
