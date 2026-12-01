@@ -1,0 +1,27 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.idCard {
+  align-self: center;
+  width: 100%;
+}
+
+.uploadErrors {
+  color: var(--text-error);
+  text-align: center;
+}
+
+.captions {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-secondary);
+}
