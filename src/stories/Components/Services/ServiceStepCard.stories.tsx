@@ -36,9 +36,16 @@ export const Mobile: Story = {
   args: {
     isMobile: true,
     children: (
-      <Typography fontClass="body1Regular" tag="p">
-        Содержимое шага услуги (мобильная карточка)
-      </Typography>
+      <>
+        <Typography fontClass="subtitles2" tag="p">
+          Выберите, на кого желаете заказать справку
+        </Typography>
+        <Typography fontClass="body1Regular" tag="p">
+          На себя, на ребёнка или на опекаемого взрослого (старше 18 лет).
+          Длинный текст для проверки переносов и отступов внутри мобильной
+          карточки шага услуги.
+        </Typography>
+      </>
     ),
   },
 };
@@ -49,7 +56,7 @@ export const MobilePlain: Story = {
     isPlain: true,
     children: (
       <Typography fontClass="body1Regular" tag="p">
-        Пустое состояние без фона и тени
+        Пустое состояние без фона, тени и скругления
       </Typography>
     ),
   },

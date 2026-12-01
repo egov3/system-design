@@ -18,7 +18,7 @@ describe("ServiceStepCard", () => {
 
   it("(2) Should apply mobileStepCard and custom className when isMobile is true", () => {
     render(
-      <ServiceStepCard isMobile className="customCard">
+      <ServiceStepCard isMobile={true} className="customCard">
         <span>Мобильный шаг</span>
       </ServiceStepCard>,
     );
@@ -29,14 +29,27 @@ describe("ServiceStepCard", () => {
     expect(wrapper).toHaveTextContent("Мобильный шаг");
   });
 
-  it("(3) Should apply plain class when isMobile and isPlain are true", () => {
+  it("(3) Should apply only plain class when isMobile and isPlain are true", () => {
     render(
-      <ServiceStepCard isMobile isPlain>
+      <ServiceStepCard isMobile={true} isPlain={true}>
         <span>Пустое состояние</span>
       </ServiceStepCard>,
     );
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
-    expect(wrapper).toHaveClass("mobileStepCard", "plain");
+    expect(wrapper).toHaveClass("plain");
+    expect(wrapper).not.toHaveClass("mobileStepCard");
+  });
+
+  it("(4) Should keep stepContent class when isPlain is true without isMobile", () => {
+    render(
+      <ServiceStepCard isMobile={false} isPlain={true}>
+        <span>Десктопный шаг</span>
+      </ServiceStepCard>,
+    );
+
+    const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
+    expect(wrapper).toHaveClass("stepContent");
+    expect(wrapper).not.toHaveClass("plain", "mobileStepCard");
   });
 });

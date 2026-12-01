@@ -16,15 +16,18 @@ export const ServiceStepCard = ({
   className,
   isMobile = false,
   isPlain = false,
-}: IServiceStepCardProps) => (
-  <div
-    className={joinClasses(
-      isMobile ? styles.mobileStepCard : styles.stepContent,
-      isMobile && isPlain && styles.plain,
-      className,
-    )}
-    data-testid="ServiceStepCard_WRAPPER"
-  >
-    {children}
-  </div>
-);
+}: IServiceStepCardProps) => {
+  let cardClass = styles.stepContent;
+  if (isMobile) {
+    cardClass = isPlain ? styles.plain : styles.mobileStepCard;
+  }
+
+  return (
+    <div
+      className={joinClasses(cardClass, className)}
+      data-testid="ServiceStepCard_WRAPPER"
+    >
+      {children}
+    </div>
+  );
+};
