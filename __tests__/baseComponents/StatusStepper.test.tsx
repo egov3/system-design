@@ -11,7 +11,7 @@ import type {
 import { StatusStepper } from "~baseComponents";
 
 const renderSteps = (steps: IStatusStepItem[]) =>
-  render(<StatusStepper steps={steps} isPresale={false} />);
+  render(<StatusStepper steps={steps} />);
 
 const ALL_STATES: TStatusStepState[] = [
   "completed",
@@ -169,7 +169,6 @@ describe("StatusStepper", () => {
         aria-label="Статус заявки"
         className="customClass"
         steps={[{ id: "sent", title: "Запрос отправлен", state: "completed" }]}
-        isPresale={true}
       />,
     );
 

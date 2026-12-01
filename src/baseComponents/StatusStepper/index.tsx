@@ -32,10 +32,10 @@ const circleMap: Record<TStatusStepState, { DefaultIcon: TCircleIcon }> = {
 
 const StepIcon = ({
   step,
-  isPresale,
+  isSmall,
 }: {
   step: IStatusStepItem;
-  isPresale: boolean;
+  isSmall: boolean;
 }): ReactNode => {
   if (step.variant === "dot") {
     return (
@@ -47,13 +47,13 @@ const StepIcon = ({
   }
 
   const { DefaultIcon } = circleMap[step.state];
-  const size = isPresale ? 16 : 20;
+  const size = isSmall ? 16 : 20;
   return (
     <span
       className={joinClasses(
         styles.circle,
         styles[step.state],
-        isPresale && styles.circleIsPresale,
+        isSmall && styles.circleIsSmall,
       )}
       data-testid={`StatusStepper_MARKER_${step.state.toUpperCase()}`}
     >
@@ -70,14 +70,14 @@ const StepIcon = ({
 
 export const StatusStepper = ({
   steps,
-  isPresale,
+  isSmall = false,
   className,
   "aria-label": ariaLabel,
 }: IStatusStepperProps): ReactNode => (
   <ol
     className={joinClasses(
       styles.layout,
-      isPresale && styles.layoutIsPresale,
+      isSmall && styles.layoutIsSmall,
       className,
     )}
     data-testid="StatusStepper_ROOT"
@@ -86,7 +86,7 @@ export const StatusStepper = ({
     {steps.map((step, index) => (
       <li
         key={step.id}
-        className={joinClasses(styles.item, isPresale && styles.itemIsPresale)}
+        className={joinClasses(styles.item, isSmall && styles.itemIsSmall)}
         data-testid="StatusStepper_ITEM"
         aria-current={step.state === "current" ? "step" : undefined}
       >
@@ -94,8 +94,8 @@ export const StatusStepper = ({
           className={styles.iconColumn}
           data-testid="StatusStepper_ICON_COLUMN"
         >
-          <StepIcon step={step} isPresale={isPresale} />
-          {!isPresale && index < steps.length - 1 && (
+          <StepIcon step={step} isSmall={isSmall} />
+          {!isSmall && index < steps.length - 1 && (
             <span
               data-testid="StatusStepper_CONNECTOR"
               className={joinClasses(styles.connector, styles[step.state])}

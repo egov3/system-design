@@ -48,7 +48,6 @@ type Story = StoryObj<typeof meta>;
 
 export const InProgress: Story = {
   args: {
-    isPresale: false,
     steps: [
       {
         id: "sent",
@@ -73,9 +72,9 @@ export const InProgress: Story = {
   },
 };
 
-export const AllWithIsPresale: Story = {
+export const AllIsSmall: Story = {
   args: {
-    isPresale: true,
+    isSmall: true,
     steps: [
       {
         id: "sent",
@@ -100,7 +99,6 @@ export const AllWithIsPresale: Story = {
 
 export const AllPending: Story = {
   args: {
-    isPresale: false,
     steps: [
       {
         id: "sent",
@@ -126,7 +124,6 @@ export const AllPending: Story = {
 
 export const AllError: Story = {
   args: {
-    isPresale: false,
     steps: [
       {
         id: "sent",
@@ -154,7 +151,6 @@ export const AllError: Story = {
 
 export const AllCompleted: Story = {
   args: {
-    isPresale: false,
     steps: [
       {
         id: "sent",
@@ -183,7 +179,6 @@ export const AllCompleted: Story = {
 export const AllStatesCircleVariant: Story = {
   name: "All states — circle variant (default)",
   args: {
-    isPresale: false,
     "aria-label": "Все состояния, вариант circle",
     steps: [
       {
@@ -218,7 +213,6 @@ export const AllStatesCircleVariant: Story = {
 export const AllStatesCircleCustomIcons: Story = {
   name: "All states — circle variant (custom icons)",
   args: {
-    isPresale: false,
     "aria-label": "Все состояния, вариант circle с кастомными иконками",
     steps: [
       {
@@ -252,7 +246,6 @@ export const AllStatesCircleCustomIcons: Story = {
 export const AllStatesDotVariant: Story = {
   name: "All states — dot variant",
   args: {
-    isPresale: false,
     "aria-label": "Все состояния, вариант dot",
     steps: [
       {

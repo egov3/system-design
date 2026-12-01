@@ -9,7 +9,7 @@
   list-style: none;
   gap: 16px;
 }
-.layoutIsPresale {
+.layoutIsSmall {
   gap: 8px;
 }
 
@@ -19,7 +19,7 @@
   align-items: center;
   gap: 16px;
 }
-.itemIsPresale {
+.itemIsSmall {
   gap: 12px;
   min-height: 32px;
 }
@@ -79,7 +79,7 @@
   box-shadow: 0 0 0 5px var(--surface-surface-2);
 }
 
-.circleIsPresale {
+.circleIsSmall {
   width: 28px;
   height: 28px;
 }
