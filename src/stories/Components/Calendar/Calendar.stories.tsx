@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import type { ISelectedPeriod } from "~interfaces/Calendar";
 
+import { Button } from "~baseComponents";
 import { Calendar, type ICalendarProps } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
@@ -32,6 +33,40 @@ const PeriodCalendarPreview = (args: ICalendarProps) => {
     <Calendar
       {...args}
       mode="period"
+      selectedPeriod={selectedPeriod}
+      onPeriodChange={setSelectedPeriod}
+    />
+  );
+};
+
+const MobilePeriodCalendarPreview = (args: ICalendarProps) => {
+  const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
+    fromDate: null,
+    toDate: null,
+    periodSelected: false,
+  });
+  const [isOpen, setIsOpen] = useState(true);
+
+  if (!isOpen) {
+    return (
+      <Button
+        size="large"
+        onClick={() => {
+          setIsOpen(true);
+        }}
+      >
+        Open calendar
+      </Button>
+    );
+  }
+
+  return (
+    <Calendar
+      {...args}
+      mode="period"
+      isMobile
+      isOpen={isOpen}
+      setIsOpen={setIsOpen}
       selectedPeriod={selectedPeriod}
       onPeriodChange={setSelectedPeriod}
     />
@@ -89,6 +124,14 @@ export const Period: Story = {
     mode: "period",
   },
   render: (args) => <PeriodCalendarPreview {...args} />,
+};
+
+export const MobilePeriod: Story = {
+  args: {
+    mode: "period",
+    isMobile: true,
+  },
+  render: (args) => <MobilePeriodCalendarPreview {...args} />,
 };
 
 export const PeriodWithLimits: Story = {

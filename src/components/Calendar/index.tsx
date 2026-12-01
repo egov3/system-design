@@ -9,7 +9,7 @@ import type {
 } from "~interfaces/Calendar";
 import type { ILangProps } from "~interfaces/common";
 
-import { Modal } from "~baseComponents";
+import { BottomSheet, Button, Modal } from "~baseComponents";
 import { PERIOD_KEYS } from "~constants/calendar";
 import { i18n } from "~constants/i18n";
 import {
@@ -47,6 +47,7 @@ const normalizeSelectedPeriod = (
 
 export interface ICalendarProps extends ILangProps {
   mode?: TCalendarMode;
+  isMobile?: boolean;
   isOpen?: boolean;
   setIsOpen?: Dispatch<SetStateAction<boolean>>;
   title?: string;
@@ -63,6 +64,7 @@ export interface ICalendarProps extends ILangProps {
 
 export const Calendar = ({
   mode = "period",
+  isMobile = false,
   isOpen = true,
   setIsOpen,
   lang,
@@ -159,6 +161,58 @@ export const Calendar = ({
     onSave?.(isPeriodMode ? actualSelectedPeriod : normalizedSelectedDate);
   };
 
+  const calendarContent = (
+    <div className={styles.wrapper} data-testid="Calendar_WRAPPER">
+      {isPeriodMode && (
+        <CalendarHeader
+          lang={lang}
+          selectedPeriod={actualSelectedPeriod}
+          selectedPeriodInterval={selectedPeriodInterval}
+          setSelectedPeriodInterval={setSelectedPeriodInterval}
+        />
+      )}
+
+      <CalendarBody
+        lang={lang}
+        month={visibleDate.getMonth()}
+        year={visibleDate.getFullYear()}
+        selectedDate={selectedCalendarDate}
+        selectedPeriodInterval={selectedPeriodInterval}
+        rangeStart={rangeStart}
+        rangeEnd={rangeEnd}
+        minDate={normalizedMinDate}
+        maxDate={normalizedMaxDate}
+        maxPeriodMonths={maxPeriodMonths}
+        onDayClick={handleDayClick}
+      />
+    </div>
+  );
+
+  if (isMobile) {
+    return (
+      <BottomSheet
+        variant="small"
+        title={modalTitle}
+        setIsOpen={(nextIsOpen) => {
+          setIsOpen?.(nextIsOpen);
+        }}
+      >
+        {calendarContent}
+        <div className={styles.mobileFooter}>
+          <Button
+            size="large"
+            className={styles.mobileSaveButton}
+            onClick={handleSave}
+            disabled={isSaveDisabled}
+            aria-label={langDic.SaveButton[lang]}
+          >
+            {langDic.SaveButton[lang]}
+          </Button>
+        </div>
+      </BottomSheet>
+    );
+  }
+
   return (
     <Modal
       variant="small"
@@ -177,30 +231,7 @@ export const Calendar = ({
         },
       ]}
     >
-      <div className={styles.wrapper} data-testid="Calendar_WRAPPER">
-        {isPeriodMode && (
-          <CalendarHeader
-            lang={lang}
-            selectedPeriod={actualSelectedPeriod}
-            selectedPeriodInterval={selectedPeriodInterval}
-            setSelectedPeriodInterval={setSelectedPeriodInterval}
-          />
-        )}
-
-        <CalendarBody
-          lang={lang}
-          month={visibleDate.getMonth()}
-          year={visibleDate.getFullYear()}
-          selectedDate={selectedCalendarDate}
-          selectedPeriodInterval={selectedPeriodInterval}
-          rangeStart={rangeStart}
-          rangeEnd={rangeEnd}
-          minDate={normalizedMinDate}
-          maxDate={normalizedMaxDate}
-          maxPeriodMonths={maxPeriodMonths}
-          onDayClick={handleDayClick}
-        />
-      </div>
+      {calendarContent}
     </Modal>
   );
 };
