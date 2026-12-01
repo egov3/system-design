@@ -11,18 +11,6 @@ import { CardWrapperItem } from "../../CardWrapperItem";
 
 const DefaultCalendarPreview = (args: ICalendarProps) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
-
-  return (
-    <Calendar
-      {...args}
-      mode="default"
-      selectedDate={selectedDate}
-      onDateChange={setSelectedDate}
-    />
-  );
-};
-
-const PeriodCalendarPreview = (args: ICalendarProps) => {
   const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
     fromDate: null,
     toDate: null,
@@ -32,7 +20,27 @@ const PeriodCalendarPreview = (args: ICalendarProps) => {
   return (
     <Calendar
       {...args}
-      mode="period"
+      selectedDate={selectedDate}
+      onDateChange={setSelectedDate}
+      selectedPeriod={selectedPeriod}
+      onPeriodChange={setSelectedPeriod}
+    />
+  );
+};
+
+const PeriodCalendarPreview = (args: ICalendarProps) => {
+  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
+    fromDate: null,
+    toDate: null,
+    periodSelected: false,
+  });
+
+  return (
+    <Calendar
+      {...args}
+      selectedDate={selectedDate}
+      onDateChange={setSelectedDate}
       selectedPeriod={selectedPeriod}
       onPeriodChange={setSelectedPeriod}
     />
@@ -45,6 +53,7 @@ const MobilePeriodCalendarPreview = (args: ICalendarProps) => {
     toDate: null,
     periodSelected: false,
   });
+  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [isOpen, setIsOpen] = useState(true);
 
   if (!isOpen) {
@@ -63,10 +72,11 @@ const MobilePeriodCalendarPreview = (args: ICalendarProps) => {
   return (
     <Calendar
       {...args}
-      mode="period"
       isMobile
       isOpen={isOpen}
       setIsOpen={setIsOpen}
+      selectedDate={selectedDate}
+      onDateChange={setSelectedDate}
       selectedPeriod={selectedPeriod}
       onPeriodChange={setSelectedPeriod}
     />
