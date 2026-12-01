@@ -27,11 +27,11 @@ describe("MobileDocumentViewer", () => {
     expect(share.onClick).toHaveBeenCalledTimes(1);
   });
 
-  it("(3) Should show the loader instead of the document", () => {
+  it("(3) Should show the loader over the document", () => {
     render(<MobileDocumentViewer {...props} isLoading />);
     expect(
       screen.getByTestId("MobileDocumentViewer_LOADING"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("Document_CONTENT")).toBeNull();
+    expect(screen.getByTestId("Document_CONTENT")).toBeInTheDocument();
   });
 });

@@ -59,16 +59,15 @@ export const MobileDocumentViewer = ({
       )}
     </header>
     <div className={styles.body} data-testid="MobileDocumentViewer_BODY">
-      {isLoading ? (
+      {isLoading && (
         <div
           className={styles.loading}
           data-testid="MobileDocumentViewer_LOADING"
         >
           <Loader />
         </div>
-      ) : (
-        children
       )}
+      {children}
     </div>
   </div>
 );
