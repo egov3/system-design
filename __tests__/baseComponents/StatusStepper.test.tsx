@@ -179,4 +179,27 @@ describe("StatusStepper", () => {
       screen.queryByTestId("StatusStepper_CONNECTOR"),
     ).not.toBeInTheDocument();
   });
+
+  it("(9) Should render small icon and marker when isSmall is true", () => {
+    render(
+      <StatusStepper
+        isSmall={true}
+        steps={[{ id: "sent", title: "Запрос отправлен", state: "default" }]}
+      />,
+    );
+    expect(screen.getByTestId("StatusStepper_ROOT")).toHaveClass(
+      "layoutIsSmall",
+    );
+    expect(screen.getByTestId("StatusStepper_MARKER_DEFAULT")).toHaveClass(
+      "circleIsSmall",
+    );
+    expect(screen.getByTestId("StatusStepper_MARKER_DEFAULT")).toHaveClass(
+      "default",
+    );
+
+    const icon = screen.getByTestId("EditNoteIcon");
+
+    expect(icon).toHaveAttribute("width", "16");
+    expect(icon).toHaveAttribute("height", "16");
+  });
 });

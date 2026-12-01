@@ -30,6 +30,7 @@
   align-items: center;
   flex-shrink: 0;
   width: var(--icon-column-width);
+  min-height: var(--icon-column-width);
 }
 
 .textColumn {
