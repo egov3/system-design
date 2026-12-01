@@ -14,8 +14,4 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
 }
