@@ -2,6 +2,8 @@
 
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
+import { CheckIcon } from "@egov3/graphics/Basic/Check";
+import { HourglassIcon } from "@egov3/graphics/General/Hourglass";
 import { NotificationIcon } from "@egov3/graphics/General/Notification";
 import { ScheduleIcon } from "@egov3/graphics/General/Schedule";
 import { ShieldFailedIcon } from "@egov3/graphics/General/ShieldFailed";
@@ -65,6 +67,31 @@ export const InProgress: Story = {
         title: STEP_TEXT.RESULT,
         subtitle: SUBTITLE_TEXT.PENDING,
         state: "pending",
+      },
+    ],
+  },
+};
+
+export const AllIsSmall: Story = {
+  args: {
+    isSmall: true,
+    steps: [
+      {
+        id: "sent",
+        title: STEP_TEXT.SENT,
+        state: "default",
+      },
+      {
+        id: "response",
+        title: STEP_TEXT.RESPONSE,
+        state: "default",
+        icon: <HourglassIcon width={16} height={16} />,
+      },
+      {
+        id: "result",
+        title: STEP_TEXT.RESULT,
+        state: "default",
+        icon: <CheckIcon width={16} height={16} />,
       },
     ],
   },
@@ -173,6 +200,11 @@ export const AllStatesCircleVariant: Story = {
         id: "completed",
         title: STATE_LABEL_TEXT.COMPLETED,
         state: "completed",
+      },
+      {
+        id: "default",
+        title: STATE_LABEL_TEXT.DEFAULT,
+        state: "default",
       },
     ],
   },

@@ -18,6 +18,7 @@ const ALL_STATES: TStatusStepState[] = [
   "current",
   "pending",
   "error",
+  "default",
 ];
 
 const DEFAULT_ICON_BY_STATE: Record<TStatusStepState, string> = {
@@ -25,6 +26,7 @@ const DEFAULT_ICON_BY_STATE: Record<TStatusStepState, string> = {
   current: "HourglassIcon",
   pending: "HourglassIcon",
   error: "CheckIcon",
+  default: "EditNoteIcon",
 };
 
 const stepsForAllStates = (variant?: IStatusStepItem["variant"]) =>
@@ -176,5 +178,28 @@ describe("StatusStepper", () => {
     expect(
       screen.queryByTestId("StatusStepper_CONNECTOR"),
     ).not.toBeInTheDocument();
+  });
+
+  it("(9) Should render small icon and marker when isSmall is true", () => {
+    render(
+      <StatusStepper
+        isSmall={true}
+        steps={[{ id: "sent", title: "Запрос отправлен", state: "default" }]}
+      />,
+    );
+    expect(screen.getByTestId("StatusStepper_ROOT")).toHaveClass(
+      "layoutIsSmall",
+    );
+    expect(screen.getByTestId("StatusStepper_MARKER_DEFAULT")).toHaveClass(
+      "circleIsSmall",
+    );
+    expect(screen.getByTestId("StatusStepper_MARKER_DEFAULT")).toHaveClass(
+      "default",
+    );
+
+    const icon = screen.getByTestId("EditNoteIcon");
+
+    expect(icon).toHaveAttribute("width", "16");
+    expect(icon).toHaveAttribute("height", "16");
   });
 });
