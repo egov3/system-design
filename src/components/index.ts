@@ -88,6 +88,8 @@ export { S022OfferTable } from "./Services/S022/S022OfferTable";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
 export { SelectFieldModal } from "./Services/SelectFieldModal";
 export { ServiceCardComponent } from "./Services/ServiceCardComponent";
+export type { IServiceStepCardProps } from "./Services/ServiceStepCard";
+export { ServiceStepCard } from "./Services/ServiceStepCard";
 export type { IStepsLabelProps } from "./Services/StepsLabel";
 export { StepsLabel } from "./Services/StepsLabel";
 export type { IUsefulServiceCardProps } from "./Services/UsefulServiceCard";
