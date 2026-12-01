@@ -95,6 +95,8 @@ export type {
   TServiceStepCardVariant,
 } from "./Services/ServiceStepCard";
 export { ServiceStepCard } from "./Services/ServiceStepCard";
+export type { IStepHintProps } from "./Services/StepHint";
+export { StepHint } from "./Services/StepHint";
 export type { IStepsLabelProps } from "./Services/StepsLabel";
 export { StepsLabel } from "./Services/StepsLabel";
 export type { IUsefulServiceCardProps } from "./Services/UsefulServiceCard";
