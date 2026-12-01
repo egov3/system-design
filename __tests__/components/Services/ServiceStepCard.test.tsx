@@ -12,7 +12,7 @@ describe("ServiceStepCard", () => {
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
     expect(wrapper).toHaveClass("stepContent");
-    expect(wrapper).not.toHaveClass("mobileStepCard");
+    expect(wrapper).not.toHaveClass("mobileStepCard", "plain");
     expect(wrapper).toHaveTextContent("Шаг 1");
   });
 
@@ -25,6 +25,18 @@ describe("ServiceStepCard", () => {
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
     expect(wrapper).toHaveClass("mobileStepCard", "customCard");
+    expect(wrapper).not.toHaveClass("plain");
     expect(wrapper).toHaveTextContent("Мобильный шаг");
+  });
+
+  it("(3) Should apply plain class when isMobile and isPlain are true", () => {
+    render(
+      <ServiceStepCard isMobile isPlain>
+        <span>Пустое состояние</span>
+      </ServiceStepCard>,
+    );
+
+    const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
+    expect(wrapper).toHaveClass("mobileStepCard", "plain");
   });
 });

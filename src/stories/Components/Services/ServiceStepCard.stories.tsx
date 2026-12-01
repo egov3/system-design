@@ -42,3 +42,15 @@ export const Mobile: Story = {
     ),
   },
 };
+
+export const MobilePlain: Story = {
+  args: {
+    isMobile: true,
+    isPlain: true,
+    children: (
+      <Typography fontClass="body1Regular" tag="p">
+        Пустое состояние без фона и тени
+      </Typography>
+    ),
+  },
+};
