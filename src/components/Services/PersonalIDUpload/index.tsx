@@ -17,6 +17,7 @@ export type { IUploadRequirements } from "./RequirementsModal";
 export interface IPersonalIDUploadProps extends ILangProps {
   photo: IImageUploadSlotConfig;
   signature: IImageUploadSlotConfig;
+  accept: string;
   fileRequirements: string;
   reviewRequirements: string;
 }
@@ -25,6 +26,7 @@ export const PersonalIDUpload = ({
   lang,
   photo,
   signature,
+  accept,
   fileRequirements,
   reviewRequirements,
 }: IPersonalIDUploadProps) => {
@@ -77,12 +79,14 @@ export const PersonalIDUpload = ({
         <ImageUploadSlot
           lang={lang}
           slot={photo}
+          accept={accept}
           isRequirementsOpen={isPhotoReqOpen}
           setIsRequirementsOpen={setIsPhotoReqOpen}
         />
         <ImageUploadSlot
           lang={lang}
           slot={signature}
+          accept={accept}
           isRequirementsOpen={isSignatureReqOpen}
           setIsRequirementsOpen={setIsSignatureReqOpen}
         />
