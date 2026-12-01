@@ -21,6 +21,8 @@ export type {
 export { CodeInput } from "./Identity/CodeInput";
 export type { IEdsSuccessProps } from "./Identity/EdsSuccess";
 export { EdsSuccess } from "./Identity/EdsSuccess";
+export type { IErrorIdentityProps } from "./Identity/ErrorIdentity";
+export { ErrorIdentity } from "./Identity/ErrorIdentity";
 export type { IIdentityModalProps } from "./Identity/IdentityModal";
 export { IdentityModal } from "./Identity/IdentityModal";
 export type { IEmptyMessagesProps } from "./Messages/EmptyMessages";

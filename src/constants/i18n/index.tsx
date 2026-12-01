@@ -8,6 +8,7 @@ import { Auth } from "./Identity/Auth";
 import { AuthQR } from "./Identity/AuthQR";
 import { CodeInput } from "./Identity/CodeInput";
 import { EdsSuccess } from "./Identity/EdsSuccess";
+import { ErrorIdentity } from "./Identity/ErrorIdentity";
 import { LoadingSkeleton } from "./LoadingSkeleton";
 import { EmptyMessages } from "./Messages/EmptyMessages";
 import { HelpNotificationItem } from "./Messages/HelpNotificationItem";
@@ -43,6 +44,7 @@ export const i18n = {
   SetUpAccess,
   ProfileHealthGeneral,
   EdsSuccess,
+  ErrorIdentity,
   Auth,
   Agreement,
   CodeInput,
