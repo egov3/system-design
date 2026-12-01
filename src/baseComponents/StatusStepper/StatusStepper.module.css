@@ -66,6 +66,10 @@
   background-color: var(--icon-error-color);
 }
 
+.dot.default {
+  background-color: var(--surface-surface-1);
+}
+
 .circle {
   position: relative;
   z-index: 1;
