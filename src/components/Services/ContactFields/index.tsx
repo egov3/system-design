@@ -31,7 +31,7 @@ export const ContactFields = ({
   return (
     <div data-testid="ContactFields_WRAPPER">
       {title && <StepsLabel label={title} />}
-      <div className={styles.fields}>
+      <div className={styles.fields} data-testid="ContactFields_FIELDS">
         <InputField
           id={`${id}-phone`}
           labelText={langDic.phone[lang]}

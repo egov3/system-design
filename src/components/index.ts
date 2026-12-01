@@ -65,8 +65,6 @@ export type { IQRAppButtonProps } from "./QRAppButton";
 export { QRAppButton } from "./QRAppButton";
 export type { IConsentCheckboxProps } from "./Services/ConsentCheckbox";
 export { ConsentCheckbox } from "./Services/ConsentCheckbox";
-export type { IContactFieldsProps } from "./Services/ContactFields";
-export { ContactFields } from "./Services/ContactFields";
 export type { IFeedbackProps } from "./Services/Feedback";
 export { Feedback } from "./Services/Feedback";
 export type { IFileForUploadProps } from "./Services/FileForUpload";

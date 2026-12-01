@@ -1,7 +1,7 @@
 export const ContactFields = {
   phone: {
-    ru: "Контактный номер",
-    kk: "Байланыс нөмірі",
+    ru: "Номер телефона",
+    kk: "Телефон нөмірі",
     en: "Phone number",
   },
   email: {
