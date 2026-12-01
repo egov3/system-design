@@ -17,7 +17,6 @@ export type TDialogSize = "S";
 export interface IDialogHeader {
   title?: string;
   stepText?: string;
-  isClosable?: boolean;
 }
 
 export interface IDialogProps extends ILangProps {
@@ -55,7 +54,10 @@ export const Dialog = ({
 
   return (
     <Wrapper className={wrapperClassName}>
-      <div
+      <dialog
+        open
+        aria-modal="true"
+        aria-labelledby={header?.title}
         data-testid="Dialog_WRAPPER"
         className={joinClasses(styles.dialog, SIZE_CLASS[size], className)}
       >
@@ -89,12 +91,12 @@ export const Dialog = ({
                 </Typography>
               )}
             </div>
-            {header.isClosable && (
+            {onClose && (
               <Button
                 size="medium"
                 isIcon
+                variant="text"
                 aria-label={i18n.Common.CloseBtn[lang]}
-                className={styles.closeButton}
                 data-testid="DialogHeaderBtn_CLOSE"
                 onClick={onClose}
               >
@@ -103,7 +105,7 @@ export const Dialog = ({
             )}
           </div>
         )}
-      </div>
+      </dialog>
     </Wrapper>
   );
 };

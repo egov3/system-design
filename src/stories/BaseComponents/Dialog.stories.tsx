@@ -16,7 +16,8 @@ const meta: Meta<typeof Dialog> = {
   },
   args: {
     lang: "ru",
-    header: { title: "Dialog Header", isClosable: true },
+    header: { title: "Dialog Header" },
+    onClose: () => {},
   },
 };
 
