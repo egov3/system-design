@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 import { HelpPopularQuestions } from "~components";
 import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
@@ -31,20 +31,27 @@ describe("HelpPopularQuestions", () => {
     expect(onToggle).toHaveBeenCalledWith(questionWithoutAnswer.id);
   });
 
-  it("(2) Should show the answer only for the open question", () => {
+  it("(2) Should expand only the open question", () => {
     renderQuestions(questionWithAnswer.id);
 
-    expect(screen.getAllByTestId("HelpQuestionAnswer_WRAPPER")).toHaveLength(1);
-    expect(screen.getByTestId("HelpQuestionAnswer_TITLE")).toHaveTextContent(
-      questionWithAnswer.answer?.title ?? "",
-    );
+    const [openContent, closedContent] =
+      screen.getAllByTestId("Accordion_CONTENT");
+
+    expect(openContent).not.toHaveAttribute("inert");
+    expect(
+      within(openContent).getByTestId("HelpQuestionAnswer_TITLE"),
+    ).toHaveTextContent(questionWithAnswer.answer?.title ?? "");
+    expect(closedContent).toHaveAttribute("inert");
   });
 
-  it("(3) Should not show an answer that is not loaded yet", () => {
+  it("(3) Should not render an answer that is not loaded yet", () => {
     renderQuestions(questionWithoutAnswer.id);
 
+    const [, openContent] = screen.getAllByTestId("Accordion_CONTENT");
+
+    expect(openContent).not.toHaveAttribute("inert");
     expect(
-      screen.queryByTestId("HelpQuestionAnswer_WRAPPER"),
+      within(openContent).queryByTestId("HelpQuestionAnswer_WRAPPER"),
     ).not.toBeInTheDocument();
   });
 });

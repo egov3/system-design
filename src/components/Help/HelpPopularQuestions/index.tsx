@@ -1,11 +1,12 @@
 import type { ILangProps } from "~interfaces/common";
 
+import { Accordion } from "../../../baseComponents/Accordion";
 import { Label } from "../../../baseComponents/Label";
+import { Typography } from "../../../baseComponents/Typography";
 import {
   type IHelpQuestionAnswerProps,
   HelpQuestionAnswer,
 } from "../HelpQuestionAnswer";
-import { HelpQuestionItem } from "../HelpQuestionItem";
 import styles from "./HelpPopularQuestions.module.css";
 
 export interface IHelpPopularQuestion {
@@ -32,18 +33,23 @@ export const HelpPopularQuestions = ({
     <Label isSpaced={true} text={title} variant="big" />
     <div className={styles.list} data-testid="HelpPopularQuestions_LIST">
       {questions.map((question) => (
-        <HelpQuestionItem
+        <Accordion
           key={question.id}
-          title={question.title}
-          isOpen={question.id === openQuestionId}
-          onToggle={() => {
+          open={question.id === openQuestionId}
+          setOpen={() => {
             onToggle(question.id);
           }}
+          title={
+            <Typography fontClass="body1Regular" tag="span">
+              {question.title}
+            </Typography>
+          }
+          variant="cell"
         >
           {question.answer !== null && (
             <HelpQuestionAnswer lang={lang} {...question.answer} />
           )}
-        </HelpQuestionItem>
+        </Accordion>
       ))}
     </div>
   </div>

@@ -1,12 +1,12 @@
 import type { IHelpPopularQuestion } from "~components";
 
+import { ACCORDION_MOCK } from "~constants/mock/Accordion";
 import { HELP_QUESTION_ANSWER } from "~constants/mock/HelpQuestionAnswer";
-import { HELP_QUESTION_ITEM_TITLE } from "~constants/mock/HelpQuestionItem";
 
 export const HELP_POPULAR_QUESTIONS: IHelpPopularQuestion[] = [
   {
     id: "question-1",
-    title: HELP_QUESTION_ITEM_TITLE,
+    title: ACCORDION_MOCK.TITLE,
     answer: {
       title: HELP_QUESTION_ANSWER.TITLE,
       updatedDate: HELP_QUESTION_ANSWER.UPDATED_DATE,
