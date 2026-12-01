@@ -1,12 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
-import {
-  GAZ01GasEquipmentModal,
-  type IGAZ01GasEquipmentValues,
-} from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
+import { GAZ01GasEquipmentModal } from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
 
 const TYPE_OPTIONS = [
   { value: "01", label: "Двухконфорочная" },
@@ -33,21 +30,16 @@ const meta = {
     onClose: fn(),
   },
   render: (args) => {
-    const [values, setValues] = useState<IGAZ01GasEquipmentValues>(args.values);
+    const [, updateArgs] = useArgs();
 
     return (
       <GAZ01GasEquipmentModal
         {...args}
-        values={values}
-        typeOptions={values.equipment ? TYPE_OPTIONS : []}
-        isAddDisabled={Object.values(values).some((value) => !value)}
+        typeOptions={args.values.equipment ? TYPE_OPTIONS : []}
+        isAddDisabled={Object.values(args.values).some((value) => !value)}
         onChange={(field, value) => {
           args.onChange(field, value);
-          setValues((current) => ({
-            ...current,
-            [field]: value,
-            ...(field === "equipment" && { type: "" }),
-          }));
+          updateArgs({ values: { ...args.values, [field]: value } });
         }}
       />
     );

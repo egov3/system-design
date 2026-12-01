@@ -45,10 +45,10 @@ export const GAZ01GasEquipmentModal = ({
     isOpen={true}
     setIsOpen={onClose}
     isContentScroll={false}
-    header={{ title: langDic.addEntry[lang], isClosable: true }}
+    header={{ title: langDic.title[lang], isClosable: true }}
     footerButtons={[
       {
-        text: langDic.addEntry[lang],
+        text: langDic.add[lang],
         isDisabled: isAddDisabled,
         dataTestid: "GAZ01GasEquipmentModal_ADD_BUTTON",
         onClick: onAdd,
