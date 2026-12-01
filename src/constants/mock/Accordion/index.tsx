@@ -1,1 +1,4 @@
-export const ACCORDION_CELL_TITLE = "Как получить справку о несудимости?";
+export const ACCORDION_MOCK = {
+  TITLE: "Как получить справку о несудимости?",
+  CONTENT: "Услугу можно получить онлайн в разделе «Услуги».",
+} as const;
