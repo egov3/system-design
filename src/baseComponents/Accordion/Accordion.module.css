@@ -21,3 +21,20 @@
 .accordionContentInner {
   min-height: 0;
 }
+
+.direction {
+  color: var(--icon-secondary-color);
+}
+
+.cell {
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--surface-surface-3);
+  color: var(--text-primary);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--icon-primary-color);
+}
