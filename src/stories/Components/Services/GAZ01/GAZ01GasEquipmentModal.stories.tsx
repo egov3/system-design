@@ -54,3 +54,14 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+
+export const Filled: StoryObj<typeof meta> = {
+  args: {
+    values: {
+      equipment: "01",
+      type: "02",
+      quantity: "1",
+      gasConsumption: "1.2",
+    },
+  },
+};
