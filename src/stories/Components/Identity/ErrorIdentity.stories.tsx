@@ -25,7 +25,6 @@ const meta = {
       </CardWrapperItem>
     ),
   ],
-  tags: ["autodocs"],
   args: {
     onReturn: fn(),
     lang: "ru",
