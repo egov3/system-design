@@ -72,7 +72,6 @@ const MobilePeriodCalendarPreview = (args: ICalendarProps) => {
   return (
     <Calendar
       {...args}
-      isMobile
       isOpen={isOpen}
       setIsOpen={setIsOpen}
       selectedDate={selectedDate}

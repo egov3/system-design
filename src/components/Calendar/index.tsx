@@ -9,7 +9,6 @@ import type {
 } from "~interfaces/Calendar";
 import type { ILangProps } from "~interfaces/common";
 
-import { BottomSheet, Button, Modal } from "~baseComponents";
 import { PERIOD_KEYS } from "~constants/calendar";
 import { i18n } from "~constants/i18n";
 import {
@@ -21,6 +20,9 @@ import {
   updateSelectedPeriod,
 } from "~utils/calendar";
 
+import { BottomSheet } from "../../baseComponents/BottomSheet";
+import { Button } from "../../baseComponents/Button";
+import { Modal } from "../../baseComponents/Modal";
 import { CalendarBody } from "./Body";
 import styles from "./Calendar.module.css";
 import { CalendarHeader } from "./Header";
@@ -198,7 +200,10 @@ export const Calendar = ({
         }}
       >
         {calendarContent}
-        <div className={styles.mobileFooter}>
+        <div
+          className={styles.mobileFooter}
+          data-testid="Calendar_MOBILE_FOOTER"
+        >
           <Button
             size="large"
             className={styles.mobileSaveButton}
