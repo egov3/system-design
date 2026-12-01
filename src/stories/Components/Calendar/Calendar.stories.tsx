@@ -9,26 +9,7 @@ import { Calendar, type ICalendarProps } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
 
-const DefaultCalendarPreview = (args: ICalendarProps) => {
-  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
-  const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
-    fromDate: null,
-    toDate: null,
-    periodSelected: false,
-  });
-
-  return (
-    <Calendar
-      {...args}
-      selectedDate={selectedDate}
-      onDateChange={setSelectedDate}
-      selectedPeriod={selectedPeriod}
-      onPeriodChange={setSelectedPeriod}
-    />
-  );
-};
-
-const PeriodCalendarPreview = (args: ICalendarProps) => {
+const CalendarPreview = (args: ICalendarProps) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
   const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
     fromDate: null,
@@ -88,21 +69,24 @@ const meta = {
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <div
-          style={{
-            width: 600,
-            height: 400,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <Story />
-        </div>
-      </CardWrapperItem>
-    ),
+    (Story, context) =>
+      context.parameters.layout === "fullscreen" ? (
+        <Story />
+      ) : (
+        <CardWrapperItem>
+          <div
+            style={{
+              width: 600,
+              height: 400,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Story />
+          </div>
+        </CardWrapperItem>
+      ),
   ],
   args: {
     isOpen: true,
@@ -125,20 +109,23 @@ export const Default: Story = {
   args: {
     mode: "default",
   },
-  render: (args) => <DefaultCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
 };
 
 export const Period: Story = {
   args: {
     mode: "period",
   },
-  render: (args) => <PeriodCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
 };
 
 export const MobilePeriod: Story = {
   args: {
     mode: "period",
     isMobile: true,
+  },
+  parameters: {
+    layout: "fullscreen",
   },
   render: (args) => <MobilePeriodCalendarPreview {...args} />,
 };
@@ -150,5 +137,5 @@ export const PeriodWithLimits: Story = {
     maxDate: new Date(),
     maxPeriodMonths: 3,
   },
-  render: (args) => <PeriodCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
 };
