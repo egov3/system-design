@@ -9,6 +9,7 @@ import type {
 } from "~interfaces/Calendar";
 import type { ILangProps } from "~interfaces/common";
 
+import { Modal } from "~baseComponents";
 import { PERIOD_KEYS } from "~constants/calendar";
 import { i18n } from "~constants/i18n";
 import {
@@ -22,7 +23,6 @@ import {
 
 import { BottomSheet } from "../../baseComponents/BottomSheet";
 import { Button } from "../../baseComponents/Button";
-import { Modal } from "../../baseComponents/Modal";
 import { CalendarBody } from "./Body";
 import styles from "./Calendar.module.css";
 import { CalendarHeader } from "./Header";
