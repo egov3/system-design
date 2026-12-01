@@ -27,6 +27,7 @@ export const PaymentCheckFailure = ({
     <Button
       size="medium"
       variant="tinted"
+      aria-label={i18n.PaymentCheckFailure.BackToPayment[lang]}
       onClick={onButtonClick}
       data-testid="PaymentCheckFailure_RETRY_BTN"
     >
