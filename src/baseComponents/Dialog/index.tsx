@@ -59,7 +59,7 @@ export const Dialog = ({
       <dialog
         open
         aria-modal={isWithOverlay || undefined}
-        aria-labelledby={titleId}
+        aria-labelledby={header?.title ? titleId : undefined}
         data-testid="Dialog_WRAPPER"
         className={joinClasses(styles.dialog, SIZE_CLASS[size], className)}
       >
