@@ -40,7 +40,11 @@ export const HelpPopularQuestions = ({
             onToggle(question.id);
           }}
           title={
-            <Typography fontClass="body1Regular" tag="span">
+            <Typography
+              data-testid="HelpPopularQuestions_ITEM"
+              fontClass="body1Regular"
+              tag="span"
+            >
               {question.title}
             </Typography>
           }

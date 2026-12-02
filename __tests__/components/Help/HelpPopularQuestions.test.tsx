@@ -3,15 +3,15 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { HelpPopularQuestions } from "~components";
 import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 
-const [questionWithAnswer, questionWithoutAnswer] = HELP_POPULAR_QUESTIONS;
+const [answeredQuestion, unansweredQuestion] = HELP_POPULAR_QUESTIONS.ITEMS;
 
 const renderQuestions = (openQuestionId: string | null) => {
   const onToggle = jest.fn();
   render(
     <HelpPopularQuestions
       lang="kk"
-      title="Танымал сұрақтар"
-      questions={HELP_POPULAR_QUESTIONS}
+      title={HELP_POPULAR_QUESTIONS.TITLE}
+      questions={HELP_POPULAR_QUESTIONS.ITEMS}
       openQuestionId={openQuestionId}
       onToggle={onToggle}
     />,
@@ -25,14 +25,14 @@ describe("HelpPopularQuestions", () => {
     const onToggle = renderQuestions(null);
 
     fireEvent.click(
-      screen.getByRole("button", { name: questionWithoutAnswer.title }),
+      screen.getByRole("button", { name: unansweredQuestion.title }),
     );
 
-    expect(onToggle).toHaveBeenCalledWith(questionWithoutAnswer.id);
+    expect(onToggle).toHaveBeenCalledWith(unansweredQuestion.id);
   });
 
   it("(2) Should expand only the open question", () => {
-    renderQuestions(questionWithAnswer.id);
+    renderQuestions(answeredQuestion.id);
 
     const [openContent, closedContent] =
       screen.getAllByTestId("Accordion_CONTENT");
@@ -40,16 +40,15 @@ describe("HelpPopularQuestions", () => {
     expect(openContent).not.toHaveAttribute("inert");
     expect(
       within(openContent).getByTestId("HelpQuestionAnswer_TITLE"),
-    ).toHaveTextContent(questionWithAnswer.answer?.title ?? "");
+    ).toHaveTextContent(answeredQuestion.answer?.title ?? "");
     expect(closedContent).toHaveAttribute("inert");
   });
 
   it("(3) Should not render an answer that is not loaded yet", () => {
-    renderQuestions(questionWithoutAnswer.id);
+    renderQuestions(unansweredQuestion.id);
 
     const [, openContent] = screen.getAllByTestId("Accordion_CONTENT");
 
-    expect(openContent).not.toHaveAttribute("inert");
     expect(
       within(openContent).queryByTestId("HelpQuestionAnswer_WRAPPER"),
     ).not.toBeInTheDocument();

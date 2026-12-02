@@ -9,17 +9,12 @@ import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 const meta = {
   title: "Components/Help/HelpPopularQuestions",
   component: HelpPopularQuestions,
-  parameters: {
-    layout: "fullscreen",
-  },
-  tags: ["autodocs"],
-  argTypes: {
-    lang: { control: "select", options: ["ru", "kk", "en"] },
-  },
+  parameters: { layout: "fullscreen" },
+  argTypes: { lang: { control: "select", options: ["ru", "kk", "en"] } },
   args: {
     lang: "ru",
-    title: "Популярные вопросы",
-    questions: HELP_POPULAR_QUESTIONS,
+    title: HELP_POPULAR_QUESTIONS.TITLE,
+    questions: HELP_POPULAR_QUESTIONS.ITEMS,
     openQuestionId: null,
     onToggle: fn(),
   },
@@ -38,6 +33,7 @@ export const Default: Story = {
         {...args}
         openQuestionId={openQuestionId}
         onToggle={(id) => {
+          args.onToggle(id);
           updateArgs({ openQuestionId: openQuestionId === id ? null : id });
         }}
       />
