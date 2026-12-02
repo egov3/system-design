@@ -20,6 +20,8 @@ const meta = {
     email: { table: { disable: true } },
     setPhone: { table: { disable: true } },
     setEmail: { table: { disable: true } },
+    onPhoneFocusChange: { table: { disable: true } },
+    onEmailFocusChange: { table: { disable: true } },
   },
   args: {
     lang: "ru",
@@ -28,6 +30,12 @@ const meta = {
     email: "",
     setPhone: fn(),
     setEmail: fn(),
+    isPhoneError: false,
+    phoneHintText: "",
+    onPhoneFocusChange: fn(),
+    isEmailError: false,
+    emailHintText: "",
+    onEmailFocusChange: fn(),
   },
   render: (args) => {
     const [phone, setPhone] = useState<string>("+7(777)123-45-67");
@@ -63,4 +71,13 @@ export const Default: Story = {};
 
 export const WithoutTitle: Story = {
   args: { title: undefined },
+};
+
+export const WithErrors: Story = {
+  args: {
+    isPhoneError: true,
+    phoneHintText: "Некорректный номер телефона",
+    isEmailError: true,
+    emailHintText: "Некорректный email",
+  },
 };

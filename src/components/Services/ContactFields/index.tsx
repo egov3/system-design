@@ -14,6 +14,12 @@ export interface IContactFieldsProps extends ILangProps {
   email: string;
   setPhone: (phone: string) => void;
   setEmail: (email: string) => void;
+  isPhoneError?: boolean;
+  phoneHintText?: string;
+  onPhoneFocusChange?: (isFocused: boolean) => void;
+  isEmailError?: boolean;
+  emailHintText?: string;
+  onEmailFocusChange?: (isFocused: boolean) => void;
 }
 
 const langDic = i18n.ContactFields;
@@ -25,6 +31,12 @@ export const ContactFields = ({
   email,
   setPhone,
   setEmail,
+  isPhoneError,
+  phoneHintText,
+  onPhoneFocusChange,
+  isEmailError,
+  emailHintText,
+  onEmailFocusChange,
 }: IContactFieldsProps) => {
   const id = useId();
 
@@ -41,6 +53,9 @@ export const ContactFields = ({
             setPhone(event.target.value);
           }}
           isClearable={true}
+          isError={isPhoneError}
+          hintText={phoneHintText}
+          setIsFocused={onPhoneFocusChange}
           data-testid="ContactFields_INPUT_PHONE"
         />
         <InputField
@@ -53,6 +68,9 @@ export const ContactFields = ({
             setEmail(event.target.value);
           }}
           isClearable={true}
+          isError={isEmailError}
+          hintText={emailHintText}
+          setIsFocused={onEmailFocusChange}
           data-testid="ContactFields_INPUT_EMAIL"
         />
       </div>
