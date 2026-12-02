@@ -12,6 +12,8 @@ export interface IUploadFileProps {
   files: IUploadedFile[] | IUploadedFile;
   label: string;
   lang: keyof ILangGeneric<string>;
+  description?: string;
+  hint?: string;
   accept?: string;
   isMultiple?: boolean;
   isDisabled?: boolean;
@@ -24,6 +26,8 @@ export const UploadFile = ({
   files,
   label,
   lang,
+  description,
+  hint,
   accept,
   isMultiple = false,
   isDisabled = false,
@@ -49,6 +53,16 @@ export const UploadFile = ({
   };
   return (
     <div className={styles.wrapper} data-testid="UPLOAD_FILE_WRAPPER">
+      {description && (
+        <Typography
+          tag="p"
+          fontClass="body2Regular"
+          className={styles.description}
+          data-testid="UPLOAD_FILE_DESCRIPTION"
+        >
+          {description}
+        </Typography>
+      )}
       {uploadedFiles.length > 0 && (
         <div className={styles.fileList} data-testid="UPLOAD_FILE_LIST">
           {uploadedFiles.map((file) => (
@@ -88,6 +102,16 @@ export const UploadFile = ({
             {label}
           </Typography>
         </Button>
+      )}
+      {hint && (
+        <Typography
+          tag="p"
+          fontClass="caption1Regular"
+          className={styles.hint}
+          data-testid="UPLOAD_FILE_HINT"
+        >
+          {hint}
+        </Typography>
       )}
       <input
         ref={inputRef}

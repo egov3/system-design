@@ -160,4 +160,27 @@ describe("UploadFile", () => {
     expect(onRemove).not.toHaveBeenCalled();
     expect(onSelect).not.toHaveBeenCalled();
   });
+
+  it("(8) Should render the description and the hint only when passed", () => {
+    const { rerender } = render(<UploadFile {...defaultProps} files={[]} />);
+    expect(
+      screen.queryByTestId("UPLOAD_FILE_DESCRIPTION"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId("UPLOAD_FILE_HINT")).not.toBeInTheDocument();
+
+    rerender(
+      <UploadFile
+        {...defaultProps}
+        files={[]}
+        description="Документ, подтверждающий изменения"
+        hint="Допустимые форматы: PDF"
+      />,
+    );
+    expect(screen.getByTestId("UPLOAD_FILE_DESCRIPTION")).toHaveTextContent(
+      "Документ, подтверждающий изменения",
+    );
+    expect(screen.getByTestId("UPLOAD_FILE_HINT")).toHaveTextContent(
+      "Допустимые форматы: PDF",
+    );
+  });
 });

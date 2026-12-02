@@ -82,6 +82,13 @@ export const Uploaded: Story = {
 export const Uploading: Story = {
   args: { files: mockFile("technical-passport.pdf", true) },
 };
+export const WithDescriptionAndHint: Story = {
+  args: {
+    description:
+      "Документ, подтверждающий изменения наименования или адреса у юридического лица",
+    hint: "Допустимые форматы: PDF. Максимальный размер: 15 МБ.",
+  },
+};
 export const ErrorState: Story = {
   args: { files: mockFile("technical-passport.pdf", false, true) },
 };

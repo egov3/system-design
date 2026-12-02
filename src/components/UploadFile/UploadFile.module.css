@@ -8,6 +8,13 @@
 .fileItem {
   width: 100%;
 }
+.description {
+  margin: 0;
+}
+.hint {
+  margin: 0;
+  color: var(--text-secondary);
+}
 .fileInput {
   display: none;
 }
