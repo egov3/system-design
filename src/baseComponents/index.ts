@@ -1,6 +1,6 @@
 import "../styles/colors";
 
-export type { IAccordionProps } from "./Accordion";
+export type { IAccordionProps, TAccordionVariant } from "./Accordion";
 export { Accordion } from "./Accordion";
 export type { IBottomSheetProps } from "./BottomSheet";
 export { BottomSheet } from "./BottomSheet";
