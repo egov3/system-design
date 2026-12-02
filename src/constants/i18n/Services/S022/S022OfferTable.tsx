@@ -34,4 +34,19 @@ export const S022OfferTable = {
     kk: "Тұрақтылығы",
     en: "Permanence",
   },
+  learnForm: {
+    ru: "Форма обучения",
+    kk: "Оқыту нысаны",
+    en: "Study format",
+  },
+  learnLanguage: {
+    ru: "Язык обучения",
+    kk: "Оқыту тілі",
+    en: "Language of instruction",
+  },
+  empty: {
+    ru: "По выбранной программе занятости и профессии сейчас нет доступных предложений. Выберите другую профессию или программу.",
+    kk: "Таңдалған жұмыспен қамту бағдарламасы мен мамандық бойынша қазір қолжетімді ұсыныстар жоқ. Басқа мамандықты немесе бағдарламаны таңдаңыз.",
+    en: "There are no available offers for the selected employment program and occupation. Please choose another occupation or program.",
+  },
 };
