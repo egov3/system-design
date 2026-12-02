@@ -26,6 +26,7 @@ import { ScreenMessage } from "./ScreenMessage";
 import { SearchBar } from "./SearchBar";
 import { SelectBoxButton } from "./SelectBoxButton";
 import { ConsentCheckbox } from "./Services/ConsentCheckbox";
+import { ContactFields } from "./Services/ContactFields";
 import { Feedback } from "./Services/Feedback";
 import { FileUpload } from "./Services/FileUpload";
 import { S022OfferTable } from "./Services/S022/S022OfferTable";
@@ -37,6 +38,7 @@ export const i18n = {
   Calendar,
   Common,
   ConsentCheckbox,
+  ContactFields,
   DropdownSelect,
   DocCard,
   Feedback,
