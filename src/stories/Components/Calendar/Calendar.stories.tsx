@@ -70,7 +70,8 @@ const meta = {
   parameters: { layout: "centered" },
   decorators: [
     (Story, context) =>
-      context.parameters.layout === "fullscreen" ? (
+      context.parameters.layout === "fullscreen" &&
+      context.viewMode === "story" ? (
         <Story />
       ) : (
         <CardWrapperItem>
