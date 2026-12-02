@@ -12,7 +12,8 @@ describe("ServiceStepCard", () => {
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
     expect(wrapper).toHaveClass("stepContent");
-    expect(wrapper).not.toHaveClass("mobileStepCard", "plain");
+    expect(wrapper).not.toHaveClass("mobileStepCard");
+    expect(wrapper).not.toHaveClass("plain");
     expect(wrapper).toHaveTextContent("Шаг 1");
   });
 
@@ -25,7 +26,8 @@ describe("ServiceStepCard", () => {
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
     expect(wrapper).toHaveClass("mobileStepCard", "customCard");
-    expect(wrapper).not.toHaveClass("plain", "stepContent");
+    expect(wrapper).not.toHaveClass("plain");
+    expect(wrapper).not.toHaveClass("stepContent");
     expect(wrapper).toHaveTextContent("Мобильный шаг");
   });
 
@@ -38,6 +40,7 @@ describe("ServiceStepCard", () => {
 
     const wrapper = screen.getByTestId("ServiceStepCard_WRAPPER");
     expect(wrapper).toHaveClass("plain");
-    expect(wrapper).not.toHaveClass("mobileStepCard", "stepContent");
+    expect(wrapper).not.toHaveClass("mobileStepCard");
+    expect(wrapper).not.toHaveClass("stepContent");
   });
 });

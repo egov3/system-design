@@ -8,16 +8,24 @@ import { CardWrapperItem } from "../../CardWrapperItem";
 const meta = {
   title: "Components/Services/ServiceStepCard",
   component: ServiceStepCard,
-  parameters: { layout: "padded" },
-  argTypes: {
-    children: { control: false },
-  },
+  parameters: { layout: "fullscreen" },
+  argTypes: { children: { control: false } },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <Story />
-      </CardWrapperItem>
-    ),
+    (Story, { args }) =>
+      (args.variant ?? "default") === "default" ? (
+        <CardWrapperItem>
+          <Story />
+        </CardWrapperItem>
+      ) : (
+        <div
+          style={{
+            backgroundColor: "var(--surface-surface-1)",
+            padding: "16px 0",
+          }}
+        >
+          <Story />
+        </div>
+      ),
   ],
 } satisfies Meta<typeof ServiceStepCard>;
 
@@ -25,6 +33,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  parameters: { layout: "padded" },
   args: {
     variant: "default",
     children: (
@@ -45,8 +54,6 @@ export const Mobile: Story = {
         </Typography>
         <Typography fontClass="body1Regular" tag="p">
           На себя, на ребёнка или на опекаемого взрослого (старше 18 лет).
-          Длинный текст для проверки переносов и отступов внутри мобильной
-          карточки шага услуги.
         </Typography>
       </>
     ),
