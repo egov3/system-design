@@ -11,7 +11,9 @@ const meta = {
   title: "Components/Services/ServiceStepsContainer",
   component: ServiceStepsContainer,
   parameters: { layout: "centered" },
-  tags: ["autodocs"],
+  argTypes: {
+    children: { control: false },
+  },
 } satisfies Meta<typeof ServiceStepsContainer>;
 
 export default meta;
