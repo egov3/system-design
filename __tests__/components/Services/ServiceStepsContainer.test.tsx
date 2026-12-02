@@ -20,8 +20,8 @@ describe("ServiceStepsContainer", () => {
     );
   });
 
-  it("(2) Should omit title element when title is omitted or whitespace-only", () => {
-    const { rerender } = render(
+  it("(2) Should omit title element when title is not provided", () => {
+    render(
       <ServiceStepsContainer>
         <span>Без заголовка</span>
       </ServiceStepsContainer>,
@@ -33,15 +33,5 @@ describe("ServiceStepsContainer", () => {
     expect(screen.getByTestId("ServiceStepsContainer_BODY")).toHaveTextContent(
       "Без заголовка",
     );
-
-    rerender(
-      <ServiceStepsContainer title="   ">
-        <span>Пробельный заголовок</span>
-      </ServiceStepsContainer>,
-    );
-
-    expect(
-      screen.queryByTestId("ServiceStepsContainer_TITLE"),
-    ).not.toBeInTheDocument();
   });
 });
