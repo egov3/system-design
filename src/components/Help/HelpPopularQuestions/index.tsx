@@ -1,6 +1,8 @@
 import type { ILangProps } from "~interfaces/common";
 import type { ITabItem } from "~interfaces/TabButtons";
 
+import { i18n } from "~constants/i18n";
+
 import { Accordion } from "../../../baseComponents/Accordion";
 import { Label } from "../../../baseComponents/Label";
 import { TabButtons } from "../../../baseComponents/TabButtons";
@@ -14,7 +16,7 @@ import styles from "./HelpPopularQuestions.module.css";
 export interface IHelpPopularQuestion {
   id: string;
   title: string;
-  answer: Omit<IHelpQuestionAnswerProps, "lang"> | null;
+  answer?: Omit<IHelpQuestionAnswerProps, "lang"> | null;
 }
 
 export interface IHelpPopularQuestionsTabs {
@@ -30,6 +32,8 @@ export interface IHelpPopularQuestionsProps extends ILangProps {
   onToggle: (questionId: string) => void;
   tabs?: IHelpPopularQuestionsTabs;
 }
+
+const langDic = i18n.HelpPopularQuestions;
 
 export const HelpPopularQuestions = ({
   lang,
@@ -69,8 +73,18 @@ export const HelpPopularQuestions = ({
           }
           variant="cell"
         >
-          {question.answer !== null && (
+          {question.answer && (
             <HelpQuestionAnswer lang={lang} {...question.answer} />
+          )}
+          {question.answer === null && (
+            <Typography
+              className={styles.empty}
+              data-testid="HelpPopularQuestions_EMPTY"
+              fontClass="body2Regular"
+              tag="p"
+            >
+              {langDic.EmptyAnswer[lang]}
+            </Typography>
           )}
         </Accordion>
       ))}
