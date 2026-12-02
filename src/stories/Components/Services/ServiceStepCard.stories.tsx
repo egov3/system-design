@@ -9,6 +9,9 @@ const meta = {
   title: "Components/Services/ServiceStepCard",
   component: ServiceStepCard,
   parameters: { layout: "padded" },
+  argTypes: {
+    children: { control: false },
+  },
   decorators: [
     (Story) => (
       <CardWrapperItem>
@@ -16,7 +19,6 @@ const meta = {
       </CardWrapperItem>
     ),
   ],
-  tags: ["autodocs"],
 } satisfies Meta<typeof ServiceStepCard>;
 
 export default meta;
@@ -24,6 +26,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
+    variant: "default",
     children: (
       <Typography fontClass="body1Regular" tag="p">
         Содержимое шага услуги (десктопный режим)
@@ -34,7 +37,7 @@ export const Default: Story = {
 
 export const Mobile: Story = {
   args: {
-    isMobile: true,
+    variant: "mobile",
     children: (
       <>
         <Typography fontClass="subtitles2" tag="p">
@@ -52,8 +55,7 @@ export const Mobile: Story = {
 
 export const MobilePlain: Story = {
   args: {
-    isMobile: true,
-    isPlain: true,
+    variant: "mobilePlain",
     children: (
       <Typography fontClass="body1Regular" tag="p">
         Пустое состояние без фона, тени и скругления
