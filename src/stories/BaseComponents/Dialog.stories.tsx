@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
+import { fn } from "storybook/test";
+
 import { Dialog } from "../../baseComponents/Dialog";
 
 const meta: Meta<typeof Dialog> = {
@@ -17,7 +19,7 @@ const meta: Meta<typeof Dialog> = {
   args: {
     lang: "ru",
     header: { title: "Dialog Header" },
-    onClose: () => {},
+    onClose: fn(),
   },
 };
 

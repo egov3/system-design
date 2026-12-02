@@ -1,6 +1,7 @@
 import type React from "react";
 
 import { CloseIcon } from "@egov3/graphics/General/Close";
+import { useId } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -50,14 +51,15 @@ export const Dialog = ({
   wrapperClassName,
   className,
 }: IDialogProps) => {
+  const titleId = useId();
   const Wrapper = isWithOverlay ? Overlay : PlainWrapper;
 
   return (
     <Wrapper className={wrapperClassName}>
       <dialog
         open
-        aria-modal="true"
-        aria-labelledby={header?.title}
+        aria-modal={isWithOverlay || undefined}
+        aria-labelledby={titleId}
         data-testid="Dialog_WRAPPER"
         className={joinClasses(styles.dialog, SIZE_CLASS[size], className)}
       >
@@ -84,6 +86,7 @@ export const Dialog = ({
                 <Typography
                   tag="h3"
                   fontClass="subtitles2"
+                  id={titleId}
                   className={styles.title}
                   data-testid="Dialog_TITLE"
                 >
