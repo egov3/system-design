@@ -11,17 +11,17 @@ describe("ServiceStepsContainer", () => {
     );
 
     const wrapper = screen.getByTestId("ServiceStepsContainer_WRAPPER");
+    const title = screen.getByTestId("ServiceStepsContainer_TITLE");
     expect(wrapper).toHaveClass("container", "customWrapper");
-    expect(screen.getByTestId("ServiceStepsContainer_TITLE")).toHaveTextContent(
-      "Услуга P7.04",
-    );
+    expect(title.tagName).toBe("H1");
+    expect(title).toHaveTextContent("Услуга P7.04");
     expect(screen.getByTestId("ServiceStepsContainer_BODY")).toHaveTextContent(
       "Контент шага",
     );
   });
 
-  it("(2) Should omit title element when title is not provided", () => {
-    render(
+  it("(2) Should omit title element when title is omitted or whitespace-only", () => {
+    const { rerender } = render(
       <ServiceStepsContainer>
         <span>Без заголовка</span>
       </ServiceStepsContainer>,
@@ -33,5 +33,15 @@ describe("ServiceStepsContainer", () => {
     expect(screen.getByTestId("ServiceStepsContainer_BODY")).toHaveTextContent(
       "Без заголовка",
     );
+
+    rerender(
+      <ServiceStepsContainer title="   ">
+        <span>Пробельный заголовок</span>
+      </ServiceStepsContainer>,
+    );
+
+    expect(
+      screen.queryByTestId("ServiceStepsContainer_TITLE"),
+    ).not.toBeInTheDocument();
   });
 });
