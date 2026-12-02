@@ -21,13 +21,22 @@ const meta = {
   title: "Components/Services/GAZ01/GAZ01GasEquipmentModal",
   component: GAZ01GasEquipmentModal,
   parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+  argTypes: {
+    lang: { control: "select", options: ["ru", "kk", "en"] },
+    typeOptions: { control: false },
+    values: { control: false },
+    isAddDisabled: { control: false },
+    onChange: { table: { disable: true } },
+    onAdd: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+  },
   args: {
     lang: "ru",
     equipmentOptions: EQUIPMENT_OPTIONS,
     typeOptions: [
       { value: "01", label: "2 конфорки" },
       { value: "02", label: "4 конфорки" },
-      { value: "03", label: "5 конфорки" },
+      { value: "03", label: "5 конфорок" },
     ],
     values: { equipment: "", type: "", quantity: "", gasConsumption: "" },
     isAddDisabled: true,
@@ -44,7 +53,13 @@ const meta = {
         isAddDisabled={Object.values(args.values).some((value) => !value)}
         onChange={(field, value) => {
           args.onChange(field, value);
-          updateArgs({ values: { ...args.values, [field]: value } });
+          updateArgs({
+            values: {
+              ...args.values,
+              [field]: value,
+              ...(field === "equipment" && { type: "" }),
+            },
+          });
         }}
       />
     );

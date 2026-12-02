@@ -50,7 +50,7 @@ export const GAZ01GasEquipmentModal = ({
       {
         text: langDic.add[lang],
         isDisabled: isAddDisabled,
-        dataTestid: "GAZ01GasEquipmentModal_ADD_BUTTON",
+        dataTestid: "GAZ01GasEquipmentModal_ADD_BTN",
         onClick: onAdd,
       },
     ]}
@@ -79,25 +79,27 @@ export const GAZ01GasEquipmentModal = ({
       />
       <InputField
         id="GAZ01GasEquipmentQuantity"
-        type="number"
+        type="text"
+        inputMode="numeric"
         labelText={langDic.quantity[lang]}
         aria-label={langDic.quantity[lang]}
         value={values.quantity}
         onChange={(event) => {
           onChange("quantity", event.target.value);
         }}
-        data-testid="GAZ01GasEquipmentModal_QUANTITY"
+        data-testid="GAZ01GasEquipmentModal_INPUT_QUANTITY"
       />
       <InputField
         id="GAZ01GasEquipmentGasConsumption"
-        type="number"
+        type="text"
+        inputMode="decimal"
         labelText={langDic.gasConsumption[lang]}
         aria-label={langDic.gasConsumption[lang]}
         value={values.gasConsumption}
         onChange={(event) => {
           onChange("gasConsumption", event.target.value);
         }}
-        data-testid="GAZ01GasEquipmentModal_GAS_CONSUMPTION"
+        data-testid="GAZ01GasEquipmentModal_INPUT_GAS_CONSUMPTION"
       />
     </div>
   </Modal>
