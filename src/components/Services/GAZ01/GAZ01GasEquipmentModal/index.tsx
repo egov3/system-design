@@ -55,7 +55,7 @@ export const GAZ01GasEquipmentModal = ({
       },
     ]}
   >
-    <div className={styles.fields}>
+    <div className={styles.fields} data-testid="GAZ01GasEquipmentModal_FIELDS">
       <DropdownSelect
         lang={lang}
         name="GAZ01GasEquipment"
