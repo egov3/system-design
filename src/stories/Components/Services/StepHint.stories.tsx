@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
+import { Button } from "~baseComponents";
 import { StepHint } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
@@ -25,11 +26,8 @@ const meta = {
 } satisfies Meta<typeof StepHint>;
 
 export default meta;
-
 type Story = StoryObj<typeof meta>;
-
 export const Default: Story = {};
-
 export const SeveralLines: Story = {
   args: {
     hints: [
@@ -38,4 +36,7 @@ export const SeveralLines: Story = {
       "Для дальнейшего оказания услуги обязательно подтвердите согласие.",
     ],
   },
+};
+export const WithButton: Story = {
+  args: { button: <Button variant="tinted">Добавить члена семьи</Button> },
 };

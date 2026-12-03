@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { StepsLabel } from "~components";
+import { SectionTitle } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
 
 const meta = {
-  title: "Components/Services/StepsLabel",
-  component: StepsLabel,
+  title: "Components/Services/SectionTitle",
+  component: SectionTitle,
   parameters: {
     layout: "centered",
   },
@@ -21,7 +21,7 @@ const meta = {
       </CardWrapperItem>
     ),
   ],
-} satisfies Meta<typeof StepsLabel>;
+} satisfies Meta<typeof SectionTitle>;
 
 export default meta;
 

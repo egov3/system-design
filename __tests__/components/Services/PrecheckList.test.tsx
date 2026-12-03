@@ -22,11 +22,9 @@ const checks: IPrecheckListItem[] = [
   },
 ];
 
-const hint = "Проверка может занять до одной минуты";
-
 describe("PrecheckList", () => {
-  it("(1) Should render a title and a status text for every check and the hint", () => {
-    render(<PrecheckList checks={checks} hint={hint} />);
+  it("(1) Should render a title and a status text for every check", () => {
+    render(<PrecheckList checks={checks} />);
 
     const titles = screen.getAllByTestId("PrecheckList_CHECK_TITLE");
     const statuses = screen.getAllByTestId("PrecheckList_CHECK_STATUS");
@@ -38,11 +36,10 @@ describe("PrecheckList", () => {
     expect(statuses[0]).toHaveTextContent("Проверка пройдена");
     expect(statuses[1]).toHaveTextContent("Проверка не пройдена");
     expect(statuses[2]).toHaveTextContent("Идет проверка");
-    expect(screen.getByTestId("PrecheckList_HINT")).toHaveTextContent(hint);
   });
 
   it("(2) Should style the status text and the hidden icon by the check status", () => {
-    render(<PrecheckList checks={checks} hint={hint} />);
+    render(<PrecheckList checks={checks} />);
 
     const statuses = screen.getAllByTestId("PrecheckList_CHECK_STATUS");
     const icons = screen

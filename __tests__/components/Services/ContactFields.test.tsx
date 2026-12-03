@@ -18,7 +18,7 @@ describe("ContactFields", () => {
         setEmail={setEmail}
       />,
     );
-    expect(screen.getByTestId("StepsLabel_TITLE")).toHaveTextContent(title);
+    expect(screen.getByTestId("SectionTitle_TEXT")).toHaveTextContent(title);
     expect(screen.getByTestId("ContactFields_INPUT_PHONE")).toHaveValue(
       "+7(777)123-45-67",
     );
@@ -44,6 +44,6 @@ describe("ContactFields", () => {
       />,
     );
 
-    expect(screen.queryByTestId("StepsLabel_TITLE")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("SectionTitle_TEXT")).not.toBeInTheDocument();
   });
 });

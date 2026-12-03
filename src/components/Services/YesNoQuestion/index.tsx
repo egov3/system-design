@@ -3,7 +3,8 @@ import type { ILangProps } from "~interfaces/common";
 import { i18n } from "~constants/i18n";
 
 import { RadioGroup } from "../../../baseComponents/RadioGroup";
-import { StepsLabel } from "../StepsLabel";
+import { SectionTitle } from "../SectionTitle";
+import styles from "./YesNoQuestion.module.css";
 
 export type TYesNoAnswer = "yes" | "no";
 
@@ -21,8 +22,8 @@ export const YesNoQuestion = ({
   answer,
   onChange,
 }: IYesNoQuestionProps) => (
-  <div data-testid="YesNoQuestion_WRAPPER">
-    <StepsLabel label={question} />
+  <div className={styles.wrapper} data-testid="YesNoQuestion_WRAPPER">
+    <SectionTitle label={question} />
     <RadioGroup
       name={name}
       direction="horizontal"
