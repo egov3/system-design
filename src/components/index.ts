@@ -65,6 +65,8 @@ export type { IQRAppButtonProps } from "./QRAppButton";
 export { QRAppButton } from "./QRAppButton";
 export type { IConsentCheckboxProps } from "./Services/ConsentCheckbox";
 export { ConsentCheckbox } from "./Services/ConsentCheckbox";
+export type { IEDSRegisterPhoneHintProps } from "./Services/EDS/EDSRegisterPhoneHint";
+export { EDSRegisterPhoneHint } from "./Services/EDS/EDSRegisterPhoneHint";
 export type { IFeedbackProps } from "./Services/Feedback";
 export { Feedback } from "./Services/Feedback";
 export type { IFileForUploadProps } from "./Services/FileForUpload";
