@@ -127,6 +127,12 @@ export const MobilePeriod: Story = {
   },
   parameters: {
     layout: "fullscreen",
+    docs: {
+      story: {
+        inline: false,
+        height: "560px",
+      },
+    },
   },
   render: (args) => <MobilePeriodCalendarPreview {...args} />,
 };
