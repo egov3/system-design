@@ -3,14 +3,18 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { fn } from "storybook/test";
 
 import { Typography } from "~baseComponents";
-import { NextStepComponent, ServiceStepsContainer } from "~components";
+import {
+  NextStepComponent,
+  ServiceStepCard,
+  ServiceStepsContainer,
+} from "~components";
 
-import { CardWrapperItem } from "../../CardWrapperItem";
+const handleNextStepClick = fn();
 
 const meta = {
   title: "Components/Services/ServiceStepsContainer",
   component: ServiceStepsContainer,
-  parameters: { layout: "centered" },
+  parameters: { layout: "fullscreen" },
   argTypes: {
     children: { control: false },
   },
@@ -20,38 +24,29 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const renderMobileFrame: Story["render"] = (args) => (
-  <CardWrapperItem>
-    <div
-      style={{
-        width: "375px",
-        height: "360px",
-        overflowY: "auto",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: "var(--surface-surface-1)",
-        borderRadius: "12px",
-      }}
-    >
-      <ServiceStepsContainer title={args.title} className={args.className}>
-        <div
-          style={{
-            margin: "0 16px",
-            padding: "16px",
-            borderRadius: "12px",
-            backgroundColor: "var(--surface-surface-2)",
-          }}
-        >
-          {args.children}
-        </div>
-        <NextStepComponent
-          lang="ru"
-          disabled={false}
-          isMobile={true}
-          handleNextStepClick={fn()}
-        />
-      </ServiceStepsContainer>
-    </div>
-  </CardWrapperItem>
+  <div
+    style={{
+      width: 390,
+      height: 700,
+      margin: "0 auto",
+      overflowY: "auto",
+      display: "flex",
+      flexDirection: "column",
+      borderRadius: 24,
+      border: "1px solid var(--icon-tertiary, #ccc)",
+      backgroundColor: "var(--surface-surface-1)",
+    }}
+  >
+    <ServiceStepsContainer title={args.title} className={args.className}>
+      <ServiceStepCard variant="mobile">{args.children}</ServiceStepCard>
+      <NextStepComponent
+        lang="ru"
+        disabled={false}
+        isMobile={true}
+        handleNextStepClick={handleNextStepClick}
+      />
+    </ServiceStepsContainer>
+  </div>
 );
 
 export const Default: Story = {
@@ -72,6 +67,24 @@ export const WithoutTitle: Story = {
       <Typography fontClass="body1Regular" tag="p">
         Контент шага без заголовка
       </Typography>
+    ),
+  },
+  render: renderMobileFrame,
+};
+
+export const LongContent: Story = {
+  args: {
+    title:
+      "Выдача сведений о состоянии здоровья из наркологической, психиатрической и противотуберкулёзной организаций",
+    children: (
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {Array.from({ length: 8 }, (_, idx) => (
+          <Typography key={idx} fontClass="body1Regular" tag="p">
+            Пункт {idx + 1}: длинный контент шага для проверки скролла и
+            прижатия кнопки «Далее».
+          </Typography>
+        ))}
+      </div>
     ),
   },
   render: renderMobileFrame,
