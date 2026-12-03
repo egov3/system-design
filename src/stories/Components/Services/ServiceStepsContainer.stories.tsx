@@ -33,7 +33,7 @@ const renderMobileFrame: Story["render"] = (args) => (
       display: "flex",
       flexDirection: "column",
       borderRadius: 24,
-      border: "1px solid var(--icon-tertiary, #ccc)",
+      border: "1px solid var(--border-stroke-primary)",
       backgroundColor: "var(--surface-surface-1)",
     }}
   >
