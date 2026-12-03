@@ -13,7 +13,6 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: flyDown 1s;
 }
 
 .sizeS {
@@ -26,27 +25,6 @@
 
 .sizeL {
   width: 900px;
-}
-
-.noAnimation {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dialog {
-    animation: none;
-  }
-}
-
-@keyframes flyDown {
-  from {
-    transform: translateY(-1000px);
-    opacity: 0.1;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
 }
 
 .header {
@@ -88,25 +66,6 @@
 
 .bodyScroll {
   overflow-y: auto;
-}
-
-.bodyScroll::-webkit-scrollbar {
-  width: 4px;
-}
-
-.bodyScroll::-webkit-scrollbar-track {
-  background-color: var(--surface-surface-3);
-  border-radius: 999px;
-  margin-block: 16px;
-}
-
-.bodyScroll::-webkit-scrollbar-thumb {
-  background-color: var(--surface-surface-4);
-  border-radius: 999px;
-}
-
-.bodyScroll::-webkit-scrollbar-button {
-  display: none;
 }
 
 .footer {

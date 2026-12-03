@@ -48,7 +48,6 @@ export interface IDialogProps extends ILangProps {
   isDividerBottom?: boolean;
   isContentScroll?: boolean;
   isWithOverlay?: boolean;
-  isAnimated?: boolean;
   wrapperClassName?: string;
   className?: string;
 }
@@ -80,7 +79,6 @@ export const Dialog = ({
   isDividerBottom = false,
   isContentScroll = true,
   isWithOverlay = true,
-  isAnimated = true,
   wrapperClassName,
   className,
 }: IDialogProps) => {
@@ -95,12 +93,7 @@ export const Dialog = ({
         aria-modal={isWithOverlay || undefined}
         aria-labelledby={header?.title ? titleId : undefined}
         data-testid="Dialog_WRAPPER"
-        className={joinClasses(
-          styles.dialog,
-          SIZE_CLASS[size],
-          !isAnimated && styles.noAnimation,
-          className,
-        )}
+        className={joinClasses(styles.dialog, SIZE_CLASS[size], className)}
       >
         {header && (
           <div

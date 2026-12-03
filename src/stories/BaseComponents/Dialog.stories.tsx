@@ -1,8 +1,25 @@
-import type { Meta, StoryObj } from "@storybook/react-webpack5";
+"use client";
 
-import { fn } from "storybook/test";
+import type { Meta, StoryObj } from "@storybook/react";
 
-import { Dialog } from "../../baseComponents/Dialog";
+import { useState } from "react";
+
+import { Button, Dialog } from "~baseComponents";
+
+type DialogProps = React.ComponentProps<typeof Dialog>;
+
+const DialogWithState: React.FC<DialogProps> = (args) => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)} size="small" variant="tinted">
+        Открыть диалог
+      </Button>
+      {isOpen && <Dialog {...args} onClose={() => setIsOpen(false)} />}
+    </>
+  );
+};
 
 const meta: Meta<typeof Dialog> = {
   title: "BaseComponents/Dialog",
@@ -12,15 +29,33 @@ const meta: Meta<typeof Dialog> = {
     docs: {
       story: {
         inline: false,
-        iframeHeight: 320,
+        iframeHeight: 640,
       },
     },
   },
   args: {
     lang: "ru",
+    size: "S",
+    isDividerTop: false,
+    isDividerBottom: true,
+    isContentScroll: true,
+    isWithOverlay: true,
     header: { title: "Dialog Header" },
-    onClose: fn(),
+    children: <div style={{ padding: "16px 0" }}>Dialog content</div>,
+    additionalButton: { text: "Contact Support", onClick: () => {} },
+    footerButtons: [
+      { text: "Cancel", onClick: () => {}, variant: "secondary" },
+      { text: "Approve", onClick: () => {} },
+    ],
   },
+  argTypes: {
+    size: { control: "select", options: ["S", "M", "L"] },
+    isDividerTop: { control: "boolean" },
+    isDividerBottom: { control: "boolean" },
+    isContentScroll: { control: "boolean" },
+    isWithOverlay: { control: "boolean" },
+  },
+  render: (args) => <DialogWithState {...args} />,
 };
 
 export default meta;
