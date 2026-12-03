@@ -8,21 +8,22 @@ export interface IStepHintProps {
   button?: JSX.Element;
 }
 
-export const StepHint = ({ hints, button }: IStepHintProps) => (
-  <div className={styles.wrapper} data-testid="StepHint_WRAPPER">
-    <div className={styles.hints} data-testid="StepHint_HINTS">
-      {hints.map((hint) => (
-        <Typography
-          key={hint}
-          tag="p"
-          fontClass="caption1Regular"
-          className={styles.hint}
-          data-testid="StepHint_TEXT"
-        >
-          {hint}
-        </Typography>
-      ))}
+export const StepHint = ({ hints, button }: IStepHintProps) =>
+  (hints.length > 0 || button) && (
+    <div className={styles.wrapper} data-testid="StepHint_WRAPPER">
+      <div className={styles.hints} data-testid="StepHint_HINTS">
+        {hints.map((hint) => (
+          <Typography
+            key={hint}
+            tag="p"
+            fontClass="caption1Regular"
+            className={styles.hint}
+            data-testid="StepHint_TEXT"
+          >
+            {hint}
+          </Typography>
+        ))}
+      </div>
+      {button}
     </div>
-    {button}
-  </div>
-);
+  );
