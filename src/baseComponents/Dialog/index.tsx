@@ -185,6 +185,7 @@ export const Dialog = ({
                 {footerButtons.map((item) => (
                   <Button
                     key={item.text}
+                    aria-label={item.text}
                     data-testid={item.dataTestid}
                     className={joinClasses(
                       styles.footerActionButton,

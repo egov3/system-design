@@ -4,6 +4,7 @@ import { useState } from "react";
 import { fn } from "storybook/test";
 
 import { Button } from "~baseComponents";
+
 import { Dialog } from "../../baseComponents/Dialog";
 
 type DialogProps = React.ComponentProps<typeof Dialog>;
@@ -13,10 +14,22 @@ const DialogWithState: React.FC<DialogProps> = (args) => {
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)} size="small" variant="tinted">
+      <Button
+        aria-label="Открыть диалог"
+        onClick={() => setIsOpen(true)}
+        size="small"
+        variant="tinted"
+      >
         Открыть диалог
       </Button>
-      {isOpen && <Dialog {...args} onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <Dialog
+          {...args}
+          onClose={() => {
+            setIsOpen(false);
+          }}
+        />
+      )}
     </>
   );
 };
