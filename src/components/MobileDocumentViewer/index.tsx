@@ -58,17 +58,20 @@ export const MobileDocumentViewer = ({
         </Button>
       )}
     </header>
-    <div className={styles.body} data-testid="MobileDocumentViewer_BODY">
-      {isLoading ? (
+    <div
+      className={styles.body}
+      data-testid="MobileDocumentViewer_BODY"
+      aria-busy={isLoading}
+    >
+      {isLoading && (
         <div
           className={styles.loading}
           data-testid="MobileDocumentViewer_LOADING"
         >
           <Loader />
         </div>
-      ) : (
-        children
       )}
+      {children}
     </div>
   </div>
 );

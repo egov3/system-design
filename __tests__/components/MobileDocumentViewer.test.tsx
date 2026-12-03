@@ -15,6 +15,10 @@ describe("MobileDocumentViewer", () => {
     render(<MobileDocumentViewer {...props} />);
     expect(screen.getByRole("heading")).toHaveTextContent(props.title);
     expect(screen.getByTestId("Document_CONTENT")).toBeInTheDocument();
+    expect(screen.getByTestId("MobileDocumentViewer_BODY")).toHaveAttribute(
+      "aria-busy",
+      "false",
+    );
     expect(screen.queryByTestId("MobileDocumentViewer_SHARE_BTN")).toBeNull();
   });
 
@@ -27,11 +31,15 @@ describe("MobileDocumentViewer", () => {
     expect(share.onClick).toHaveBeenCalledTimes(1);
   });
 
-  it("(3) Should show the loader instead of the document", () => {
+  it("(3) Should show the loader over the document", () => {
     render(<MobileDocumentViewer {...props} isLoading />);
+    expect(screen.getByTestId("MobileDocumentViewer_BODY")).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
     expect(
       screen.getByTestId("MobileDocumentViewer_LOADING"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("Document_CONTENT")).toBeNull();
+    expect(screen.getByTestId("Document_CONTENT")).toBeInTheDocument();
   });
 });
