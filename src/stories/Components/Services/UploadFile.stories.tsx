@@ -5,6 +5,7 @@ import { type ComponentProps, useState } from "react";
 import type { IUploadedFile } from "src/components/Services/FileForUpload";
 
 import { UploadFile } from "~components";
+import { UPLOAD_FILE_MOCK } from "~constants/mock/UploadFile";
 
 const mockFile = (
   name: string,
@@ -84,9 +85,8 @@ export const Uploading: Story = {
 };
 export const WithDescriptionAndHint: Story = {
   args: {
-    description:
-      "Документ, подтверждающий изменения наименования или адреса у юридического лица",
-    hint: "Допустимые форматы: PDF. Максимальный размер: 15 МБ.",
+    description: UPLOAD_FILE_MOCK.DESCRIPTION,
+    hint: UPLOAD_FILE_MOCK.HINT,
   },
 };
 export const ErrorState: Story = {

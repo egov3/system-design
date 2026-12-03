@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { IUploadedFile } from "src/components/Services/FileForUpload";
 
 import { UploadFile } from "~components";
+import { UPLOAD_FILE_MOCK } from "~constants/mock/UploadFile";
 
 const createUploadedFile = (id: string, name: string): IUploadedFile => ({
   id,
@@ -175,20 +176,20 @@ describe("UploadFile", () => {
       <UploadFile
         {...defaultProps}
         files={[]}
-        description="Документ, подтверждающий изменения"
-        hint="Допустимые форматы: PDF"
+        description={UPLOAD_FILE_MOCK.DESCRIPTION}
+        hint={UPLOAD_FILE_MOCK.HINT}
       />,
     );
     expect(screen.getByTestId("UPLOAD_FILE_DESCRIPTION")).toHaveTextContent(
-      "Документ, подтверждающий изменения",
+      UPLOAD_FILE_MOCK.DESCRIPTION,
     );
     expect(screen.getByTestId("UPLOAD_FILE_HINT")).toHaveTextContent(
-      "Допустимые форматы: PDF",
+      UPLOAD_FILE_MOCK.HINT,
     );
     expect(
       screen.getByTestId("UPLOAD_BUTTON_FILE"),
     ).toHaveAccessibleDescription(
-      "Документ, подтверждающий изменения Допустимые форматы: PDF",
+      `${UPLOAD_FILE_MOCK.DESCRIPTION} ${UPLOAD_FILE_MOCK.HINT}`,
     );
   });
 });

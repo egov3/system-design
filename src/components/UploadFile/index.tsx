@@ -63,7 +63,6 @@ export const UploadFile = ({
           id={descriptionId}
           tag="p"
           fontClass="body2Regular"
-          className={styles.description}
           data-testid="UPLOAD_FILE_DESCRIPTION"
         >
           {description}
