@@ -1,0 +1,56 @@
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
+
+import { useArgs } from "storybook/preview-api";
+import { fn } from "storybook/test";
+
+import { GAZ01GasEquipmentModal } from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
+
+const EQUIPMENT_OPTIONS = [
+  { value: "01", label: "Газовая плита" },
+  {
+    value: "02",
+    label: "Газовый котёл (отопление и колонка газовая водонагревательная)",
+  },
+  { value: "03", label: "Газовый котёл (отопление)" },
+  { value: "04", label: "Газовый котёл (колонка газовая водонагревательная)" },
+  { value: "05", label: "Баня" },
+  { value: "06", label: "Другое" },
+];
+
+const meta = {
+  title: "Components/Services/GAZ01/GAZ01GasEquipmentModal",
+  component: GAZ01GasEquipmentModal,
+  parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+  args: {
+    lang: "ru",
+    equipmentOptions: EQUIPMENT_OPTIONS,
+    typeOptions: [
+      { value: "01", label: "2 конфорки" },
+      { value: "02", label: "4 конфорки" },
+      { value: "03", label: "5 конфорки" },
+    ],
+    values: { equipment: "", type: "", quantity: "", gasConsumption: "" },
+    isAddDisabled: true,
+    onChange: fn(),
+    onAdd: fn(),
+    onClose: fn(),
+  },
+  render: (args) => {
+    const [, updateArgs] = useArgs();
+    return (
+      <GAZ01GasEquipmentModal
+        {...args}
+        typeOptions={args.values.equipment ? args.typeOptions : []}
+        isAddDisabled={Object.values(args.values).some((value) => !value)}
+        onChange={(field, value) => {
+          args.onChange(field, value);
+          updateArgs({ values: { ...args.values, [field]: value } });
+        }}
+      />
+    );
+  },
+} satisfies Meta<typeof GAZ01GasEquipmentModal>;
+
+export default meta;
+
+export const Default: StoryObj<typeof meta> = {};
