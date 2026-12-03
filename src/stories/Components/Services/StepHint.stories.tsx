@@ -8,9 +8,8 @@ import { CardWrapperItem } from "../../CardWrapperItem";
 const meta = {
   title: "Components/Services/StepHint",
   component: StepHint,
-  parameters: {
-    layout: "centered",
-  },
+  parameters: { layout: "centered" },
+  argTypes: { button: { control: false } },
   args: {
     hints: [
       "Для дальнейшего оказания услуги обязательно подтвердите согласие.",
@@ -38,5 +37,11 @@ export const SeveralLines: Story = {
   },
 };
 export const WithButton: Story = {
-  args: { button: <Button variant="tinted">Добавить члена семьи</Button> },
+  args: {
+    button: (
+      <Button variant="tinted" aria-label="Добавить члена семьи">
+        Добавить члена семьи
+      </Button>
+    ),
+  },
 };
