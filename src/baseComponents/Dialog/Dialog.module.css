@@ -71,6 +71,7 @@
 .footer {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 16px;
   padding: 16px 24px 24px;
@@ -81,13 +82,13 @@
 }
 
 .footerLeft {
-  flex-shrink: 0;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .footerRight {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 1 264px;
+  min-width: min(100%, 264px);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -95,7 +96,9 @@
 }
 
 .footerActionButton {
-  min-width: 128px;
+  flex: 1 1 128px;
+  min-width: 0;
+  max-width: 128px;
   padding: 10px 20px;
 }
 
