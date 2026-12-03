@@ -167,6 +167,9 @@ describe("UploadFile", () => {
       screen.queryByTestId("UPLOAD_FILE_DESCRIPTION"),
     ).not.toBeInTheDocument();
     expect(screen.queryByTestId("UPLOAD_FILE_HINT")).not.toBeInTheDocument();
+    expect(screen.getByTestId("UPLOAD_BUTTON_FILE")).not.toHaveAttribute(
+      "aria-describedby",
+    );
 
     rerender(
       <UploadFile
@@ -181,6 +184,11 @@ describe("UploadFile", () => {
     );
     expect(screen.getByTestId("UPLOAD_FILE_HINT")).toHaveTextContent(
       "Допустимые форматы: PDF",
+    );
+    expect(
+      screen.getByTestId("UPLOAD_BUTTON_FILE"),
+    ).toHaveAccessibleDescription(
+      "Документ, подтверждающий изменения Допустимые форматы: PDF",
     );
   });
 });

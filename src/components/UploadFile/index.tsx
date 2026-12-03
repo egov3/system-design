@@ -1,5 +1,5 @@
 import { AttachFileAddIcon } from "@egov3/graphics/Additional/AttachFileAdd";
-import { useRef, useState, type ChangeEvent } from "react";
+import { useId, useRef, useState, type ChangeEvent } from "react";
 
 import { ILangGeneric } from "~interfaces/common";
 
@@ -36,6 +36,11 @@ export const UploadFile = ({
   onRemove,
 }: IUploadFileProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const descriptionId = useId();
+  const hintId = useId();
+  const describedBy =
+    [description && descriptionId, hint && hintId].filter(Boolean).join(" ") ||
+    undefined;
   const [selecting, setSelecting] = useState(false);
   const isDisabledValue = isDisabled || isLoading || selecting;
   const uploadedFiles = Array.isArray(files) ? files : [files];
@@ -55,6 +60,7 @@ export const UploadFile = ({
     <div className={styles.wrapper} data-testid="UPLOAD_FILE_WRAPPER">
       {description && (
         <Typography
+          id={descriptionId}
           tag="p"
           fontClass="body2Regular"
           className={styles.description}
@@ -86,6 +92,7 @@ export const UploadFile = ({
           disabled={isDisabledValue}
           onClick={() => inputRef.current?.click()}
           aria-label={label}
+          aria-describedby={describedBy}
         >
           <AttachFileAddIcon
             data-testid="ATTACH_FILE_ICON"
@@ -105,6 +112,7 @@ export const UploadFile = ({
       )}
       {hint && (
         <Typography
+          id={hintId}
           tag="p"
           fontClass="caption1Regular"
           className={styles.hint}
