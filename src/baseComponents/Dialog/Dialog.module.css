@@ -19,14 +19,6 @@
   width: 480px;
 }
 
-.sizeM {
-  width: 720px;
-}
-
-.sizeL {
-  width: 900px;
-}
-
 .header {
   flex-shrink: 0;
   display: flex;

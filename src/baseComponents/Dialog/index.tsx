@@ -15,7 +15,7 @@ import { Overlay } from "../Overlay";
 import { Typography } from "../Typography";
 import styles from "./Dialog.module.css";
 
-export type TDialogSize = "S" | "M" | "L";
+export type TDialogSize = "S";
 
 export interface IDialogAction {
   text: string;
@@ -56,8 +56,6 @@ const EMPTY_FOOTER_BUTTONS: IDialogFooterButton[] = [];
 
 const SIZE_CLASS: Record<TDialogSize, string> = {
   S: styles.sizeS,
-  M: styles.sizeM,
-  L: styles.sizeL,
 };
 
 const PlainWrapper = (

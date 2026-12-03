@@ -63,7 +63,7 @@ const meta: Meta<typeof Dialog> = {
   },
   argTypes: {
     children: { control: false },
-    size: { control: "select", options: ["S", "M", "L"] },
+    size: { control: "select", options: ["S"] },
     isDividerTop: { control: "boolean" },
     isDividerBottom: { control: "boolean" },
     isContentScroll: { control: "boolean" },
