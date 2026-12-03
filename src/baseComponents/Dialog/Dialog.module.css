@@ -101,13 +101,9 @@
 
 .additionalButton {
   padding: 10px 0;
-  border: none;
-  background: transparent;
   color: var(--text-secondary);
-  cursor: pointer;
 }
 
 .additionalButton:disabled {
   color: var(--text-disabled-color);
-  cursor: not-allowed;
 }

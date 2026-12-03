@@ -159,10 +159,12 @@ export const Dialog = ({
               isDividerBottom && styles.footerDivider,
             )}
           >
-            <div className={styles.footerLeft}>
+            <div className={styles.footerLeft} data-testid="Dialog_FOOTER_LEFT">
               {additionalButton && (
-                <button
-                  type="button"
+                <Button
+                  variant="text"
+                  size="medium"
+                  aria-label={additionalButton.text}
                   data-testid={additionalButton.dataTestid}
                   className={joinClasses(
                     styles.additionalButton,
@@ -172,11 +174,14 @@ export const Dialog = ({
                   onClick={additionalButton.onClick}
                 >
                   {additionalButton.text}
-                </button>
+                </Button>
               )}
             </div>
             {footerButtons.length > 0 && (
-              <div className={styles.footerRight}>
+              <div
+                className={styles.footerRight}
+                data-testid="Dialog_FOOTER_RIGHT"
+              >
                 {footerButtons.map((item) => (
                   <Button
                     key={item.text}
