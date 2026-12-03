@@ -3,7 +3,10 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
-import { GAZ01GasEquipmentModal } from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
+import {
+  GAZ01GasEquipmentModal,
+  type IGAZ01GasEquipmentValues,
+} from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
 
 const EQUIPMENT_OPTIONS = [
   { value: "01", label: "Газовая плита" },
@@ -16,6 +19,21 @@ const EQUIPMENT_OPTIONS = [
   { value: "05", label: "Баня" },
   { value: "06", label: "Другое" },
 ];
+
+const toDecimal = (value: string) => {
+  const digitsAndDots = value.replaceAll(",", ".").replace(/[^\d.]/g, "");
+  const [whole, ...fraction] = digitsAndDots.split(".");
+  return fraction.length ? `${whole}.${fraction.join("")}` : whole;
+};
+
+const filterNumericValue = (
+  field: keyof IGAZ01GasEquipmentValues,
+  value: string,
+) => {
+  if (field === "quantity") return value.replace(/\D/g, "");
+  if (field === "gasConsumption") return toDecimal(value);
+  return value;
+};
 
 const meta = {
   title: "Components/Services/GAZ01/GAZ01GasEquipmentModal",
@@ -56,7 +74,7 @@ const meta = {
           updateArgs({
             values: {
               ...args.values,
-              [field]: value,
+              [field]: filterNumericValue(field, value),
               ...(field === "equipment" && { type: "" }),
             },
           });

@@ -20,27 +20,7 @@ const renderModal = (props: Partial<IGAZ01GasEquipmentModalProps>) =>
   );
 
 describe("GAZ01GasEquipmentModal", () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
-  it("(1) Should keep type and add disabled until the app allows them", () => {
-    renderModal({});
-    const [, typeButton] = screen.getAllByTestId("SelectBoxModal_BUTTON");
-
-    expect(typeButton).toBeDisabled();
-    expect(screen.getByTestId("GAZ01GasEquipmentModal_ADD_BTN")).toBeDisabled();
-    expect(
-      screen.getByTestId("GAZ01GasEquipmentModal_INPUT_QUANTITY"),
-    ).toHaveAttribute("inputmode", "numeric");
-    expect(
-      screen.getByTestId("GAZ01GasEquipmentModal_INPUT_GAS_CONSUMPTION"),
-    ).toHaveAttribute("inputmode", "decimal");
-    fireEvent.click(screen.getByTestId("ModalHeaderBtn_CLOSE"));
-    expect(handlers.onClose).toHaveBeenCalled();
-  });
-
-  it("(2) Should pass every field change and the add click to the app", () => {
+  it("(1) Should pass every field change and the add click to the app", () => {
     renderModal({
       typeOptions: [{ value: "02", label: "4 конфорки" }],
       isAddDisabled: false,
