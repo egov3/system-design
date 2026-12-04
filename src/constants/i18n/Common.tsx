@@ -29,6 +29,11 @@ export const Common = {
     kk: "Жабу",
     en: "Close",
   },
+  precheckHint: {
+    ru: "Переход на следующий шаг невозможен без прохождения предварительной проверки",
+    kk: "Алдын ала тексеруден өтпей, келесі қадамға өту мүмкін емес",
+    en: "You cannot proceed to the next step without completing the preliminary check",
+  },
   passportBtnText: {
     ru: "Подробный паспорт услуги",
     kk: "Қызметтің толық паспорты",
