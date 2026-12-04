@@ -3,7 +3,10 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useArgs } from "storybook/preview-api";
 import { fn } from "storybook/test";
 
-import { GAZ01GasEquipmentModal } from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
+import {
+  GAZ01GasEquipmentModal,
+  type IGAZ01GasEquipmentValues,
+} from "../../../../components/Services/GAZ01/GAZ01GasEquipmentModal";
 
 const EQUIPMENT_OPTIONS = [
   { value: "01", label: "Газовая плита" },
@@ -17,17 +20,41 @@ const EQUIPMENT_OPTIONS = [
   { value: "06", label: "Другое" },
 ];
 
+const toDecimal = (value: string) => {
+  const digitsAndDots = value.replaceAll(",", ".").replace(/[^\d.]/g, "");
+  const [whole, ...fraction] = digitsAndDots.split(".");
+  return fraction.length ? `${whole}.${fraction.join("")}` : whole;
+};
+
+const filterNumericValue = (
+  field: keyof IGAZ01GasEquipmentValues,
+  value: string,
+) => {
+  if (field === "quantity") return value.replace(/\D/g, "");
+  if (field === "gasConsumption") return toDecimal(value);
+  return value;
+};
+
 const meta = {
   title: "Components/Services/GAZ01/GAZ01GasEquipmentModal",
   component: GAZ01GasEquipmentModal,
   parameters: { docs: { story: { inline: false, iframeHeight: 640 } } },
+  argTypes: {
+    lang: { control: "select", options: ["ru", "kk", "en"] },
+    typeOptions: { control: false },
+    values: { control: false },
+    isAddDisabled: { control: false },
+    onChange: { table: { disable: true } },
+    onAdd: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+  },
   args: {
     lang: "ru",
     equipmentOptions: EQUIPMENT_OPTIONS,
     typeOptions: [
       { value: "01", label: "2 конфорки" },
       { value: "02", label: "4 конфорки" },
-      { value: "03", label: "5 конфорки" },
+      { value: "03", label: "5 конфорок" },
     ],
     values: { equipment: "", type: "", quantity: "", gasConsumption: "" },
     isAddDisabled: true,
@@ -44,7 +71,13 @@ const meta = {
         isAddDisabled={Object.values(args.values).some((value) => !value)}
         onChange={(field, value) => {
           args.onChange(field, value);
-          updateArgs({ values: { ...args.values, [field]: value } });
+          updateArgs({
+            values: {
+              ...args.values,
+              [field]: filterNumericValue(field, value),
+              ...(field === "equipment" && { type: "" }),
+            },
+          });
         }}
       />
     );
@@ -54,3 +87,14 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {};
+
+export const Filled: StoryObj<typeof meta> = {
+  args: {
+    values: {
+      equipment: "01",
+      type: "02",
+      quantity: "1",
+      gasConsumption: "1.2",
+    },
+  },
+};

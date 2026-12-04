@@ -71,6 +71,11 @@ export type { IFeedbackProps } from "./Services/Feedback";
 export { Feedback } from "./Services/Feedback";
 export type { IFileForUploadProps } from "./Services/FileForUpload";
 export { FileForUpload } from "./Services/FileForUpload";
+export type {
+  IGAZ01GasEquipmentModalProps,
+  IGAZ01GasEquipmentValues,
+} from "./Services/GAZ01/GAZ01GasEquipmentModal";
+export { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
 export type { INextStepComponentProps } from "./Services/NextStepComponent";
 export { NextStepComponent } from "./Services/NextStepComponent";
 export { PersonalIDTemplate } from "./Services/PersonalIDTemplate";

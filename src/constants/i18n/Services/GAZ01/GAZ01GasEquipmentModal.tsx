@@ -2,12 +2,12 @@ export const GAZ01GasEquipmentModal = {
   title: {
     ru: "Добавление газового оборудования",
     kk: "Газ жабдығын қосу",
-    en: "Adding gas equipment",
+    en: "Add gas equipment",
   },
   equipment: {
     ru: "Установка газового оборудования",
-    kk: "Газ жабдығын орнату",
-    en: "Gas equipment installation",
+    kk: "Газ қондырғысы",
+    en: "Gas appliance",
   },
   type: {
     ru: "Вид газового оборудования",
@@ -22,7 +22,7 @@ export const GAZ01GasEquipmentModal = {
   gasConsumption: {
     ru: "Расход газа (м³/час)",
     kk: "Газ шығыны (м³/сағ)",
-    en: "Gas consumption (m³/hour)",
+    en: "Gas consumption (m³/h)",
   },
   add: {
     ru: "Добавить",
