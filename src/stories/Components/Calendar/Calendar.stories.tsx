@@ -4,24 +4,13 @@ import { useState } from "react";
 
 import type { ISelectedPeriod } from "~interfaces/Calendar";
 
+import { Button } from "~baseComponents";
 import { Calendar, type ICalendarProps } from "~components";
 
 import { CardWrapperItem } from "../../CardWrapperItem";
 
-const DefaultCalendarPreview = (args: ICalendarProps) => {
+const CalendarPreview = (args: ICalendarProps) => {
   const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
-
-  return (
-    <Calendar
-      {...args}
-      mode="default"
-      selectedDate={selectedDate}
-      onDateChange={setSelectedDate}
-    />
-  );
-};
-
-const PeriodCalendarPreview = (args: ICalendarProps) => {
   const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
     fromDate: null,
     toDate: null,
@@ -31,7 +20,43 @@ const PeriodCalendarPreview = (args: ICalendarProps) => {
   return (
     <Calendar
       {...args}
-      mode="period"
+      selectedDate={selectedDate}
+      onDateChange={setSelectedDate}
+      selectedPeriod={selectedPeriod}
+      onPeriodChange={setSelectedPeriod}
+    />
+  );
+};
+
+const MobilePeriodCalendarPreview = (args: ICalendarProps) => {
+  const [selectedPeriod, setSelectedPeriod] = useState<ISelectedPeriod>({
+    fromDate: null,
+    toDate: null,
+    periodSelected: false,
+  });
+  const [selectedDate, setSelectedDate] = useState<Date | null>(new Date());
+  const [isOpen, setIsOpen] = useState(true);
+
+  if (!isOpen) {
+    return (
+      <Button
+        size="large"
+        onClick={() => {
+          setIsOpen(true);
+        }}
+      >
+        Open calendar
+      </Button>
+    );
+  }
+
+  return (
+    <Calendar
+      {...args}
+      isOpen={isOpen}
+      setIsOpen={setIsOpen}
+      selectedDate={selectedDate}
+      onDateChange={setSelectedDate}
       selectedPeriod={selectedPeriod}
       onPeriodChange={setSelectedPeriod}
     />
@@ -44,21 +69,25 @@ const meta = {
   tags: ["autodocs"],
   parameters: { layout: "centered" },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <div
-          style={{
-            width: 600,
-            height: 400,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <Story />
-        </div>
-      </CardWrapperItem>
-    ),
+    (Story, context) =>
+      context.parameters.layout === "fullscreen" &&
+      context.viewMode === "story" ? (
+        <Story />
+      ) : (
+        <CardWrapperItem>
+          <div
+            style={{
+              width: 600,
+              height: 400,
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Story />
+          </div>
+        </CardWrapperItem>
+      ),
   ],
   args: {
     isOpen: true,
@@ -81,14 +110,31 @@ export const Default: Story = {
   args: {
     mode: "default",
   },
-  render: (args) => <DefaultCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
 };
 
 export const Period: Story = {
   args: {
     mode: "period",
   },
-  render: (args) => <PeriodCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
+};
+
+export const MobilePeriod: Story = {
+  args: {
+    mode: "period",
+    isMobile: true,
+  },
+  parameters: {
+    layout: "fullscreen",
+    docs: {
+      story: {
+        inline: false,
+        height: "560px",
+      },
+    },
+  },
+  render: (args) => <MobilePeriodCalendarPreview {...args} />,
 };
 
 export const PeriodWithLimits: Story = {
@@ -98,5 +144,5 @@ export const PeriodWithLimits: Story = {
     maxDate: new Date(),
     maxPeriodMonths: 3,
   },
-  render: (args) => <PeriodCalendarPreview {...args} />,
+  render: (args) => <CalendarPreview {...args} />,
 };

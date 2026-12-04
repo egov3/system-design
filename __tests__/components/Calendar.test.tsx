@@ -390,4 +390,36 @@ describe("Calendar", () => {
 
     expect(screen.getByRole("button", { name: saveButtonText })).toBeDisabled();
   });
+
+  it("(9) Should render the mobile period calendar in a BottomSheet", () => {
+    const onSave = jest.fn();
+    const setIsOpen = jest.fn();
+    const selectedPeriod = {
+      fromDate: fromDay,
+      toDate: toDay,
+      periodSelected: true,
+    };
+
+    render(
+      <Calendar
+        lang={lang}
+        isMobile
+        setIsOpen={setIsOpen}
+        selectedPeriod={selectedPeriod}
+        onSave={onSave}
+      />,
+    );
+
+    expect(screen.getByTestId("BottomSheet_TITLE")).toHaveTextContent(
+      selectPeriodTitle,
+    );
+    expect(screen.getByTestId("Calendar_WRAPPER")).toBeInTheDocument();
+    expect(screen.queryByTestId("Modal_WRAPPER")).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: saveButtonText }));
+    expect(onSave).toHaveBeenCalledWith(selectedPeriod);
+
+    fireEvent.click(screen.getByTestId("BottomSheetHeaderBtn_CLOSE"));
+    expect(setIsOpen).toHaveBeenCalledWith(false);
+  });
 });
