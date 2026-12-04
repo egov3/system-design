@@ -1,6 +1,35 @@
 .wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: 100%;
   contain: inline-size;
+}
+
+.hint {
+  margin-top: 8px;
+}
+
+.hint,
+.notFoundText {
+  color: var(--text-secondary);
+}
+
+.notFound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 56px;
+  border-radius: 8px;
+  background: var(--surface-surface-1);
+}
+
+.notFoundIcon {
+  display: flex;
+  padding: 24px;
+  border-radius: 50%;
+  background: var(--surface-surface-2);
 }
 
 .tableWrapper {
@@ -22,6 +51,12 @@
   padding-block: 0;
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--border-stroke-primary);
+}
+
+.table .radioCell {
+  box-sizing: border-box;
+  width: 34px;
+  padding: 0 0 0 10px;
 }
 
 .cellText {
