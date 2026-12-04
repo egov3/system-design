@@ -44,6 +44,15 @@ export type { IMsgSearchProps } from "./Messages/MsgSearch";
 export { MsgSearch } from "./Messages/MsgSearch";
 export type { IMobileDocumentViewerProps } from "./MobileDocumentViewer";
 export { MobileDocumentViewer } from "./MobileDocumentViewer";
+export type {
+  IApplicationStatusDetail,
+  IApplicationStatusDetailsProps,
+} from "./Services/ApplicationStatusDetails";
+export { ApplicationStatusDetails } from "./Services/ApplicationStatusDetails";
+export type { IApplicationStatusDesktopProps } from "./Services/ApplicationStatusDesktop";
+export { ApplicationStatusDesktop } from "./Services/ApplicationStatusDesktop";
+export type { IApplicationStatusMobileProps } from "./Services/ApplicationStatusMobile";
+export { ApplicationStatusMobile } from "./Services/ApplicationStatusMobile";
 export type { IViewToggleProps } from "./Navigation/ViewToggle";
 export { ViewToggle } from "./Navigation/ViewToggle";
 export type { INotificationComponentProps } from "./Notification/Item";
