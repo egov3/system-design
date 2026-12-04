@@ -3,7 +3,6 @@ import type React from "react";
 import { CloseIcon } from "@egov3/graphics/General/Close";
 import { useId } from "react";
 
-import type { TButtonVariant } from "~interfaces/Button";
 import type { ILangProps } from "~interfaces/common";
 
 import { i18n } from "~constants/i18n";
@@ -11,26 +10,12 @@ import { joinClasses } from "~utils/joinClasses";
 
 import typography from "../../styles/typography.module.css";
 import { Button } from "../Button";
+import type { IFooterButtonsItem } from "../Modal";
 import { Overlay } from "../Overlay";
 import { Typography } from "../Typography";
 import styles from "./Dialog.module.css";
 
 export type TDialogSize = "S" | "M" | "L";
-
-export interface IDialogAction {
-  text: string;
-  onClick: () => void;
-  isDisabled?: boolean;
-  dataTestid?: string;
-}
-
-export interface IDialogFooterButton {
-  text: string;
-  onClick: () => void;
-  isDisabled?: boolean;
-  dataTestid?: string;
-  variant?: TButtonVariant;
-}
 
 export interface IDialogHeader {
   title?: string;
@@ -41,8 +26,8 @@ export interface IDialogProps extends ILangProps {
   children: React.ReactNode;
   onClose?: () => void;
   header?: IDialogHeader;
-  additionalButton?: IDialogAction;
-  footerButtons?: IDialogFooterButton[];
+  additionalButton?: IFooterButtonsItem;
+  footerButtons?: IFooterButtonsItem[];
   size?: TDialogSize;
   isDividerTop?: boolean;
   isDividerBottom?: boolean;
@@ -53,7 +38,7 @@ export interface IDialogProps extends ILangProps {
   className?: string;
 }
 
-const EMPTY_FOOTER_BUTTONS: IDialogFooterButton[] = [];
+const EMPTY_FOOTER_BUTTONS: IFooterButtonsItem[] = [];
 
 const SIZE_CLASS: Record<TDialogSize, string> = {
   S: styles.sizeS,

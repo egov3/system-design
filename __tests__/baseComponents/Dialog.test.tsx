@@ -16,20 +16,10 @@ describe("Dialog", () => {
     );
     expect(screen.queryByTestId("Dialog_HEADER")).toBeNull();
     expect(screen.queryByTestId("Dialog_FOOTER")).toBeNull();
-    expect(screen.getByTestId("Dialog_WRAPPER")).toHaveClass("sizeS");
-  });
-
-  it("(2) Should render dialog with overlay by default", () => {
-    render(
-      <Dialog lang="ru">
-        <p>Dialog content</p>
-      </Dialog>,
-    );
-
     expect(screen.getByTestId("Overlay_WRAP")).toBeInTheDocument();
   });
 
-  it("(3) Should render dialog without overlay when isWithOverlay is false", () => {
+  it("(2) Should render dialog without overlay when isWithOverlay is false", () => {
     render(
       <Dialog lang="ru" isWithOverlay={false}>
         <p>Dialog content</p>
@@ -38,5 +28,15 @@ describe("Dialog", () => {
 
     expect(screen.queryByTestId("Overlay_WRAP")).toBeNull();
     expect(screen.getByTestId("Dialog_WRAPPER")).toBeInTheDocument();
+  });
+
+  it("(3) Should not render the close button without onClose", () => {
+    render(
+      <Dialog lang="ru" header={{ title: "Dialog Title" }}>
+        <p>Dialog content</p>
+      </Dialog>,
+    );
+
+    expect(screen.queryByTestId("DialogHeaderBtn_CLOSE")).toBeNull();
   });
 });

@@ -3,9 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { Button, Checkbox, Typography } from "~baseComponents";
-
-import { Dialog } from "../../baseComponents/Dialog";
+import { Button, Checkbox, Dialog, Typography } from "~baseComponents";
 
 type DialogProps = React.ComponentProps<typeof Dialog>;
 
@@ -41,18 +39,25 @@ const CheckboxList = () => {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      {["Повышенная температура", "Боли", "Затруднение дыхания"].map(
-        (label) => (
-          <Checkbox
-            key={label}
-            label={label}
-            checked={Boolean(checked[label])}
-            setChecked={(value) =>
-              setChecked((prev) => ({ ...prev, [label]: value }))
-            }
-          />
-        ),
-      )}
+      {[
+        "Повышенная температура",
+        "Боли",
+        "Затруднение дыхания",
+        "Кашель",
+        "Слабость",
+        "Головная боль",
+        "Тошнота",
+        "Озноб",
+      ].map((label) => (
+        <Checkbox
+          key={label}
+          label={label}
+          checked={Boolean(checked[label])}
+          setChecked={(value) =>
+            setChecked((prev) => ({ ...prev, [label]: value }))
+          }
+        />
+      ))}
     </div>
   );
 };
@@ -144,7 +149,7 @@ export const WithScrollableContent: Story = {
   },
 };
 
-export const WithOutOverlay: Story = {
+export const WithoutOverlay: Story = {
   args: {
     isWithOverlay: false,
   },
