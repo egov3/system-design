@@ -2,12 +2,12 @@ import type { ILangProps } from "~interfaces/common";
 
 import { i18n } from "~constants/i18n";
 
-import { Checkbox } from "../../../baseComponents/Checkbox";
-import { InputField } from "../../../baseComponents/InputField";
-import styles from "./OrganizationCorrectionType.module.css";
+import { Checkbox } from "../../../../baseComponents/Checkbox";
+import { InputField } from "../../../../baseComponents/InputField";
+import styles from "./P3304CorrectionType.module.css";
 
-export interface IOrganizationCorrectionTypeProps extends ILangProps {
-  legend: string;
+export interface IP3304CorrectionTypeProps extends ILangProps {
+  groupLabel: string;
   isNameChecked: boolean;
   isAddressChecked: boolean;
   cause: string;
@@ -16,32 +16,25 @@ export interface IOrganizationCorrectionTypeProps extends ILangProps {
   setCause: (cause: string) => void;
 }
 
-const langDic = i18n.OrganizationCorrectionType;
+const langDic = i18n.P3304CorrectionType;
 
-export const OrganizationCorrectionType = ({
+export const P3304CorrectionType = ({
   lang,
-  legend,
+  groupLabel,
   isNameChecked,
   isAddressChecked,
   cause,
   setIsNameChecked,
   setIsAddressChecked,
   setCause,
-}: IOrganizationCorrectionTypeProps) => (
-  <div
-    className={styles.wrapper}
-    data-testid="OrganizationCorrectionType_WRAPPER"
-  >
-    <fieldset
+}: IP3304CorrectionTypeProps) => (
+  <div className={styles.wrapper} data-testid="P3304CorrectionType_WRAPPER">
+    <div
+      role="group"
+      aria-label={groupLabel}
       className={styles.checkboxes}
-      data-testid="OrganizationCorrectionType_CHECKBOXES"
+      data-testid="P3304CorrectionType_CHECKBOXES"
     >
-      <legend
-        className={styles.legend}
-        data-testid="OrganizationCorrectionType_LEGEND"
-      >
-        {legend}
-      </legend>
       <Checkbox
         label={langDic.correctName[lang]}
         checked={isNameChecked}
@@ -52,9 +45,9 @@ export const OrganizationCorrectionType = ({
         checked={isAddressChecked}
         setChecked={setIsAddressChecked}
       />
-    </fieldset>
+    </div>
     <InputField
-      id="OrganizationCorrectionType_CAUSE"
+      id="P3304CorrectionType_CAUSE"
       type="text"
       labelText={langDic.cause[lang]}
       aria-label={langDic.cause[lang]}
@@ -64,7 +57,7 @@ export const OrganizationCorrectionType = ({
       }}
       required={true}
       isClearable={true}
-      data-testid="OrganizationCorrectionType_CAUSE"
+      data-testid="P3304CorrectionType_CAUSE"
     />
   </div>
 );

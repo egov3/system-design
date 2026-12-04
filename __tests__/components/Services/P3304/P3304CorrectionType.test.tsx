@@ -1,20 +1,20 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { OrganizationCorrectionType } from "~components";
+import { P3304CorrectionType } from "~components";
 import { i18n } from "~constants/i18n";
-import { ORGANIZATION_CORRECTION_TYPE_MOCK } from "~constants/mock/OrganizationCorrectionType";
+import { P3304_CORRECTION_TYPE_MOCK } from "~constants/mock/P3304/P3304CorrectionType";
 
-const langDic = i18n.OrganizationCorrectionType;
+const langDic = i18n.P3304CorrectionType;
 
-describe("OrganizationCorrectionType", () => {
+describe("P3304CorrectionType", () => {
   it("(1) Should render the correction types and pass the user changes", () => {
     const setIsNameChecked = jest.fn();
     const setIsAddressChecked = jest.fn();
     const setCause = jest.fn();
     render(
-      <OrganizationCorrectionType
+      <P3304CorrectionType
         lang="kk"
-        legend={ORGANIZATION_CORRECTION_TYPE_MOCK.LEGEND}
+        groupLabel={P3304_CORRECTION_TYPE_MOCK.GROUP_LABEL}
         isNameChecked={true}
         isAddressChecked={false}
         cause=""
@@ -26,8 +26,10 @@ describe("OrganizationCorrectionType", () => {
     const [nameInput, addressInput] = screen.getAllByTestId("Checkbox_INPUT");
 
     expect(
-      screen.getByTestId("OrganizationCorrectionType_LEGEND"),
-    ).toHaveTextContent(ORGANIZATION_CORRECTION_TYPE_MOCK.LEGEND);
+      screen.getByRole("group", {
+        name: P3304_CORRECTION_TYPE_MOCK.GROUP_LABEL,
+      }),
+    ).toBeVisible();
     expect(
       screen.getAllByTestId("Checkbox_TEXT").map((text) => text.textContent),
     ).toEqual([langDic.correctName.kk, langDic.correctAddress.kk]);
@@ -36,13 +38,11 @@ describe("OrganizationCorrectionType", () => {
     fireEvent.click(nameInput);
     fireEvent.click(addressInput);
     fireEvent.change(screen.getByLabelText(langDic.cause.kk), {
-      target: { value: ORGANIZATION_CORRECTION_TYPE_MOCK.CAUSE },
+      target: { value: P3304_CORRECTION_TYPE_MOCK.CAUSE },
     });
 
     expect(setIsNameChecked).toHaveBeenCalledWith(false);
     expect(setIsAddressChecked).toHaveBeenCalledWith(true);
-    expect(setCause).toHaveBeenCalledWith(
-      ORGANIZATION_CORRECTION_TYPE_MOCK.CAUSE,
-    );
+    expect(setCause).toHaveBeenCalledWith(P3304_CORRECTION_TYPE_MOCK.CAUSE);
   });
 });

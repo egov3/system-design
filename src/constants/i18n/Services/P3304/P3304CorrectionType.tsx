@@ -1,4 +1,4 @@
-export const OrganizationCorrectionType = {
+export const P3304CorrectionType = {
   correctName: {
     ru: "Корректировка наименования",
     kk: "Атауын түзету",

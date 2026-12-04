@@ -7,12 +7,4 @@
 .checkboxes {
   display: flex;
   flex-direction: column;
-  padding: 0;
-}
-
-.legend {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(50%);
 }

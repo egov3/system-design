@@ -30,7 +30,7 @@ import { ContactFields } from "./Services/ContactFields";
 import { Feedback } from "./Services/Feedback";
 import { FileUpload } from "./Services/FileUpload";
 import { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
-import { OrganizationCorrectionType } from "./Services/OrganizationCorrectionType";
+import { P3304CorrectionType } from "./Services/P3304/P3304CorrectionType";
 import { S022OfferTable } from "./Services/S022/S022OfferTable";
 import { YesNoQuestion } from "./Services/YesNoQuestion";
 import { Table } from "./Table";
@@ -62,7 +62,7 @@ export const i18n = {
   MsgBody,
   EmptyMessages,
   MsgComponentHeader,
-  OrganizationCorrectionType,
+  P3304CorrectionType,
   FileUpload,
   GAZ01GasEquipmentModal,
   PrivacyModal,
