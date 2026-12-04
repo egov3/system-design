@@ -53,6 +53,8 @@ export { NotificationWrapper } from "./Notification/Wrapper";
 export type { IPaymentCheckFailureProps } from "./PaymentCheckFailure";
 export { PaymentCheckFailure } from "./PaymentCheckFailure";
 export { PaymentCheckSuccess } from "./PaymentCheckSuccess";
+export type { IPdfViewerProps } from "./PdfViewer";
+export { PdfViewer, pdfjs } from "./PdfViewer";
 export { PresaleComponent } from "./Presale";
 export type { IPrivacyModalProps } from "./PrivacyModal";
 export { PrivacyModal } from "./PrivacyModal";
