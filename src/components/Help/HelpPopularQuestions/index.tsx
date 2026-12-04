@@ -35,41 +35,40 @@ export const HelpPopularQuestions = ({
 }: IHelpPopularQuestionsProps) => (
   <div className={styles.wrapper} data-testid="HelpPopularQuestions_WRAPPER">
     <Label isSpaced={true} text={title} variant="big" />
-    {questions.length === 0 ? (
-      <Typography
-        className={styles.empty}
-        data-testid="HelpPopularQuestions_EMPTY"
-        fontClass="body2Regular"
-        tag="p"
-      >
-        {langDic.EmptyList[lang]}
-      </Typography>
-    ) : (
-      <div className={styles.list} data-testid="HelpPopularQuestions_LIST">
-        {questions.map((question) => (
-          <Accordion
-            key={question.id}
-            open={question.id === openQuestionId}
-            setOpen={() => {
-              onToggle(question.id);
-            }}
-            title={
-              <Typography
-                data-testid="HelpPopularQuestions_ITEM"
-                fontClass="body1Regular"
-                tag="span"
-              >
-                {question.title}
-              </Typography>
-            }
-            variant="cell"
-          >
-            {question.answer !== null && (
-              <HelpQuestionAnswer lang={lang} {...question.answer} />
-            )}
-          </Accordion>
-        ))}
-      </div>
-    )}
+    <div className={styles.list} data-testid="HelpPopularQuestions_LIST">
+      {questions.length === 0 && (
+        <Typography
+          className={styles.empty}
+          data-testid="HelpPopularQuestions_EMPTY"
+          fontClass="body2Regular"
+          tag="p"
+        >
+          {langDic.EmptyList[lang]}
+        </Typography>
+      )}
+      {questions.map((question) => (
+        <Accordion
+          key={question.id}
+          open={question.id === openQuestionId}
+          setOpen={() => {
+            onToggle(question.id);
+          }}
+          title={
+            <Typography
+              data-testid="HelpPopularQuestions_ITEM"
+              fontClass="body1Regular"
+              tag="span"
+            >
+              {question.title}
+            </Typography>
+          }
+          variant="cell"
+        >
+          {question.answer !== null && (
+            <HelpQuestionAnswer lang={lang} {...question.answer} />
+          )}
+        </Accordion>
+      ))}
+    </div>
   </div>
 );

@@ -9,7 +9,6 @@ import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 const meta = {
   title: "Components/Help/HelpPopularQuestions",
   component: HelpPopularQuestions,
-  parameters: { layout: "fullscreen" },
   argTypes: { lang: { control: "select", options: ["ru", "kk", "en"] } },
   args: {
     lang: "ru",

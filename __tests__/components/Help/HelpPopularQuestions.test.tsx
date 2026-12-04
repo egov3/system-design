@@ -30,7 +30,6 @@ describe("HelpPopularQuestions", () => {
   it("(2) Should show the empty list text when there are no questions", () => {
     renderQuestions([]);
 
-    expect(screen.queryByTestId("HelpPopularQuestions_LIST")).toBeNull();
     expect(screen.getByTestId("HelpPopularQuestions_EMPTY")).toHaveTextContent(
       i18n.HelpPopularQuestions.EmptyList.kk,
     );
