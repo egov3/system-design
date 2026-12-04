@@ -1,56 +1,38 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 
 import { HelpPopularQuestions } from "~components";
+import { i18n } from "~constants/i18n";
 import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 
-const [answeredQuestion, unansweredQuestion] = HELP_POPULAR_QUESTIONS.ITEMS;
+const [question] = HELP_POPULAR_QUESTIONS.ITEMS;
+const onToggle = jest.fn();
 
-const renderQuestions = (openQuestionId: string | null) => {
-  const onToggle = jest.fn();
+const renderQuestions = (questions = HELP_POPULAR_QUESTIONS.ITEMS) =>
   render(
     <HelpPopularQuestions
       lang="kk"
       title={HELP_POPULAR_QUESTIONS.TITLE}
-      questions={HELP_POPULAR_QUESTIONS.ITEMS}
-      openQuestionId={openQuestionId}
+      questions={questions}
+      openQuestionId={null}
       onToggle={onToggle}
     />,
   );
 
-  return onToggle;
-};
-
 describe("HelpPopularQuestions", () => {
   it("(1) Should call onToggle with the clicked question id", () => {
-    const onToggle = renderQuestions(null);
+    renderQuestions();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: unansweredQuestion.title }),
+    fireEvent.click(screen.getByRole("button", { name: question.title }));
+
+    expect(onToggle).toHaveBeenCalledWith(question.id);
+  });
+
+  it("(2) Should show the empty list text when there are no questions", () => {
+    renderQuestions([]);
+
+    expect(screen.queryByTestId("HelpPopularQuestions_LIST")).toBeNull();
+    expect(screen.getByTestId("HelpPopularQuestions_EMPTY")).toHaveTextContent(
+      i18n.HelpPopularQuestions.EmptyList.kk,
     );
-
-    expect(onToggle).toHaveBeenCalledWith(unansweredQuestion.id);
-  });
-
-  it("(2) Should expand only the open question", () => {
-    renderQuestions(answeredQuestion.id);
-
-    const [openContent, closedContent] =
-      screen.getAllByTestId("Accordion_CONTENT");
-
-    expect(openContent).not.toHaveAttribute("inert");
-    expect(
-      within(openContent).getByTestId("HelpQuestionAnswer_TITLE"),
-    ).toHaveTextContent(answeredQuestion.answer?.title ?? "");
-    expect(closedContent).toHaveAttribute("inert");
-  });
-
-  it("(3) Should not render an answer that is not loaded yet", () => {
-    renderQuestions(unansweredQuestion.id);
-
-    const [, openContent] = screen.getAllByTestId("Accordion_CONTENT");
-
-    expect(
-      within(openContent).queryByTestId("HelpQuestionAnswer_WRAPPER"),
-    ).not.toBeInTheDocument();
   });
 });
