@@ -1,9 +1,12 @@
+import { HelpIcon } from "@egov3/graphics/General/Help";
+
 import type { ILangProps } from "~interfaces/common";
 import type { ITabItem } from "~interfaces/TabButtons";
 
 import { i18n } from "~constants/i18n";
 
 import { Accordion } from "../../../baseComponents/Accordion";
+import { EmptyState } from "../../../baseComponents/EmptyState";
 import { Label } from "../../../baseComponents/Label";
 import { TabButtons } from "../../../baseComponents/TabButtons";
 import { Typography } from "../../../baseComponents/Typography";
@@ -55,6 +58,19 @@ export const HelpPopularQuestions = ({
       </div>
     )}
     <div className={styles.list} data-testid="HelpPopularQuestions_LIST">
+      {questions.length === 0 && (
+        <EmptyState
+          description={langDic.EmptyList[lang]}
+          icon={
+            <HelpIcon
+              fill="var(--icon-secondary-color)"
+              width={32}
+              height={32}
+              data-testid="HelpPopularQuestions_EMPTY_ICON"
+            />
+          }
+        />
+      )}
       {questions.map((question) => (
         <Accordion
           key={question.id}

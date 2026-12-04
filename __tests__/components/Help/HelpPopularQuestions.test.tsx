@@ -7,13 +7,16 @@ import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 const [question, unansweredQuestion, pendingQuestion] =
   HELP_POPULAR_QUESTIONS.ITEMS;
 
-const renderQuestions = (openQuestionId: string | null) => {
+const renderQuestions = (
+  openQuestionId: string | null,
+  questions = HELP_POPULAR_QUESTIONS.ITEMS,
+) => {
   const onToggle = jest.fn();
   render(
     <HelpPopularQuestions
       lang="kk"
       title={HELP_POPULAR_QUESTIONS.TITLE}
-      questions={HELP_POPULAR_QUESTIONS.ITEMS}
+      questions={questions}
       openQuestionId={openQuestionId}
       onToggle={onToggle}
     />,
@@ -74,5 +77,17 @@ describe("HelpPopularQuestions", () => {
 
     expect(openContent).not.toHaveAttribute("inert");
     expect(openContent.firstElementChild).toBeEmptyDOMElement();
+  });
+
+  it("(5) Should show the empty state when there are no questions", () => {
+    renderQuestions(null, []);
+
+    expect(screen.queryByTestId("Accordion_CONTENT")).not.toBeInTheDocument();
+    expect(
+      screen.getByTestId("HelpPopularQuestions_EMPTY_ICON"),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("EmptyState_DESCRIPTION")).toHaveTextContent(
+      i18n.HelpPopularQuestions.EmptyList.kk,
+    );
   });
 });

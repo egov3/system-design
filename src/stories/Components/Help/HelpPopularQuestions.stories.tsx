@@ -40,6 +40,8 @@ export const Default: Story = {
   },
 };
 
+export const Empty: Story = { args: { questions: [] } };
+
 export const WithTabs: Story = {
   args: {
     tabs: {
