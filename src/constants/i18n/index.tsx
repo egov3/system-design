@@ -1,5 +1,6 @@
 import { Calendar } from "./Calendar";
 import { Common } from "./Common";
+import { ContentHeader } from "./ContentHeader";
 import { DropdownSelect } from "./DropdownSelect";
 import { ErrorModal } from "./ErrorModal";
 import { HelpQuestionAnswer } from "./Help/HelpQuestionAnswer";
@@ -38,6 +39,7 @@ export const i18n = {
   AuthQR,
   Calendar,
   Common,
+  ContentHeader,
   ConsentCheckbox,
   ContactFields,
   DropdownSelect,
