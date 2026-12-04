@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
 import type { ILangProps } from "~interfaces/common";
 
-import { PresaleComponent } from "~components";
+import { Instructions } from "~baseComponents";
 import { steps } from "~constants/mockData";
 
-import { CardWrapperItem } from "../../CardWrapperItem";
+import { CardWrapperItem } from "../CardWrapperItem";
 
 const InstructionsStory = ({ lang }: ILangProps) => (
   <CardWrapperItem>
@@ -16,13 +16,13 @@ const InstructionsStory = ({ lang }: ILangProps) => (
         borderRadius: "12px",
       }}
     >
-      <PresaleComponent.Instructions instructions={steps} lang={lang} />
+      <Instructions instructions={steps} lang={lang} />
     </div>
   </CardWrapperItem>
 );
 
 const meta: Meta<typeof InstructionsStory> = {
-  title: "Components/Presale/Instructions",
+  title: "BaseComponents/Instructions",
   component: InstructionsStory,
   argTypes: {
     lang: {
