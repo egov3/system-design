@@ -83,6 +83,8 @@ export type {
 export { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
 export type { INextStepComponentProps } from "./Services/NextStepComponent";
 export { NextStepComponent } from "./Services/NextStepComponent";
+export type { IOrganizationCorrectionTypeProps } from "./Services/OrganizationCorrectionType";
+export { OrganizationCorrectionType } from "./Services/OrganizationCorrectionType";
 export { PersonalIDTemplate } from "./Services/PersonalIDTemplate";
 export type {
   IPrecheckListItem,
