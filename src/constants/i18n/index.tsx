@@ -27,6 +27,7 @@ import { SearchBar } from "./SearchBar";
 import { SelectBoxButton } from "./SelectBoxButton";
 import { ConsentCheckbox } from "./Services/ConsentCheckbox";
 import { ContactFields } from "./Services/ContactFields";
+import { EDSPrecheck } from "./Services/EDS/EDSPrecheck";
 import { Feedback } from "./Services/Feedback";
 import { FileUpload } from "./Services/FileUpload";
 import { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
@@ -38,6 +39,7 @@ export const i18n = {
   AuthQR,
   Calendar,
   Common,
+  EDSPrecheck,
   ConsentCheckbox,
   ContactFields,
   DropdownSelect,
