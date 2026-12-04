@@ -3,9 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { Button } from "~baseComponents";
-
-import { Dialog } from "../../baseComponents/Dialog";
+import { Button, Checkbox, Dialog, Typography } from "~baseComponents";
 
 type DialogProps = React.ComponentProps<typeof Dialog>;
 
@@ -16,7 +14,9 @@ const DialogWithState: React.FC<DialogProps> = (args) => {
     <>
       <Button
         aria-label="Открыть диалог"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true);
+        }}
         size="small"
         variant="tinted"
       >
@@ -31,6 +31,34 @@ const DialogWithState: React.FC<DialogProps> = (args) => {
         />
       )}
     </>
+  );
+};
+
+const CheckboxList = () => {
+  const [checked, setChecked] = useState<Record<string, boolean>>({});
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      {[
+        "Повышенная температура",
+        "Боли",
+        "Затруднение дыхания",
+        "Кашель",
+        "Слабость",
+        "Головная боль",
+        "Тошнота",
+        "Озноб",
+      ].map((label) => (
+        <Checkbox
+          key={label}
+          label={label}
+          checked={Boolean(checked[label])}
+          setChecked={(value) =>
+            setChecked((prev) => ({ ...prev, [label]: value }))
+          }
+        />
+      ))}
+    </div>
   );
 };
 
@@ -54,7 +82,11 @@ const meta: Meta<typeof Dialog> = {
     isContentScroll: true,
     isWithOverlay: true,
     header: { title: "Dialog Header" },
-    children: <div style={{ padding: "16px 0" }}>Dialog content</div>,
+    children: (
+      <Typography tag="p" fontClass="body2Regular">
+        Dialog content
+      </Typography>
+    ),
     additionalButton: { text: "Contact Support", onClick: fn() },
     footerButtons: [
       { text: "Cancel", onClick: fn(), variant: "secondary" },
@@ -63,11 +95,12 @@ const meta: Meta<typeof Dialog> = {
   },
   argTypes: {
     children: { control: false },
-    size: { control: "select", options: ["S"] },
+    size: { control: "select", options: ["S", "M", "L"] },
     isDividerTop: { control: "boolean" },
     isDividerBottom: { control: "boolean" },
     isContentScroll: { control: "boolean" },
     isWithOverlay: { control: "boolean" },
+    isAnimated: { control: "boolean" },
   },
   render: (args) => <DialogWithState {...args} />,
 };
@@ -77,3 +110,47 @@ export default meta;
 type Story = StoryObj<typeof Dialog>;
 
 export const Default: Story = {};
+
+export const WithStep: Story = {
+  args: {
+    header: {
+      stepText: "Раздел 1 из 1",
+      title: "Dialog Header",
+    },
+  },
+};
+
+export const WithoutFooter: Story = {
+  args: {
+    additionalButton: undefined,
+    footerButtons: undefined,
+  },
+};
+
+export const LongTitle: Story = {
+  args: {
+    header: {
+      stepText: "Раздел 1 из 1",
+      title:
+        "Dialog header can wrap onto multiple lines and is displayed in full",
+    },
+  },
+};
+
+export const WithScrollableContent: Story = {
+  args: {
+    isDividerTop: true,
+    isDividerBottom: true,
+    header: {
+      title: "Что вас беспокоит?",
+    },
+    children: <CheckboxList />,
+    isContentScroll: true,
+  },
+};
+
+export const WithoutOverlay: Story = {
+  args: {
+    isWithOverlay: false,
+  },
+};
