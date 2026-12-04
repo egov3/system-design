@@ -81,7 +81,7 @@
   gap: 8px;
 }
 .footerActionButton {
-  flex: 1 0 auto;
+  flex: none;
   min-width: 128px;
   white-space: nowrap;
   padding: 10px 20px;
