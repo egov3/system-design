@@ -13,6 +13,8 @@ export type {
   IDropdownSelectProps,
 } from "./DropdownSelect";
 export { DropdownSelect } from "./DropdownSelect";
+export type { IEmptyStateProps } from "./EmptyState";
+export { EmptyState } from "./EmptyState";
 export type { IHtmlContainerProps } from "./HtmlContainer";
 export { HtmlContainer } from "./HtmlContainer";
 export type { IImageOverlayButton, IImageOverlayProps } from "./ImageOverlay";
