@@ -2,7 +2,6 @@ import { Calendar } from "./Calendar";
 import { Common } from "./Common";
 import { DropdownSelect } from "./DropdownSelect";
 import { ErrorModal } from "./ErrorModal";
-import { HelpPopularQuestions } from "./Help/HelpPopularQuestions";
 import { HelpQuestionAnswer } from "./Help/HelpQuestionAnswer";
 import { Agreement } from "./Identity/Agreement";
 import { Auth } from "./Identity/Auth";
@@ -57,7 +56,6 @@ export const i18n = {
   Agreement,
   CodeInput,
   HelpNotificationItem,
-  HelpPopularQuestions,
   HelpQuestionAnswer,
   LoadingSkeleton,
   MsgBody,

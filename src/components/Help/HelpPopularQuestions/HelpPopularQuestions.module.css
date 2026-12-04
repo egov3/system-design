@@ -7,7 +7,3 @@
   display: grid;
   padding: 16px;
 }
-
-.empty {
-  color: var(--text-secondary);
-}
