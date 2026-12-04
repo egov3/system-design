@@ -17,15 +17,8 @@ const meta = {
     openQuestionId: null,
     onToggle: fn(),
   },
-} satisfies Meta<typeof HelpPopularQuestions>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
   render: (args) => {
-    const [{ openQuestionId }, updateArgs] = useArgs();
+    const [{ openQuestionId, tabs }, updateArgs] = useArgs();
 
     return (
       <HelpPopularQuestions
@@ -35,7 +28,36 @@ export const Default: Story = {
           args.onToggle(id);
           updateArgs({ openQuestionId: openQuestionId === id ? null : id });
         }}
+        tabs={
+          tabs !== undefined
+            ? {
+                ...tabs,
+                onChange: (tabKey) => {
+                  args.tabs?.onChange(tabKey);
+                  updateArgs({ tabs: { ...tabs, activeTab: tabKey } });
+                },
+              }
+            : undefined
+        }
       />
     );
+  },
+} satisfies Meta<typeof HelpPopularQuestions>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const Empty: Story = { args: { questions: [] } };
+
+export const WithTabs: Story = {
+  args: {
+    tabs: {
+      items: HELP_POPULAR_QUESTIONS.TABS,
+      activeTab: HELP_POPULAR_QUESTIONS.TABS[0].key,
+      onChange: fn(),
+    },
   },
 };
