@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { Button, Checkbox } from "~baseComponents";
+import { Button, Checkbox, Typography } from "~baseComponents";
 
 import { Dialog } from "../../baseComponents/Dialog";
 
@@ -16,7 +16,9 @@ const DialogWithState: React.FC<DialogProps> = (args) => {
     <>
       <Button
         aria-label="Открыть диалог"
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setIsOpen(true);
+        }}
         size="small"
         variant="tinted"
       >
@@ -75,7 +77,11 @@ const meta: Meta<typeof Dialog> = {
     isContentScroll: true,
     isWithOverlay: true,
     header: { title: "Dialog Header" },
-    children: <div style={{ padding: "16px 0" }}>Dialog content</div>,
+    children: (
+      <Typography tag="p" fontClass="body2Regular">
+        Dialog content
+      </Typography>
+    ),
     additionalButton: { text: "Contact Support", onClick: fn() },
     footerButtons: [
       { text: "Cancel", onClick: fn(), variant: "secondary" },
@@ -84,11 +90,12 @@ const meta: Meta<typeof Dialog> = {
   },
   argTypes: {
     children: { control: false },
-    size: { control: "select", options: ["S"] },
+    size: { control: "select", options: ["S", "M", "L"] },
     isDividerTop: { control: "boolean" },
     isDividerBottom: { control: "boolean" },
     isContentScroll: { control: "boolean" },
     isWithOverlay: { control: "boolean" },
+    isAnimated: { control: "boolean" },
   },
   render: (args) => <DialogWithState {...args} />,
 };
