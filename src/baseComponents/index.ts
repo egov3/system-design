@@ -25,6 +25,8 @@ export type { IInputFieldProps } from "./InputField";
 export { InputField } from "./InputField";
 export type { IInputFieldGroupProps } from "./InputFieldGroup";
 export { InputFieldGroup } from "./InputFieldGroup";
+export type { IInstructionsProps } from "./Instructions";
+export { Instructions } from "./Instructions";
 export type { ILabelProps } from "./Label";
 export { Label } from "./Label";
 export { Loader } from "./Loader";

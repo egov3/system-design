@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 
-import { PresaleComponent } from "~components";
+import { Instructions } from "~baseComponents";
 import { steps } from "~constants/mockData";
 
-describe("PresaleComponent.Instructions", () => {
+describe("Instructions", () => {
   it("(1) Should render instruction steps text", () => {
-    render(<PresaleComponent.Instructions instructions={steps} lang="ru" />);
+    render(<Instructions instructions={steps} lang="ru" />);
 
     expect(
       screen.getAllByTestId("InstructionsListItem_TEXT")[0],
