@@ -72,6 +72,8 @@ export type { IConsentCheckboxProps } from "./Services/ConsentCheckbox";
 export { ConsentCheckbox } from "./Services/ConsentCheckbox";
 export type { IContactFieldsProps } from "./Services/ContactFields";
 export { ContactFields } from "./Services/ContactFields";
+export type { IEDSPrecheckProps } from "./Services/EDS/EDSPrecheck";
+export { EDSPrecheck } from "./Services/EDS/EDSPrecheck";
 export type { IFeedbackProps } from "./Services/Feedback";
 export { Feedback } from "./Services/Feedback";
 export type { IFileForUploadProps } from "./Services/FileForUpload";
@@ -100,6 +102,8 @@ export type {
   TS022OfferTableType,
 } from "./Services/S022/S022OfferTable";
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
+export type { IS022PrecheckProps } from "./Services/S022/S022Precheck";
+export { S022Precheck } from "./Services/S022/S022Precheck";
 export type { ISectionTitleProps } from "./Services/SectionTitle";
 export { SectionTitle } from "./Services/SectionTitle";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
