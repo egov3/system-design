@@ -13,8 +13,8 @@ describe("StepHint", () => {
     expect(hints[1]).toHaveTextContent("Вторая строка");
   });
 
-  it("(2) Should render the button when there are no hints", () => {
-    render(
+  it("(2) Should render only the button without hints and nothing without both", () => {
+    const { rerender } = render(
       <StepHint hints={[]} button={<button type="button">Подробнее</button>} />,
     );
 
@@ -23,10 +23,8 @@ describe("StepHint", () => {
       screen.getByRole("button", { name: "Подробнее" }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("StepHint_TEXT")).not.toBeInTheDocument();
-  });
 
-  it("(3) Should render nothing without hints and button", () => {
-    render(<StepHint hints={[]} />);
+    rerender(<StepHint hints={[]} />);
 
     expect(screen.queryByTestId("StepHint_WRAPPER")).not.toBeInTheDocument();
   });
