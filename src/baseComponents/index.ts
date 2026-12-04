@@ -8,6 +8,8 @@ export type { IButtonProps } from "./Button";
 export { Button } from "./Button";
 export type { ICheckboxProps } from "./Checkbox";
 export { Checkbox } from "./Checkbox";
+export type { IDropDownMenuItem, IDropDownMenuProps } from "./DropDownMenu";
+export { DropDownMenu } from "./DropDownMenu";
 export type {
   IDropdownSelectItem,
   IDropdownSelectProps,
