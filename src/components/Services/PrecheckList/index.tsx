@@ -17,7 +17,6 @@ export interface IPrecheckListItem {
 
 export interface IPrecheckListProps {
   checks: IPrecheckListItem[];
-  hint: string;
 }
 
 const statusView = {
@@ -38,54 +37,44 @@ const statusView = {
   },
 } as const;
 
-export const PrecheckList = ({ checks, hint }: IPrecheckListProps) => (
-  <div className={styles.precheckWrapper} data-testid="PrecheckList_WRAPPER">
-    <ul className={styles.checkList}>
-      {checks.map(({ status, statusText, title }) => {
-        const { Icon, iconClassName, textClassName } = statusView[status];
+export const PrecheckList = ({ checks }: IPrecheckListProps) => (
+  <ul className={styles.checkList} data-testid="PrecheckList_WRAPPER">
+    {checks.map(({ status, statusText, title }) => {
+      const { Icon, iconClassName, textClassName } = statusView[status];
 
-        return (
-          <li
-            key={title}
-            className={styles.checkItem}
-            data-testid="PrecheckList_CHECK_ITEM"
+      return (
+        <li
+          key={title}
+          className={styles.checkItem}
+          data-testid="PrecheckList_CHECK_ITEM"
+        >
+          <Icon
+            aria-hidden="true"
+            className={joinClasses(styles.checkIcon, iconClassName)}
+            fill="currentColor"
+          />
+          <div
+            className={styles.checkText}
+            data-testid="PrecheckList_CHECK_TEXT"
           >
-            <Icon
-              aria-hidden="true"
-              className={joinClasses(styles.checkIcon, iconClassName)}
-              fill="currentColor"
-            />
-            <div
-              className={styles.checkText}
-              data-testid="PrecheckList_CHECK_TEXT"
+            <Typography
+              tag="span"
+              fontClass="body2Regular"
+              data-testid="PrecheckList_CHECK_TITLE"
             >
-              <Typography
-                tag="span"
-                fontClass="body2Regular"
-                data-testid="PrecheckList_CHECK_TITLE"
-              >
-                {title}
-              </Typography>
-              <Typography
-                tag="span"
-                fontClass="caption1Regular"
-                className={textClassName}
-                data-testid="PrecheckList_CHECK_STATUS"
-              >
-                {statusText}
-              </Typography>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-    <Typography
-      tag="p"
-      fontClass="caption1Regular"
-      className={styles.secondaryText}
-      data-testid="PrecheckList_HINT"
-    >
-      {hint}
-    </Typography>
-  </div>
+              {title}
+            </Typography>
+            <Typography
+              tag="span"
+              fontClass="caption1Regular"
+              className={textClassName}
+              data-testid="PrecheckList_CHECK_STATUS"
+            >
+              {statusText}
+            </Typography>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
 );

@@ -24,7 +24,6 @@ const meta = {
         title: "Проверка активной заявки",
       },
     ],
-    hint: "Проверка может занять до одной минуты",
   },
 } satisfies Meta<typeof PrecheckList>;
 

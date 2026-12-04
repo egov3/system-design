@@ -5,7 +5,7 @@ import type { ILangProps } from "~interfaces/common";
 import { i18n } from "~constants/i18n";
 
 import { InputField } from "../../../baseComponents/InputField";
-import { StepsLabel } from "../StepsLabel";
+import { SectionTitle } from "../SectionTitle";
 import styles from "./ContactFields.module.css";
 
 export interface IContactFieldsProps extends ILangProps {
@@ -41,8 +41,8 @@ export const ContactFields = ({
   const id = useId();
 
   return (
-    <div data-testid="ContactFields_WRAPPER">
-      {title && <StepsLabel label={title} />}
+    <div className={styles.wrapper} data-testid="ContactFields_WRAPPER">
+      {title && <SectionTitle label={title} />}
       <div className={styles.fields} data-testid="ContactFields_FIELDS">
         <InputField
           id={`${id}-phone`}

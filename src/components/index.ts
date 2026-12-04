@@ -87,6 +87,8 @@ export type {
   TS022OfferTableType,
 } from "./Services/S022/S022OfferTable";
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
+export type { ISectionTitleProps } from "./Services/SectionTitle";
+export { SectionTitle } from "./Services/SectionTitle";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
 export { SelectFieldModal } from "./Services/SelectFieldModal";
 export { ServiceCardComponent } from "./Services/ServiceCardComponent";
@@ -95,8 +97,8 @@ export type {
   TServiceStepCardVariant,
 } from "./Services/ServiceStepCard";
 export { ServiceStepCard } from "./Services/ServiceStepCard";
-export type { IStepsLabelProps } from "./Services/StepsLabel";
-export { StepsLabel } from "./Services/StepsLabel";
+export type { IStepHintProps } from "./Services/StepHint";
+export { StepHint } from "./Services/StepHint";
 export type { IUsefulServiceCardProps } from "./Services/UsefulServiceCard";
 export { UsefulServiceCard } from "./Services/UsefulServiceCard";
 export type {

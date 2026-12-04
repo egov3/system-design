@@ -20,7 +20,7 @@ describe("YesNoQuestion", () => {
     const { rerender } = render(component(null));
     const yes = screen.getByRole("radio", { name: langDic.yes.ru });
     const no = screen.getByRole("radio", { name: langDic.no.ru });
-    expect(screen.getByTestId("StepsLabel_TITLE")).toHaveTextContent(question);
+    expect(screen.getByTestId("SectionTitle_TEXT")).toHaveTextContent(question);
     expect(yes).not.toBeChecked();
     expect(no).not.toBeChecked();
     fireEvent.click(yes);

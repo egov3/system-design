@@ -1,0 +1,15 @@
+.wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.hints {
+  flex: 1 1 240px;
+}
+
+.hint {
+  color: var(--text-secondary);
+}
