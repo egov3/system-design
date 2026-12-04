@@ -1,7 +1,6 @@
 import type { ILangGeneric, ILangProps } from "~interfaces/common";
 
-import { Typography } from "~baseComponents";
-
+import { Typography } from "../Typography";
 import styles from "./Instructions.module.css";
 
 export interface IInstructionsProps extends ILangProps {
