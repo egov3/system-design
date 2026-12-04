@@ -90,6 +90,8 @@ export type {
   TPrecheckStatus,
 } from "./Services/PrecheckList";
 export { PrecheckList } from "./Services/PrecheckList";
+export type { IRadioQuestionProps } from "./Services/RadioQuestion";
+export { RadioQuestion } from "./Services/RadioQuestion";
 export type {
   IS022OfferTableLesson,
   IS022OfferTableProps,

@@ -2,9 +2,7 @@ import type { ILangProps } from "~interfaces/common";
 
 import { i18n } from "~constants/i18n";
 
-import { RadioGroup } from "../../../baseComponents/RadioGroup";
-import { SectionTitle } from "../SectionTitle";
-import styles from "./YesNoQuestion.module.css";
+import { RadioQuestion } from "../RadioQuestion";
 
 export type TYesNoAnswer = "yes" | "no";
 
@@ -13,6 +11,7 @@ export interface IYesNoQuestionProps extends ILangProps {
   question: string;
   answer: TYesNoAnswer | null;
   onChange: (answer: TYesNoAnswer) => void;
+  isMobile?: boolean;
 }
 const langDic = i18n.YesNoQuestion;
 export const YesNoQuestion = ({
@@ -21,21 +20,20 @@ export const YesNoQuestion = ({
   question,
   answer,
   onChange,
+  isMobile = false,
 }: IYesNoQuestionProps) => (
-  <div className={styles.wrapper} data-testid="YesNoQuestion_WRAPPER">
-    <SectionTitle label={question} />
-    <RadioGroup
-      name={name}
-      direction="horizontal"
-      legend={question}
-      radioGroupItems={[
-        { value: "yes", label: langDic.yes[lang] },
-        { value: "no", label: langDic.no[lang] },
-      ]}
-      selectedOption={answer ?? ""}
-      setSelectedOption={(value) => {
-        onChange(value === "yes" ? "yes" : "no");
-      }}
-    />
-  </div>
+  <RadioQuestion
+    name={name}
+    question={question}
+    direction="horizontal"
+    isMobile={isMobile}
+    items={[
+      { value: "yes", label: langDic.yes[lang] },
+      { value: "no", label: langDic.no[lang] },
+    ]}
+    selected={answer}
+    onChange={(value) => {
+      onChange(value === "yes" ? "yes" : "no");
+    }}
+  />
 );
