@@ -14,11 +14,9 @@
   flex-direction: column;
   overflow: hidden;
 }
-
 .sizeS {
   width: 480px;
 }
-
 .header {
   flex-shrink: 0;
   display: flex;
@@ -26,11 +24,9 @@
   gap: 16px;
   padding: 16px 16px 12px 24px;
 }
-
 .headerDivider {
   box-shadow: inset 0 -1px 0 var(--surface-surface-3);
 }
-
 .headerText {
   flex: 1 1 auto;
   min-width: 0;
@@ -40,11 +36,9 @@
   padding-top: 6px;
   align-self: stretch;
 }
-
 .step {
   color: var(--text-secondary);
 }
-
 .title {
   margin: 0;
   color: var(--text-primary);
@@ -55,11 +49,9 @@
   min-height: 0;
   padding: 8px 24px 24px;
 }
-
 .bodyScroll {
   overflow-y: auto;
 }
-
 .footer {
   flex-shrink: 0;
   display: flex;
@@ -68,37 +60,47 @@
   gap: 16px;
   padding: 16px 24px 24px;
 }
-
 .footerDivider {
   border-top: 1px solid var(--border-stroke-primary);
 }
-
 .footerLeft {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: none;
 }
-
 .footerRight {
   flex: 1 1 264px;
-  min-width: min(100%, 264px);
+  min-width: max-content;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
 }
-
 .footerActionButton {
   flex: 1 0 auto;
   min-width: 128px;
   white-space: nowrap;
   padding: 10px 20px;
 }
-
 .additionalButton {
   padding: 10px 0;
   color: var(--text-secondary);
+  white-space: nowrap;
 }
-
 .additionalButton:disabled {
   color: var(--text-disabled-color);
+}
+@media (max-width: 767px) {
+  .footer,
+  .footerRight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .footerRight,
+  .footerActionButton {
+    flex: none;
+    width: 100%;
+  }
+  .footerRight {
+    min-width: 0;
+  }
 }
