@@ -108,6 +108,8 @@ export type {
   TServiceStepCardVariant,
 } from "./Services/ServiceStepCard";
 export { ServiceStepCard } from "./Services/ServiceStepCard";
+export type { IServiceStepsContainerProps } from "./Services/ServiceStepsContainer";
+export { ServiceStepsContainer } from "./Services/ServiceStepsContainer";
 export type { IStepHintProps } from "./Services/StepHint";
 export { StepHint } from "./Services/StepHint";
 export type { IUsefulServiceCardProps } from "./Services/UsefulServiceCard";
