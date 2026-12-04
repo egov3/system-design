@@ -19,7 +19,7 @@ import styles from "./HelpPopularQuestions.module.css";
 export interface IHelpPopularQuestion {
   id: string;
   title: string;
-  answer?: Omit<IHelpQuestionAnswerProps, "lang"> | null;
+  answer: Omit<IHelpQuestionAnswerProps, "lang"> | null;
 }
 
 export interface IHelpPopularQuestionsTabs {
@@ -89,18 +89,8 @@ export const HelpPopularQuestions = ({
           }
           variant="cell"
         >
-          {question.answer && (
+          {question.answer !== null && (
             <HelpQuestionAnswer lang={lang} {...question.answer} />
-          )}
-          {question.answer === null && (
-            <Typography
-              className={styles.empty}
-              data-testid="HelpPopularQuestions_EMPTY"
-              fontClass="body2Regular"
-              tag="p"
-            >
-              {langDic.EmptyAnswer[lang]}
-            </Typography>
           )}
         </Accordion>
       ))}

@@ -14,7 +14,6 @@ export const HELP_POPULAR_QUESTIONS = {
       },
     },
     { id: "question-2", title: "Как изменить номер телефона?", answer: null },
-    { id: "question-3", title: "Как восстановить пароль?" },
   ],
   TABS: [
     { key: "category-1", text: "Документы" },
