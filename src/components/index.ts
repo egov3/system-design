@@ -4,8 +4,6 @@ export type { ICalendarProps } from "./Calendar";
 export { Calendar } from "./Calendar";
 export type { ICalendarBodyProps } from "./Calendar/Body";
 export { CalendarBody } from "./Calendar/Body";
-export type { IEmptyStateProps } from "./EmptyState";
-export { EmptyState } from "./EmptyState";
 export type { IErrorModalProps } from "./ErrorModal";
 export { ErrorModal } from "./ErrorModal";
 export type {

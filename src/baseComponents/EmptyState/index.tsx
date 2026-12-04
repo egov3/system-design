@@ -1,13 +1,16 @@
+import type { ReactNode } from "react";
+
 import { SearchIcon } from "@egov3/graphics/General/Search";
 
 import { joinClasses } from "~utils/joinClasses";
 
-import { Button } from "../../baseComponents/Button";
-import { Typography } from "../../baseComponents/Typography";
+import { Button } from "../Button";
+import { Typography } from "../Typography";
 import styles from "./EmptyState.module.css";
 
 export interface IEmptyStateProps {
   description: string;
+  icon?: ReactNode;
   buttonText?: string;
   onButtonClick?: () => void;
   isMobile?: boolean;
@@ -16,6 +19,7 @@ export interface IEmptyStateProps {
 
 export const EmptyState = ({
   description,
+  icon,
   buttonText,
   onButtonClick,
   isMobile = false,
@@ -31,15 +35,17 @@ export const EmptyState = ({
   >
     <div
       className={styles.iconWrapper}
-      aria-hidden="true"
+      aria-hidden={true}
       data-testid="EmptyState_ICON_WRAPPER"
     >
-      <SearchIcon
-        fill="var(--icon-secondary-color)"
-        width={32}
-        height={32}
-        data-testid="EmptyState_ICON"
-      />
+      {icon ?? (
+        <SearchIcon
+          fill="var(--icon-secondary-color)"
+          width={32}
+          height={32}
+          data-testid="EmptyState_ICON"
+        />
+      )}
     </div>
     <Typography
       tag="span"

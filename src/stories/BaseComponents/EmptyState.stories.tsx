@@ -2,12 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
 import { fn } from "storybook/test";
 
-import { EmptyState } from "~components";
+import { EmptyState } from "~baseComponents";
 
 const meta = {
-  title: "Components/EmptyState",
+  title: "BaseComponents/EmptyState",
   component: EmptyState,
   parameters: { layout: "centered" },
+  argTypes: { icon: { control: false } },
   args: {
     description: "Ничего не найдено",
     buttonText: "",
