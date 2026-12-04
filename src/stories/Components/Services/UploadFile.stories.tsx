@@ -5,6 +5,7 @@ import { type ComponentProps, useState } from "react";
 import type { IUploadedFile } from "src/components/Services/FileForUpload";
 
 import { UploadFile } from "~components";
+import { UPLOAD_FILE_MOCK } from "~constants/mock/UploadFile";
 
 const mockFile = (
   name: string,
@@ -81,6 +82,12 @@ export const Uploaded: Story = {
 };
 export const Uploading: Story = {
   args: { files: mockFile("technical-passport.pdf", true) },
+};
+export const WithDescriptionAndHint: Story = {
+  args: {
+    description: UPLOAD_FILE_MOCK.DESCRIPTION,
+    hint: UPLOAD_FILE_MOCK.HINT,
+  },
 };
 export const ErrorState: Story = {
   args: { files: mockFile("technical-passport.pdf", false, true) },

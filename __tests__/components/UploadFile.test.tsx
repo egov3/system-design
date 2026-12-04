@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { IUploadedFile } from "src/components/Services/FileForUpload";
 
 import { UploadFile } from "~components";
+import { UPLOAD_FILE_MOCK } from "~constants/mock/UploadFile";
 
 const createUploadedFile = (id: string, name: string): IUploadedFile => ({
   id,
@@ -159,5 +160,36 @@ describe("UploadFile", () => {
 
     expect(onRemove).not.toHaveBeenCalled();
     expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("(8) Should render the description and the hint only when passed", () => {
+    const { rerender } = render(<UploadFile {...defaultProps} files={[]} />);
+    expect(
+      screen.queryByTestId("UPLOAD_FILE_DESCRIPTION"),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByTestId("UPLOAD_FILE_HINT")).not.toBeInTheDocument();
+    expect(screen.getByTestId("UPLOAD_BUTTON_FILE")).not.toHaveAttribute(
+      "aria-describedby",
+    );
+
+    rerender(
+      <UploadFile
+        {...defaultProps}
+        files={[]}
+        description={UPLOAD_FILE_MOCK.DESCRIPTION}
+        hint={UPLOAD_FILE_MOCK.HINT}
+      />,
+    );
+    expect(screen.getByTestId("UPLOAD_FILE_DESCRIPTION")).toHaveTextContent(
+      UPLOAD_FILE_MOCK.DESCRIPTION,
+    );
+    expect(screen.getByTestId("UPLOAD_FILE_HINT")).toHaveTextContent(
+      UPLOAD_FILE_MOCK.HINT,
+    );
+    expect(
+      screen.getByTestId("UPLOAD_BUTTON_FILE"),
+    ).toHaveAccessibleDescription(
+      `${UPLOAD_FILE_MOCK.DESCRIPTION} ${UPLOAD_FILE_MOCK.HINT}`,
+    );
   });
 });
