@@ -14,4 +14,14 @@ describe("Instructions", () => {
       screen.getAllByTestId("InstructionsListItem_TEXT")[1],
     ).toHaveTextContent(steps[1].ru);
   });
+
+  it("(2) Should apply the passed class to the list", () => {
+    render(
+      <Instructions instructions={steps} lang="ru" className="custom-class" />,
+    );
+
+    expect(screen.getByTestId("InstructionsOrder_LIST")).toHaveClass(
+      "custom-class",
+    );
+  });
 });

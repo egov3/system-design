@@ -76,6 +76,8 @@ export type {
   IGAZ01GasEquipmentValues,
 } from "./Services/GAZ01/GAZ01GasEquipmentModal";
 export { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
+export type { IIllustratedInstructionsProps } from "./Services/IllustratedInstructions";
+export { IllustratedInstructions } from "./Services/IllustratedInstructions";
 export type { INextStepComponentProps } from "./Services/NextStepComponent";
 export { NextStepComponent } from "./Services/NextStepComponent";
 export { PersonalIDTemplate } from "./Services/PersonalIDTemplate";

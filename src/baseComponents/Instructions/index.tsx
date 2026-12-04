@@ -1,14 +1,24 @@
 import type { ILangGeneric, ILangProps } from "~interfaces/common";
 
+import { joinClasses } from "~utils/joinClasses";
+
 import { Typography } from "../Typography";
 import styles from "./Instructions.module.css";
 
 export interface IInstructionsProps extends ILangProps {
   instructions: ILangGeneric<string>[];
+  className?: string;
 }
 
-export const Instructions = ({ instructions, lang }: IInstructionsProps) => (
-  <ol className={styles.accordionBody} data-testid="InstructionsOrder_LIST">
+export const Instructions = ({
+  instructions,
+  lang,
+  className,
+}: IInstructionsProps) => (
+  <ol
+    className={joinClasses(styles.accordionBody, className)}
+    data-testid="InstructionsOrder_LIST"
+  >
     {instructions.map((item, index) => (
       <li
         className={styles.listItem}
