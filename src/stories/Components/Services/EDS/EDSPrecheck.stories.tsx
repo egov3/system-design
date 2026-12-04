@@ -11,7 +11,6 @@ const meta = {
   title: "Components/Services/EDS/EDSPrecheck",
   component: EDSPrecheck,
   parameters: { layout: "centered" },
-  tags: ["autodocs"],
   args: {
     lang: "ru",
     checks: EDS_PRECHECK_CHECKS,

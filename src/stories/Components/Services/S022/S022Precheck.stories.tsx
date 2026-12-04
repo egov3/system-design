@@ -9,7 +9,6 @@ const meta = {
   title: "Components/Services/S022/S022Precheck",
   component: S022Precheck,
   parameters: { layout: "centered" },
-  tags: ["autodocs"],
   args: {
     lang: "ru",
     checks: S022_PRECHECK_CHECKS,
