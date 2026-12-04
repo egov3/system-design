@@ -14,9 +14,11 @@
   flex-direction: column;
   overflow: hidden;
 }
+
 .sizeS {
   width: 480px;
 }
+
 .header {
   flex-shrink: 0;
   display: flex;
@@ -24,9 +26,11 @@
   gap: 16px;
   padding: 16px 16px 12px 24px;
 }
+
 .headerDivider {
   box-shadow: inset 0 -1px 0 var(--surface-surface-3);
 }
+
 .headerText {
   flex: 1 1 auto;
   min-width: 0;
@@ -36,9 +40,11 @@
   padding-top: 6px;
   align-self: stretch;
 }
+
 .step {
   color: var(--text-secondary);
 }
+
 .title {
   margin: 0;
   color: var(--text-primary);
@@ -94,13 +100,11 @@
   .footerRight {
     flex-direction: column;
     align-items: stretch;
+    min-width: 0;
   }
   .footerRight,
   .footerActionButton {
     flex: none;
     width: 100%;
-  }
-  .footerRight {
-    min-width: 0;
   }
 }
