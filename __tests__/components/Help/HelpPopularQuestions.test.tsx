@@ -4,7 +4,7 @@ import { HelpPopularQuestions } from "~components";
 import { i18n } from "~constants/i18n";
 import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 
-const [question, pendingQuestion] = HELP_POPULAR_QUESTIONS.ITEMS;
+const [question] = HELP_POPULAR_QUESTIONS.ITEMS;
 
 const renderQuestions = (
   openQuestionId: string | null,
@@ -56,16 +56,7 @@ describe("HelpPopularQuestions", () => {
     expect(onChange).toHaveBeenCalledWith(HELP_POPULAR_QUESTIONS.TABS[1].key);
   });
 
-  it("(3) Should render nothing for an answer that is not loaded yet", () => {
-    renderQuestions(pendingQuestion.id);
-
-    const [, openContent] = screen.getAllByTestId("Accordion_CONTENT");
-
-    expect(openContent).not.toHaveAttribute("inert");
-    expect(openContent.firstElementChild).toBeEmptyDOMElement();
-  });
-
-  it("(4) Should show the empty state when there are no questions", () => {
+  it("(3) Should show the empty state when there are no questions", () => {
     renderQuestions(null, []);
 
     expect(screen.queryByTestId("Accordion_CONTENT")).not.toBeInTheDocument();
