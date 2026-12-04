@@ -9,6 +9,14 @@ export { Button } from "./Button";
 export type { ICheckboxProps } from "./Checkbox";
 export { Checkbox } from "./Checkbox";
 export type {
+  IDialogAction,
+  IDialogFooterButton,
+  IDialogHeader,
+  IDialogProps,
+  TDialogSize,
+} from "./Dialog";
+export { Dialog } from "./Dialog";
+export type {
   IDropdownSelectItem,
   IDropdownSelectProps,
 } from "./DropdownSelect";
