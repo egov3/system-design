@@ -93,6 +93,12 @@ export type { INextStepComponentProps } from "./Services/NextStepComponent";
 export { NextStepComponent } from "./Services/NextStepComponent";
 export { PersonalIDTemplate } from "./Services/PersonalIDTemplate";
 export type {
+  IImageUploadSlotConfig,
+  IPersonalIDUploadProps,
+  IUploadRequirements,
+} from "./Services/PersonalIDUpload";
+export { PersonalIDUpload } from "./Services/PersonalIDUpload";
+export type {
   IPrecheckListItem,
   IPrecheckListProps,
   TPrecheckStatus,
