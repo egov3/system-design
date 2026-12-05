@@ -20,13 +20,22 @@ export interface ICheckStatusProps {
   description: string;
   progress?: number;
   action?: ICheckStatusAction;
+  isMobile?: boolean;
 }
 
 const resultIllustrations = {
   success: (
-    <RegistrationSuccessIllustration data-testid="CheckStatus_SUCCESS_ICON" />
+    <RegistrationSuccessIllustration
+      aria-hidden={true}
+      data-testid="CheckStatus_SUCCESS_ICON"
+    />
   ),
-  error: <RegistrationErrorIllustration data-testid="CheckStatus_ERROR_ICON" />,
+  error: (
+    <RegistrationErrorIllustration
+      aria-hidden={true}
+      data-testid="CheckStatus_ERROR_ICON"
+    />
+  ),
 };
 
 export const CheckStatus = ({
@@ -35,9 +44,11 @@ export const CheckStatus = ({
   description,
   progress,
   action,
+  isMobile,
 }: ICheckStatusProps) => (
   <StepMessage
     dataTestid="CheckStatus_WRAPPER"
+    isMobile={isMobile}
     illustration={
       status === "loading" ? (
         <ProgressBar progress={progress} />
@@ -59,7 +70,12 @@ export const CheckStatus = ({
     }
   >
     <div className={styles.textWrapper} data-testid="CheckStatus_TEXT_WRAPPER">
-      <Typography tag="h3" fontClass="heading3" data-testid="CheckStatus_TITLE">
+      <Typography
+        tag="h3"
+        fontClass="heading3"
+        className={styles.title}
+        data-testid="CheckStatus_TITLE"
+      >
         {title}
       </Typography>
       <Typography

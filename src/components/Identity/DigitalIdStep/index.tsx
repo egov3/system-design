@@ -12,6 +12,7 @@ import styles from "./DigitalIdStep.module.css";
 export interface IDigitalIdStepProps extends ILangProps {
   descriptions?: string[];
   onClick: () => void;
+  isMobile?: boolean;
 }
 
 const langDic = i18n.DigitalIdStep;
@@ -20,6 +21,7 @@ export const DigitalIdStep = ({
   lang,
   descriptions,
   onClick,
+  isMobile,
 }: IDigitalIdStepProps) => {
   const paragraphs = descriptions?.length
     ? descriptions
@@ -28,6 +30,7 @@ export const DigitalIdStep = ({
   return (
     <StepMessage
       dataTestid="DigitalIdStep_WRAPPER"
+      isMobile={isMobile}
       illustration={
         <div className={styles.iconWrapper} data-testid="DigitalIdStep_ICON">
           <DigitalIdIcon

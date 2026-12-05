@@ -26,7 +26,10 @@ describe("CheckStatus", () => {
         description="Вы успешно прошли проверку"
       />,
     );
-    expect(screen.getByTestId("CheckStatus_SUCCESS_ICON")).toBeInTheDocument();
+    expect(screen.getByTestId("CheckStatus_SUCCESS_ICON")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
   });
 
   it("(3) Should call the action from the error state", () => {
@@ -39,7 +42,10 @@ describe("CheckStatus", () => {
         action={{ label: "Ввести код из eGov Mobile", onClick }}
       />,
     );
-    expect(screen.getByTestId("CheckStatus_ERROR_ICON")).toBeInTheDocument();
+    expect(screen.getByTestId("CheckStatus_ERROR_ICON")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
     fireEvent.click(screen.getByTestId("CheckStatus_ACTION"));
 
     expect(onClick).toHaveBeenCalledTimes(1);
