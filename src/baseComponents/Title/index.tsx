@@ -7,12 +7,19 @@ export type TTitleSize = "small" | "medium" | "large";
 
 export interface ITitleProps {
   isCentered?: boolean;
+  isSubtextSecondary?: boolean;
   subtext?: string;
   size: TTitleSize;
   title: string;
 }
 
-export const Title = ({ isCentered, subtext, size, title }: ITitleProps) => {
+export const Title = ({
+  isCentered,
+  isSubtextSecondary,
+  subtext,
+  size,
+  title,
+}: ITitleProps) => {
   const titleFontClassMap: Record<TTitleSize, Partial<TFontClass>> = {
     small: "subtitles1",
     medium: "heading3",
@@ -43,6 +50,7 @@ export const Title = ({ isCentered, subtext, size, title }: ITitleProps) => {
         <Typography
           tag="span"
           fontClass={subtextFontClassMap[size]}
+          className={isSubtextSecondary ? styles.subtextSecondary : undefined}
           data-testid="Title_SUBTEXT"
           aria-label={subtext}
         >
