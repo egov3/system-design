@@ -80,6 +80,7 @@ export const PersonalIDUpload = ({
           lang={lang}
           slot={photo}
           accept={accept}
+          fileRequirements={fileRequirements}
           isRequirementsOpen={isPhotoReqOpen}
           setIsRequirementsOpen={setIsPhotoReqOpen}
         />
@@ -87,6 +88,7 @@ export const PersonalIDUpload = ({
           lang={lang}
           slot={signature}
           accept={accept}
+          fileRequirements={fileRequirements}
           isRequirementsOpen={isSignatureReqOpen}
           setIsRequirementsOpen={setIsSignatureReqOpen}
         />

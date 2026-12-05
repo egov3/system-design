@@ -14,4 +14,14 @@ export const PersonalIDUpload = {
     kk: "Суретті жүктеу",
     en: "Download image",
   },
+  cutterTitle: {
+    ru: "Вставить фотографию",
+    kk: "Фотосуретті қою",
+    en: "Insert photo",
+  },
+  cutterHint: {
+    ru: "Вставьте фотографию в выбранную область.",
+    kk: "Фотосуретті таңдалған аймаққа қойыңыз.",
+    en: "Insert the photo into the selected area.",
+  },
 };
