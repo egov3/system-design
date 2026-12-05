@@ -20,20 +20,31 @@ const meta = {
     onClick: fn(),
   },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
+    (Story, { args }) =>
+      args.isMobile ? (
         <div
           style={{
-            width: "600px",
-            padding: "16px",
-            borderRadius: "12px",
+            width: "375px",
+            height: "600px",
             backgroundColor: "var(--page-color-background-white)",
           }}
         >
           <Story />
         </div>
-      </CardWrapperItem>
-    ),
+      ) : (
+        <CardWrapperItem>
+          <div
+            style={{
+              width: "600px",
+              padding: "16px",
+              borderRadius: "12px",
+              backgroundColor: "var(--page-color-background-white)",
+            }}
+          >
+            <Story />
+          </div>
+        </CardWrapperItem>
+      ),
   ],
 } satisfies Meta<typeof DigitalIdStep>;
 
@@ -50,4 +61,8 @@ export const CustomDescriptions: Story = {
       "Для прохождения видео-верификации потребуется камера. Разрешите доступ к камере, когда появится запрос.",
     ],
   },
+};
+
+export const Mobile: Story = {
+  args: { isMobile: true },
 };
