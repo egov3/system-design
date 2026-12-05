@@ -70,6 +70,12 @@ export type { ISetUpAccessProps } from "./Profile/SetUpAccess";
 export { SetUpAccess } from "./Profile/SetUpAccess";
 export type { IQRAppButtonProps } from "./QRAppButton";
 export { QRAppButton } from "./QRAppButton";
+export type {
+  ICheckStatusAction,
+  ICheckStatusProps,
+  TCheckStatus,
+} from "./Services/CheckStatus";
+export { CheckStatus } from "./Services/CheckStatus";
 export type { IConsentCheckboxProps } from "./Services/ConsentCheckbox";
 export { ConsentCheckbox } from "./Services/ConsentCheckbox";
 export type { IContactFieldsProps } from "./Services/ContactFields";
