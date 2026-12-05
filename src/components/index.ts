@@ -24,6 +24,8 @@ export type {
   ICodeInputResendButton,
 } from "./Identity/CodeInput";
 export { CodeInput } from "./Identity/CodeInput";
+export type { IDigitalIdStepProps } from "./Identity/DigitalIdStep";
+export { DigitalIdStep } from "./Identity/DigitalIdStep";
 export type { IEdsSuccessProps } from "./Identity/EdsSuccess";
 export { EdsSuccess } from "./Identity/EdsSuccess";
 export type { IErrorIdentityProps } from "./Identity/ErrorIdentity";
