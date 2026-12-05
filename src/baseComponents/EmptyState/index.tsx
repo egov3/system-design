@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 
 import { SearchIcon } from "@egov3/graphics/General/Search";
 
-import { joinClasses } from "~utils/joinClasses";
-
 import { Button } from "../Button";
 import { StepMessage } from "../StepMessage";
 import { Typography } from "../Typography";
@@ -27,7 +25,8 @@ export const EmptyState = ({
   className,
 }: IEmptyStateProps) => (
   <StepMessage
-    className={joinClasses(isMobile && styles.mobileWrapper, className)}
+    isMobile={isMobile}
+    className={className}
     dataTestid="EmptyState_WRAPPER"
     illustration={
       <div

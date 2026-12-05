@@ -4,6 +4,10 @@
   gap: 8px;
 }
 
+.title {
+  color: var(--text-primary);
+}
+
 .description {
   color: var(--text-secondary);
 }
