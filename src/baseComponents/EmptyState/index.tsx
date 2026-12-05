@@ -5,6 +5,7 @@ import { SearchIcon } from "@egov3/graphics/General/Search";
 import { joinClasses } from "~utils/joinClasses";
 
 import { Button } from "../Button";
+import { StepMessage } from "../StepMessage";
 import { Typography } from "../Typography";
 import styles from "./EmptyState.module.css";
 
@@ -25,28 +26,39 @@ export const EmptyState = ({
   isMobile = false,
   className,
 }: IEmptyStateProps) => (
-  <div
-    className={joinClasses(
-      styles.emptyWrapper,
-      isMobile && styles.mobileWrapper,
-      className,
-    )}
-    data-testid="EmptyState_WRAPPER"
+  <StepMessage
+    className={joinClasses(isMobile && styles.mobileWrapper, className)}
+    dataTestid="EmptyState_WRAPPER"
+    illustration={
+      <div
+        className={styles.iconWrapper}
+        aria-hidden={true}
+        data-testid="EmptyState_ICON_WRAPPER"
+      >
+        {icon ?? (
+          <SearchIcon
+            fill="var(--icon-secondary-color)"
+            width={32}
+            height={32}
+            data-testid="EmptyState_ICON"
+          />
+        )}
+      </div>
+    }
+    button={
+      buttonText && onButtonClick ? (
+        <Button
+          aria-label={buttonText}
+          size="medium"
+          variant="tinted"
+          data-testid="EmptyState_BUTTON"
+          onClick={onButtonClick}
+        >
+          {buttonText}
+        </Button>
+      ) : undefined
+    }
   >
-    <div
-      className={styles.iconWrapper}
-      aria-hidden={true}
-      data-testid="EmptyState_ICON_WRAPPER"
-    >
-      {icon ?? (
-        <SearchIcon
-          fill="var(--icon-secondary-color)"
-          width={32}
-          height={32}
-          data-testid="EmptyState_ICON"
-        />
-      )}
-    </div>
     <Typography
       tag="span"
       fontClass="body2Regular"
@@ -55,16 +67,5 @@ export const EmptyState = ({
     >
       {description}
     </Typography>
-    {buttonText && onButtonClick && (
-      <Button
-        aria-label={buttonText}
-        size="medium"
-        variant="tinted"
-        data-testid="EmptyState_BUTTON"
-        onClick={onButtonClick}
-      >
-        {buttonText}
-      </Button>
-    )}
-  </div>
+  </StepMessage>
 );
