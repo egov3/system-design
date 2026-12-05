@@ -1,7 +1,7 @@
 import type React from "react";
 
 import { AttachFileAddIcon } from "@egov3/graphics/Additional/AttachFileAdd";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -10,6 +10,7 @@ import { i18n } from "~constants/i18n";
 import { Button } from "../../../baseComponents/Button";
 import { Typography } from "../../../baseComponents/Typography";
 import styles from "./PersonalIDUpload.module.css";
+import { PhotoCutterModal } from "./PhotoCutterModal";
 import {
   type IUploadRequirements,
   RequirementsModal,
@@ -19,6 +20,7 @@ export interface IImageUploadSlotConfig {
   buttonLabel: string;
   image: string;
   error?: string;
+  ratio: number;
   requirements: IUploadRequirements;
   onFileSelect: (file: File) => boolean;
   onChange: (image: string) => void;
@@ -27,6 +29,7 @@ export interface IImageUploadSlotConfig {
 interface IImageUploadSlotProps extends ILangProps {
   slot: IImageUploadSlotConfig;
   accept: string;
+  fileRequirements: string;
   isRequirementsOpen: boolean;
   setIsRequirementsOpen: (isOpen: boolean) => void;
 }
@@ -35,18 +38,28 @@ export const ImageUploadSlot = ({
   lang,
   slot,
   accept,
+  fileRequirements,
   isRequirementsOpen,
   setIsRequirementsOpen,
 }: IImageUploadSlotProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef("");
+  const [source, setSource] = useState("");
   const [shouldOpenPicker, setShouldOpenPicker] = useState(false);
   const langDic = i18n.PersonalIDUpload;
 
   const replaceSource = (url: string) => {
     if (sourceRef.current) URL.revokeObjectURL(sourceRef.current);
     sourceRef.current = url;
+    setSource(url);
   };
+
+  useEffect(
+    () => () => {
+      if (sourceRef.current) URL.revokeObjectURL(sourceRef.current);
+    },
+    [],
+  );
 
   const closeRequirements = () => {
     setIsRequirementsOpen(false);
@@ -58,7 +71,6 @@ export const ImageUploadSlot = ({
     event.target.value = "";
     if (!file || !slot.onFileSelect(file)) return;
     replaceSource(URL.createObjectURL(file));
-    slot.onChange(sourceRef.current);
   };
 
   return (
@@ -108,6 +120,21 @@ export const ImageUploadSlot = ({
           onConfirm={() => {
             closeRequirements();
             if (shouldOpenPicker) inputRef.current?.click();
+          }}
+        />
+      )}
+      {!!source && (
+        <PhotoCutterModal
+          lang={lang}
+          src={source}
+          ratio={slot.ratio}
+          fileRequirements={fileRequirements}
+          onClose={() => {
+            replaceSource("");
+          }}
+          onConfirm={(croppedImage) => {
+            slot.onChange(croppedImage);
+            replaceSource("");
           }}
         />
       )}

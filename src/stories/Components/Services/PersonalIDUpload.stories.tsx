@@ -7,6 +7,8 @@ import { PersonalIDUpload } from "../../../components/Services/PersonalIDUpload"
 import photoSrc from "../../assets/photo.jpg";
 import { CardWrapperItem } from "../../CardWrapperItem";
 
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
 const meta = {
   title: "Components/Services/PersonalIDUpload",
   component: PersonalIDUpload,
@@ -28,6 +30,7 @@ const meta = {
     photo: {
       buttonLabel: "Загрузить фото",
       image: "",
+      ratio: 3.5 / 4.5,
       requirements: {
         modalTitle: "Как сделать фото на удостоверение дома",
         title: "Требования к фотографии",
@@ -40,6 +43,7 @@ const meta = {
     signature: {
       buttonLabel: "Загрузить образец подписи",
       image: "",
+      ratio: 5 / 1.33,
       requirements: {
         modalTitle: "Как сделать фото подписи дома",
         title: "Требования к образцу подписи",
@@ -53,6 +57,13 @@ const meta = {
   render: (args) => {
     const [photo, setPhoto] = useState("");
     const [signature, setSignature] = useState("");
+    const [photoError, setPhotoError] = useState("");
+    const [signatureError, setSignatureError] = useState("");
+    const checkFile = (file: File, setError: (error: string) => void) => {
+      const isValid = file.size <= MAX_FILE_SIZE;
+      setError(isValid ? "" : "Размер файла превышает 5 МБ.");
+      return isValid;
+    };
 
     return (
       <CardWrapperItem>
@@ -69,6 +80,8 @@ const meta = {
             photo={{
               ...args.photo,
               image: photo,
+              error: photoError || args.photo.error,
+              onFileSelect: (file) => checkFile(file, setPhotoError),
               onChange: (image) => {
                 setPhoto(image);
                 args.photo.onChange(image);
@@ -77,6 +90,8 @@ const meta = {
             signature={{
               ...args.signature,
               image: signature,
+              error: signatureError || args.signature.error,
+              onFileSelect: (file) => checkFile(file, setSignatureError),
               onChange: (image) => {
                 setSignature(image);
                 args.signature.onChange(image);
@@ -94,3 +109,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const WithErrors: Story = {
+  args: {
+    photo: { ...meta.args.photo, error: "Размер файла превышает 5 МБ." },
+    signature: {
+      ...meta.args.signature,
+      error: "Недопустимый формат файла. Загрузите JPG, JPEG или PNG.",
+    },
+  },
+};
