@@ -1,11 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
+import { type IImageUploadSlotConfig, PersonalIDUpload } from "~components";
 import { i18n } from "~constants/i18n";
 
-import {
-  type IImageUploadSlotConfig,
-  PersonalIDUpload,
-} from "../../../src/components/Services/PersonalIDUpload";
+import { mockCroppedImage } from "../../Mock/PhotoCutterMock";
+
+jest.mock("../../../src/baseComponents/PhotoCutter", () =>
+  jest.requireActual("../../Mock/PhotoCutterMock"),
+);
 
 const langDic = i18n.PersonalIDUpload;
 
@@ -162,5 +164,92 @@ describe("PersonalIDUpload", () => {
     fireEvent.change(signatureInput, { target: { files: [] } });
 
     expect(signature.onChange).not.toHaveBeenCalled();
+  });
+
+  it("(7) Should pass the cropped image to onChange and revoke the file url", () => {
+    const photo = createSlot("photo");
+    renderUpload(photo);
+    const [photoInput] = screen.getAllByTestId("ImageUploadSlot_INPUT");
+
+    fireEvent.change(photoInput, {
+      target: { files: [createFile("photo.jpg")] },
+    });
+
+    expect(photo.onFileSelect).toHaveBeenCalledWith(expect.any(File));
+    expect(screen.getByTestId("PhotoCutterMock_WRAPPER")).toHaveAttribute(
+      "data-src",
+      "blob:photo.jpg",
+    );
+    fireEvent.click(screen.getByTestId("PhotoCutterModal_NEXT_BUTTON"));
+    expect(photo.onChange).toHaveBeenCalledWith(mockCroppedImage);
+    expect(globalThis.URL.revokeObjectURL).toHaveBeenCalledWith(
+      "blob:photo.jpg",
+    );
+  });
+
+  it("(8) Should not change the image when the cropper is closed without confirming", () => {
+    const photo = createSlot("photo");
+    renderUpload(photo);
+    const [photoInput] = screen.getAllByTestId("ImageUploadSlot_INPUT");
+
+    fireEvent.change(photoInput, {
+      target: { files: [createFile("photo.jpg")] },
+    });
+    fireEvent.click(screen.getByTestId("ModalHeaderBtn_CLOSE"));
+
+    expect(photo.onChange).not.toHaveBeenCalled();
+    expect(
+      screen.queryByTestId("PhotoCutterMock_WRAPPER"),
+    ).not.toBeInTheDocument();
+    expect(globalThis.URL.revokeObjectURL).toHaveBeenCalledWith(
+      "blob:photo.jpg",
+    );
+  });
+
+  it("(9) Should revoke an open file url on unmount", () => {
+    const { unmount } = renderUpload();
+    const [photoInput] = screen.getAllByTestId("ImageUploadSlot_INPUT");
+
+    fireEvent.change(photoInput, {
+      target: { files: [createFile("photo.jpg")] },
+    });
+    unmount();
+
+    expect(globalThis.URL.revokeObjectURL).toHaveBeenCalledWith(
+      "blob:photo.jpg",
+    );
+  });
+
+  it("(10) Should not draw the requirements list without items", () => {
+    renderUpload(
+      createSlot("photo", {
+        requirements: { ...createSlot("photo").requirements, items: [] },
+      }),
+    );
+    const [photoAction] = screen.getAllByTestId("TextWithAction_ACTION");
+
+    fireEvent.click(photoAction);
+
+    expect(screen.getByTestId("RequirementsModal_CAPTION")).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("RequirementsModal_CONTENT"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("(11) Should not download the image when the canvas is unavailable", () => {
+    const image = document.createElement("img");
+    jest.spyOn(window, "Image").mockReturnValue(image);
+    jest.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    const anchorClick = jest
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation();
+    renderUpload();
+    const [photoAction] = screen.getAllByTestId("TextWithAction_ACTION");
+
+    fireEvent.click(photoAction);
+    fireEvent.click(screen.getByTestId("ImageOverlay_BUTTON"));
+    fireEvent.load(image);
+
+    expect(anchorClick).not.toHaveBeenCalled();
   });
 });
