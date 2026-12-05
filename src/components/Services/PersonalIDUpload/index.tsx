@@ -1,12 +1,20 @@
+import { useState } from "react";
+
+import type { ILangProps } from "~interfaces/common";
+
 import { TextWithAction } from "../../../baseComponents/TextWithAction";
 import { Typography } from "../../../baseComponents/Typography";
 import { PersonalIDTemplate } from "../PersonalIDTemplate";
-import type { IImageUploadSlotConfig } from "./ImageUploadSlot";
+import {
+  type IImageUploadSlotConfig,
+  ImageUploadSlot,
+} from "./ImageUploadSlot";
 import styles from "./PersonalIDUpload.module.css";
 
 export type { IImageUploadSlotConfig } from "./ImageUploadSlot";
+export type { IUploadRequirements } from "./RequirementsModal";
 
-export interface IPersonalIDUploadProps {
+export interface IPersonalIDUploadProps extends ILangProps {
   photo: IImageUploadSlotConfig;
   signature: IImageUploadSlotConfig;
   fileRequirements: string;
@@ -14,11 +22,15 @@ export interface IPersonalIDUploadProps {
 }
 
 export const PersonalIDUpload = ({
+  lang,
   photo,
   signature,
   fileRequirements,
   reviewRequirements,
 }: IPersonalIDUploadProps) => {
+  const [isPhotoReqOpen, setIsPhotoReqOpen] = useState(false);
+  const [isSignatureReqOpen, setIsSignatureReqOpen] = useState(false);
+
   return (
     <div className={styles.wrapper} data-testid="PersonalIDUpload_WRAPPER">
       <div
@@ -59,6 +71,23 @@ export const PersonalIDUpload = ({
         )}
       </div>
       <div
+        className={styles.controls}
+        data-testid="PersonalIDUpload_UPLOAD_WRAPPER"
+      >
+        <ImageUploadSlot
+          lang={lang}
+          slot={photo}
+          isRequirementsOpen={isPhotoReqOpen}
+          setIsRequirementsOpen={setIsPhotoReqOpen}
+        />
+        <ImageUploadSlot
+          lang={lang}
+          slot={signature}
+          isRequirementsOpen={isSignatureReqOpen}
+          setIsRequirementsOpen={setIsSignatureReqOpen}
+        />
+      </div>
+      <div
         className={styles.captions}
         data-testid="PersonalIDUpload_CAPTION_WRAPPER"
       >
@@ -72,6 +101,14 @@ export const PersonalIDUpload = ({
         <TextWithAction
           textTemplate={reviewRequirements}
           fontClass="caption1Regular"
+          actions={[
+            () => {
+              setIsPhotoReqOpen(true);
+            },
+            () => {
+              setIsSignatureReqOpen(true);
+            },
+          ]}
         />
       </div>
     </div>
