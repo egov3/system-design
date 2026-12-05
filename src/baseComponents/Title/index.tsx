@@ -19,12 +19,6 @@ export const Title = ({ isCentered, subtext, size, title }: ITitleProps) => {
     large: "heading1",
   };
 
-  const subtextFontClassMap: Record<TTitleSize, Partial<TFontClass>> = {
-    small: "body2Regular",
-    medium: "body2Regular",
-    large: "body1Regular",
-  };
-
   return (
     <div
       className={joinClasses(styles.wrapper, isCentered && styles.centered)}
@@ -42,7 +36,8 @@ export const Title = ({ isCentered, subtext, size, title }: ITitleProps) => {
       {subtext && (
         <Typography
           tag="span"
-          fontClass={subtextFontClassMap[size]}
+          fontClass="body2Regular"
+          className={styles.subtext}
           data-testid="Title_SUBTEXT"
           aria-label={subtext}
         >
