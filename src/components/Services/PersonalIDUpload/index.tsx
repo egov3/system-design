@@ -1,0 +1,79 @@
+import { TextWithAction } from "../../../baseComponents/TextWithAction";
+import { Typography } from "../../../baseComponents/Typography";
+import { PersonalIDTemplate } from "../PersonalIDTemplate";
+import type { IImageUploadSlotConfig } from "./ImageUploadSlot";
+import styles from "./PersonalIDUpload.module.css";
+
+export type { IImageUploadSlotConfig } from "./ImageUploadSlot";
+
+export interface IPersonalIDUploadProps {
+  photo: IImageUploadSlotConfig;
+  signature: IImageUploadSlotConfig;
+  fileRequirements: string;
+  reviewRequirements: string;
+}
+
+export const PersonalIDUpload = ({
+  photo,
+  signature,
+  fileRequirements,
+  reviewRequirements,
+}: IPersonalIDUploadProps) => {
+  return (
+    <div className={styles.wrapper} data-testid="PersonalIDUpload_WRAPPER">
+      <div
+        className={styles.cardWrapper}
+        data-testid="PersonalIDUpload_CARD_WRAPPER"
+      >
+        <PersonalIDTemplate
+          className={styles.idCard}
+          userPhoto={photo.image}
+          userSign={signature.image}
+          isPhotoInvalid={!!photo.error}
+          isSignInvalid={!!signature.error}
+        />
+        {(photo.error || signature.error) && (
+          <div
+            className={styles.uploadErrors}
+            data-testid="PersonalIDUpload_ERROR_WRAPPER"
+          >
+            {photo.error && (
+              <Typography
+                tag="p"
+                fontClass="caption1Regular"
+                data-testid="PersonalIDUpload_PHOTO_ERROR"
+              >
+                {photo.error}
+              </Typography>
+            )}
+            {signature.error && (
+              <Typography
+                tag="p"
+                fontClass="caption1Regular"
+                data-testid="PersonalIDUpload_SIGN_ERROR"
+              >
+                {signature.error}
+              </Typography>
+            )}
+          </div>
+        )}
+      </div>
+      <div
+        className={styles.captions}
+        data-testid="PersonalIDUpload_CAPTION_WRAPPER"
+      >
+        <Typography
+          tag="span"
+          fontClass="caption1Regular"
+          data-testid="PersonalIDUpload_CAPTION"
+        >
+          {fileRequirements}
+        </Typography>
+        <TextWithAction
+          textTemplate={reviewRequirements}
+          fontClass="caption1Regular"
+        />
+      </div>
+    </div>
+  );
+};
