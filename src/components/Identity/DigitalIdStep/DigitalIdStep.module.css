@@ -1,0 +1,19 @@
+.iconWrapper {
+  display: flex;
+  padding: 24px;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 72px;
+  background: var(--surface-surface-1);
+}
+
+.descriptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.description {
+  color: var(--text-secondary);
+}
