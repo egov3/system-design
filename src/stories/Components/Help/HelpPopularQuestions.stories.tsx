@@ -9,7 +9,11 @@ import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 const meta = {
   title: "Components/Help/HelpPopularQuestions",
   component: HelpPopularQuestions,
-  argTypes: { lang: { control: "select", options: ["ru", "kk", "en"] } },
+  argTypes: {
+    lang: { control: "select", options: ["ru", "kk", "en"] },
+    onToggle: { table: { disable: true } },
+    tabs: { control: false },
+  },
   args: {
     lang: "ru",
     title: HELP_POPULAR_QUESTIONS.TITLE,
@@ -33,7 +37,7 @@ const meta = {
             ? {
                 ...tabs,
                 onChange: (tabKey) => {
-                  args.tabs?.onChange(tabKey);
+                  args.tabs?.onChange?.(tabKey);
                   updateArgs({ tabs: { ...tabs, activeTab: tabKey } });
                 },
               }
