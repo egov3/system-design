@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
 import { fn } from "storybook/test";
 
-import { AddChild } from "../../../components/Services/AddChild";
+import { AddChild } from "~components";
+
 import { CardWrapperItem } from "../../CardWrapperItem";
 
 const meta = {
@@ -16,15 +17,34 @@ const meta = {
     lang: { control: "select", options: ["ru", "kk", "en"] },
   },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <Story />
-      </CardWrapperItem>
-    ),
+    (Story, { args }) =>
+      args.isMobile ? (
+        <div
+          style={{
+            transform: "translateZ(0)",
+            position: "relative",
+            width: 390,
+            height: 600,
+            margin: "0 auto",
+            padding: 16,
+            overflow: "hidden",
+            borderRadius: 24,
+            border: "1px solid var(--border-stroke-primary)",
+            backgroundColor: "var(--surface-surface-1)",
+          }}
+        >
+          <Story />
+        </div>
+      ) : (
+        <CardWrapperItem>
+          <Story />
+        </CardWrapperItem>
+      ),
   ],
   args: {
     lang: "ru",
     isChildListEmpty: false,
+    isMobile: false,
     description:
       "Если в списке нет нужного ребёнка, вы можете добавить его в личном кабинете",
     buttonText: "Добавить ребёнка",
@@ -45,9 +65,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const EmptyList: Story = {
-  args: {
-    isChildListEmpty: true,
-  },
+  args: { isChildListEmpty: true },
 };
 
 export const LongDescription: Story = {
@@ -55,4 +73,9 @@ export const LongDescription: Story = {
     description:
       "Если в списке нет нужного ребёнка, вы можете добавить его в личном кабинете.\nПосле актуализации сведений вернитесь к оформлению услуги.",
   },
+};
+
+export const Mobile: Story = {
+  parameters: { layout: "fullscreen" },
+  args: { isMobile: true },
 };
