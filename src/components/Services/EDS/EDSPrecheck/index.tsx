@@ -10,8 +10,7 @@ import styles from "./EDSPrecheck.module.css";
 
 export interface IEDSPrecheckProps extends ILangProps {
   checks: IPrecheckListItem[];
-  isPhoneRegistrationAvailable: boolean;
-  onRegisterPhoneClick: () => void;
+  onRegisterPhoneClick?: () => void;
 }
 
 const langDic = i18n.EDSPrecheck;
@@ -20,12 +19,11 @@ const commonLangDic = i18n.Common;
 export const EDSPrecheck = ({
   lang,
   checks,
-  isPhoneRegistrationAvailable,
   onRegisterPhoneClick,
 }: IEDSPrecheckProps) => (
   <div className={styles.wrapper} data-testid="EDSPrecheck_WRAPPER">
     <PrecheckList checks={checks} />
-    {isPhoneRegistrationAvailable && (
+    {onRegisterPhoneClick && (
       <StepHint
         hints={[langDic.registerPhoneHint[lang]]}
         button={

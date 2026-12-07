@@ -14,7 +14,6 @@ const meta = {
   args: {
     lang: "ru",
     checks: EDS_PRECHECK_CHECKS,
-    isPhoneRegistrationAvailable: true,
     onRegisterPhoneClick: fn(),
   },
   decorators: [
@@ -32,5 +31,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const WithoutPhoneRegistration: Story = {
-  args: { isPhoneRegistrationAvailable: false },
+  args: { onRegisterPhoneClick: undefined },
 };
