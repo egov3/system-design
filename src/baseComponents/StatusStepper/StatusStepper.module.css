@@ -1,5 +1,5 @@
 .layout {
-  --icon-column-width: 37px;
+  --icon-column-width: 36px;
   --connector-offset: calc(var(--icon-column-width) / 2);
 
   display: flex;
@@ -119,8 +119,8 @@
   position: absolute;
   left: var(--connector-offset);
   transform: translateX(-50%);
-  top: var(--connector-offset);
-  bottom: calc(-1 * var(--connector-offset) - 22px);
+  top: 29px;
+  bottom: -29px;
   width: 4px;
   background-color: var(--surface-surface-tinted);
 }
