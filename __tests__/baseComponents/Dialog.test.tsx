@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 
-import { Dialog } from "~baseComponents";
+import { Dialog } from "../../src/baseComponents/Dialog";
 
 describe("Dialog", () => {
   it("(1) Should render dialog with default props", () => {

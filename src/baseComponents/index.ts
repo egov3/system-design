@@ -10,8 +10,6 @@ export type { ICheckboxProps } from "./Checkbox";
 export { Checkbox } from "./Checkbox";
 export type { IDropdownMenuItem, IDropdownMenuProps } from "./DropdownMenu";
 export { DropdownMenu } from "./DropdownMenu";
-export type { IDialogHeader, IDialogProps, TDialogSize } from "./Dialog";
-export { Dialog } from "./Dialog";
 export type {
   IDropdownSelectItem,
   IDropdownSelectProps,
