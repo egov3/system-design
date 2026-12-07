@@ -119,8 +119,8 @@
   position: absolute;
   left: var(--connector-offset);
   transform: translateX(-50%);
-  top: 29px;
-  bottom: -29px;
+  top: 50%;
+  bottom: -50%;
   width: 4px;
   background-color: var(--surface-surface-tinted);
 }
