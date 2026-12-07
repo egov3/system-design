@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
+import { DownloadIcon } from "@egov3/graphics/General/Download";
 import { EditIcon } from "@egov3/graphics/General/Edit";
 import { MoreIcon } from "@egov3/graphics/General/More";
 import { TrashIcon } from "@egov3/graphics/General/Trash";
@@ -42,3 +43,16 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Disabled: Story = { args: { disabled: true } };
+
+export const WithLongAndDisabledItems: Story = {
+  args: {
+    items: [
+      {
+        icon: <DownloadIcon />,
+        text: "Скачать документ в формате PDF с подписью",
+        onClick: fn(),
+      },
+      { icon: <TrashIcon />, text: "Удалить", onClick: fn(), disabled: true },
+    ],
+  },
+};
