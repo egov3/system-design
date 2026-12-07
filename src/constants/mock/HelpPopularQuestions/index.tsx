@@ -13,7 +13,15 @@ export const HELP_POPULAR_QUESTIONS = {
         html: HELP_QUESTION_ANSWER.HTML,
       },
     },
-    { id: "question-2", title: "Как изменить номер телефона?", answer: null },
+    {
+      id: "question-2",
+      title: "Как изменить номер телефона?",
+      answer: {
+        title: "Как изменить номер телефона?",
+        updatedDate: HELP_QUESTION_ANSWER.UPDATED_DATE,
+        html: HELP_QUESTION_ANSWER.HTML,
+      },
+    },
   ],
   TABS: [
     { key: "all", text: "Все" },

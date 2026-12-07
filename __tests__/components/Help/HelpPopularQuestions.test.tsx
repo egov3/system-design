@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { HelpPopularQuestions } from "~components";
+import { type IHelpPopularQuestion, HelpPopularQuestions } from "~components";
 import { i18n } from "~constants/i18n";
 import { HELP_POPULAR_QUESTIONS } from "~constants/mock/HelpPopularQuestions";
 
@@ -8,7 +8,7 @@ const [question] = HELP_POPULAR_QUESTIONS.ITEMS;
 
 const renderQuestions = (
   openQuestionId: string | null,
-  questions = HELP_POPULAR_QUESTIONS.ITEMS,
+  questions: IHelpPopularQuestion[] = HELP_POPULAR_QUESTIONS.ITEMS,
 ) => {
   const onToggle = jest.fn();
   render(
@@ -66,5 +66,13 @@ describe("HelpPopularQuestions", () => {
     expect(screen.getByTestId("EmptyState_DESCRIPTION")).toHaveTextContent(
       i18n.HelpPopularQuestions.EmptyList.kk,
     );
+  });
+
+  it("(4) Should render an empty accordion while the answer is loading", () => {
+    renderQuestions(question.id, [{ ...question, answer: null }]);
+
+    expect(
+      screen.getByTestId("Accordion_CONTENT").firstElementChild,
+    ).toBeEmptyDOMElement();
   });
 });
