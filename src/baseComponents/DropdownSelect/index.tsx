@@ -1,4 +1,3 @@
-import { SearchIcon } from "@egov3/graphics/General/Search";
 import { useEffect, useRef, useState } from "react";
 
 import type { ILangProps } from "~interfaces/common";
@@ -6,10 +5,10 @@ import type { ILangProps } from "~interfaces/common";
 import { i18n } from "~constants/i18n";
 import { joinClasses } from "~utils/joinClasses";
 
+import { EmptyState } from "../EmptyState";
 import { RadioGroup } from "../RadioGroup";
 import { SearchBar } from "../SearchBar";
 import { SelectBoxButton } from "../SelectBoxButton";
-import { Typography } from "../Typography";
 import styles from "./DropdownSelect.module.css";
 
 export interface IDropdownSelectItem {
@@ -140,22 +139,7 @@ export const DropdownSelect = ({
               />
             </div>
           ) : (
-            <div className={styles.empty} data-testid="DropdownSelect_EMPTY">
-              <div
-                className={styles.emptyIcon}
-                data-testid="DropdownSelect_EMPTY_ICON"
-              >
-                <SearchIcon width={32} height={32} />
-              </div>
-              <Typography
-                tag="span"
-                fontClass="body2Regular"
-                className={styles.emptyText}
-                data-testid="DropdownSelect_EMPTY_TEXT"
-              >
-                {emptyText}
-              </Typography>
-            </div>
+            <EmptyState className={styles.empty} description={emptyText} />
           )}
         </div>
       )}

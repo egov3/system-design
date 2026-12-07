@@ -92,7 +92,7 @@ describe("DropdownSelect", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByTestId("DropdownSelect_EMPTY_TEXT")).toHaveTextContent(
+      expect(screen.getByTestId("EmptyState_DESCRIPTION")).toHaveTextContent(
         i18n.DropdownSelect.NothingFound.ru,
       );
     });
@@ -109,7 +109,7 @@ describe("DropdownSelect", () => {
 
     fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
 
-    expect(screen.getByTestId("DropdownSelect_EMPTY_TEXT")).toHaveTextContent(
+    expect(screen.getByTestId("EmptyState_DESCRIPTION")).toHaveTextContent(
       i18n.DropdownSelect.NoResults.ru,
     );
   });
