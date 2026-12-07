@@ -30,4 +30,10 @@ describe("DropdownMenu", () => {
     expect(deleteItem).toBeDisabled();
     expect(onDelete).not.toHaveBeenCalled();
   });
+
+  it("(2) Should render nothing without items", () => {
+    const { container } = render(<DropdownMenu items={[]} />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
 });

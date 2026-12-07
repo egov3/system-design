@@ -14,30 +14,34 @@ export interface IDropdownMenuProps {
   items: IDropdownMenuItem[];
 }
 
-export const DropdownMenu = ({ items }: IDropdownMenuProps) => (
-  <div className={styles.menu} data-testid="DropdownMenu_WRAPPER">
-    {items.map(({ icon, text, onClick, disabled = false }) => (
-      <button
-        type="button"
-        className={styles.item}
-        disabled={disabled}
-        key={text}
-        onClick={() => {
-          onClick();
-        }}
-        data-testid="DropdownMenu_ITEM"
-      >
-        <span className={styles.icon} aria-hidden="true">
-          {icon}
-        </span>
-        <Typography
-          data-testid="DropdownMenu_TEXT"
-          tag="span"
-          fontClass="body3Medium"
+export const DropdownMenu = ({ items }: IDropdownMenuProps) => {
+  if (!items.length) {
+    return null;
+  }
+
+  return (
+    <div className={styles.menu} data-testid="DropdownMenu_WRAPPER">
+      {items.map(({ icon, text, onClick, disabled = false }) => (
+        <button
+          type="button"
+          className={styles.item}
+          disabled={disabled}
+          key={text}
+          onClick={onClick}
+          data-testid="DropdownMenu_ITEM"
         >
-          {text}
-        </Typography>
-      </button>
-    ))}
-  </div>
-);
+          <span className={styles.icon} aria-hidden="true">
+            {icon}
+          </span>
+          <Typography
+            data-testid="DropdownMenu_TEXT"
+            tag="span"
+            fontClass="body3Medium"
+          >
+            {text}
+          </Typography>
+        </button>
+      ))}
+    </div>
+  );
+};
