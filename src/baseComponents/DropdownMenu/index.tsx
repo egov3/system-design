@@ -30,7 +30,11 @@ export const DropdownMenu = ({ items }: IDropdownMenuProps) => {
           onClick={onClick}
           data-testid="DropdownMenu_ITEM"
         >
-          <span className={styles.icon} aria-hidden="true">
+          <span
+            className={styles.icon}
+            aria-hidden="true"
+            data-testid="DropdownMenu_ICON"
+          >
             {icon}
           </span>
           <Typography
