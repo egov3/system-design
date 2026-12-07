@@ -30,6 +30,7 @@ import { ContactFields } from "./Services/ContactFields";
 import { Feedback } from "./Services/Feedback";
 import { FileUpload } from "./Services/FileUpload";
 import { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
+import { PreviewSection } from "./Services/PreviewSection";
 import { S022OfferTable } from "./Services/S022/S022OfferTable";
 import { YesNoQuestion } from "./Services/YesNoQuestion";
 import { Table } from "./Table";
@@ -63,6 +64,7 @@ export const i18n = {
   MsgComponentHeader,
   FileUpload,
   GAZ01GasEquipmentModal,
+  PreviewSection,
   PrivacyModal,
   S022OfferTable,
   ScreenMessage,
