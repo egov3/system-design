@@ -32,6 +32,7 @@ import { FileUpload } from "./Services/FileUpload";
 import { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
 import { PreviewSection } from "./Services/PreviewSection";
 import { S022OfferTable } from "./Services/S022/S022OfferTable";
+import { S022PreviewStep } from "./Services/S022/S022PreviewStep";
 import { YesNoQuestion } from "./Services/YesNoQuestion";
 import { Table } from "./Table";
 
@@ -67,6 +68,7 @@ export const i18n = {
   PreviewSection,
   PrivacyModal,
   S022OfferTable,
+  S022PreviewStep,
   ScreenMessage,
   SearchBar,
   ServiceDetails,

@@ -9,11 +9,12 @@ import styles from "./ConsentCheckbox.module.css";
 
 export interface IConsentCheckboxProps extends ILangProps {
   isChecked: boolean;
-  setIsChecked: (isChecked: boolean) => void;
+  setIsChecked?: (isChecked: boolean) => void;
   modalText: string;
   label?: string;
   actionLabel?: string;
   isHintShown?: boolean;
+  isDisabled?: boolean;
 }
 
 const langDic = i18n.ConsentCheckbox;
@@ -26,6 +27,7 @@ export const ConsentCheckbox = ({
   label = langDic.label[lang],
   actionLabel = langDic.actionLabel[lang],
   isHintShown = false,
+  isDisabled = false,
 }: IConsentCheckboxProps) => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
@@ -35,7 +37,8 @@ export const ConsentCheckbox = ({
         label={label}
         actionLabel={actionLabel}
         checked={isChecked}
-        setChecked={setIsChecked}
+        setChecked={(checked) => setIsChecked?.(checked)}
+        disabled={isDisabled}
         onActionClick={() => setIsModalOpen(true)}
       />
       {isHintShown && (
