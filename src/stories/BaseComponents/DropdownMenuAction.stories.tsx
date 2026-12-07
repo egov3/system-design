@@ -6,6 +6,7 @@ import { TrashIcon } from "@egov3/graphics/General/Trash";
 import { fn } from "storybook/test";
 
 import { DropdownMenuAction } from "../../baseComponents/DropdownMenuAction";
+import { CardWrapperItem } from "../CardWrapperItem";
 
 const meta = {
   title: "BaseComponents/DropdownMenuAction",
@@ -23,11 +24,13 @@ const meta = {
   argTypes: { icon: { control: false }, items: { control: false } },
   decorators: [
     (Story) => (
-      <div style={{ display: "flex", justifyContent: "end", width: 240 }}>
-        <div style={{ height: 120 }}>
-          <Story />
+      <CardWrapperItem>
+        <div style={{ display: "flex", justifyContent: "end", width: 240 }}>
+          <div style={{ height: 120 }}>
+            <Story />
+          </div>
         </div>
-      </div>
+      </CardWrapperItem>
     ),
   ],
 } satisfies Meta<typeof DropdownMenuAction>;
