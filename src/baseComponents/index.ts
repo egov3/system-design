@@ -61,6 +61,8 @@ export { SelectBoxButton } from "./SelectBoxButton";
 export { StatusStepper } from "./StatusStepper";
 export type { IStatusTextProps } from "./StatusText";
 export { StatusText } from "./StatusText";
+export type { IStepMessageProps } from "./StepMessage";
+export { StepMessage } from "./StepMessage";
 export type { ITabButtonsProps } from "./TabButtons";
 export { TabButtons } from "./TabButtons";
 export type {
