@@ -1,4 +1,4 @@
-import type { IPrecheckListItem } from "~components";
+import type { IPrecheckListItem } from "../../../../components/Services/PrecheckList";
 
 export const S022_PRECHECK_CHECKS: IPrecheckListItem[] = [
   {

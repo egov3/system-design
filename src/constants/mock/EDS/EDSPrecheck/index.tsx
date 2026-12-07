@@ -1,4 +1,4 @@
-import type { IPrecheckListItem } from "~components";
+import type { IPrecheckListItem } from "../../../../components/Services/PrecheckList";
 
 export const EDS_PRECHECK_CHECKS: IPrecheckListItem[] = [
   {
