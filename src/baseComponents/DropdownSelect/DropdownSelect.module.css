@@ -65,31 +65,6 @@
 }
 
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
   height: 304px;
   box-sizing: border-box;
-  padding: 40px;
-  text-align: center;
-}
-
-.emptyIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: var(--surface-surface-1);
-}
-
-.emptyIcon > svg > :first-child {
-  fill: var(--icon-secondary-color);
-}
-
-.emptyText {
-  color: var(--text-secondary);
 }
