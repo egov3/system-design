@@ -1,5 +1,3 @@
-import { Responses } from "~baseComponents";
-
 import type { IApplicationStatusDetail } from "../../../components/Services/ApplicationStatusDetails";
 
 const requestNumber = "101000000004945";
@@ -24,14 +22,9 @@ const documents = ["Документ заявки", "Өтінім құжаты"]
   name: `${name} №${requestNumber}.pdf`,
   ariaLabel: `${name} №${requestNumber}.pdf`,
   fileType: "SUCCESS" as const,
-  onClick: () => undefined,
 }));
 
-export const detailedStatus = (
-  <Responses label="Детальный статус" documents={documents} />
-);
+export const detailedStatusDocuments = documents;
 
 const receipt = { ...documents[0], name: "Квитанция", ariaLabel: "Квитанция" };
-export const paymentReceipt = (
-  <Responses label="Квитанция об оплате" documents={[receipt]} />
-);
+export const paymentReceiptDocuments = [receipt];
