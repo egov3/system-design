@@ -3,9 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/test";
 
-import { Button, Checkbox, Typography } from "~baseComponents";
+import { Button, Checkbox, Dialog, Typography } from "~baseComponents";
 
-import { Dialog } from "../../baseComponents/Dialog";
 import { CardWrapperItem } from "../CardWrapperItem";
 
 type DialogProps = React.ComponentProps<typeof Dialog>;

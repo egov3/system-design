@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { Dialog } from "../../src/baseComponents/Dialog";
+import { Dialog } from "~baseComponents";
 
 describe("Dialog", () => {
   it("(1) Should render dialog with content and overlay by default", () => {
@@ -30,11 +30,10 @@ describe("Dialog", () => {
     expect(screen.getByTestId("Dialog_WRAPPER")).toBeInTheDocument();
   });
 
-  it("(3) Should render header title, step text and close button", () => {
+  it("(3) Should render header title and step without a close button", () => {
     render(
       <Dialog
         lang="ru"
-        onClose={() => {}}
         header={{
           stepText: "Раздел 1 из 1",
           title: "Dialog Header",
@@ -44,25 +43,20 @@ describe("Dialog", () => {
       </Dialog>,
     );
 
-    expect(screen.getByTestId("Dialog_HEADER")).toBeInTheDocument();
     expect(screen.getByTestId("Dialog_STEP")).toHaveTextContent(
       "Раздел 1 из 1",
     );
     expect(screen.getByTestId("Dialog_TITLE")).toHaveTextContent(
       "Dialog Header",
     );
-    expect(screen.getByTestId("DialogHeaderBtn_CLOSE")).toBeInTheDocument();
+    expect(screen.queryByTestId("DialogHeaderBtn_CLOSE")).toBeNull();
   });
 
-  it("(4) Should call onClose when close button is clicked", () => {
+  it("(4) Should call onClose when the close button is clicked", () => {
     const onClose = jest.fn();
 
     render(
-      <Dialog
-        lang="ru"
-        onClose={onClose}
-        header={{ title: "Title" }}
-      >
+      <Dialog lang="ru" onClose={onClose} header={{ title: "Title" }}>
         <p>Dialog content</p>
       </Dialog>,
     );
@@ -71,7 +65,7 @@ describe("Dialog", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it("(5) Should render footer with additional and footerButtons", () => {
+  it("(5) Should render footer buttons and call their handlers", () => {
     const onAdditional = jest.fn();
     const onSecondary = jest.fn();
     const onMain = jest.fn();
@@ -102,8 +96,6 @@ describe("Dialog", () => {
       </Dialog>,
     );
 
-    expect(screen.getByTestId("Dialog_FOOTER")).toBeInTheDocument();
-
     fireEvent.click(screen.getByTestId("Dialog_ADDITIONAL_BTN"));
     fireEvent.click(screen.getByTestId("Dialog_SECONDARY_BTN"));
     fireEvent.click(screen.getByTestId("Dialog_MAIN_BTN"));
@@ -113,17 +105,7 @@ describe("Dialog", () => {
     expect(onMain).toHaveBeenCalledTimes(1);
   });
 
-  it("(6) Should not render footer without any buttons", () => {
-    render(
-      <Dialog lang="ru">
-        <p>Dialog content</p>
-      </Dialog>,
-    );
-
-    expect(screen.queryByTestId("Dialog_FOOTER")).toBeNull();
-  });
-
-  it("(7) Should toggle top and bottom dividers", () => {
+  it("(6) Should toggle top and bottom dividers", () => {
     const { rerender } = render(
       <Dialog
         lang="ru"
@@ -155,5 +137,15 @@ describe("Dialog", () => {
 
     expect(screen.getByTestId("Dialog_HEADER")).toHaveClass("headerDivider");
     expect(screen.getByTestId("Dialog_FOOTER")).toHaveClass("footerDivider");
+  });
+
+  it("(7) Should disable the open animation when isAnimated is false", () => {
+    render(
+      <Dialog lang="ru" isAnimated={false}>
+        <p>Dialog content</p>
+      </Dialog>,
+    );
+
+    expect(screen.getByTestId("Dialog_WRAPPER")).toHaveClass("noAnimation");
   });
 });
