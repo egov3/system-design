@@ -102,6 +102,8 @@ export type {
   TS022OfferTableType,
 } from "./Services/S022/S022OfferTable";
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
+export type { IS022PreviewStepProps } from "./Services/S022/S022PreviewStep";
+export { S022PreviewStep } from "./Services/S022/S022PreviewStep";
 export type { ISectionTitleProps } from "./Services/SectionTitle";
 export { SectionTitle } from "./Services/SectionTitle";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
