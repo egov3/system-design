@@ -26,7 +26,7 @@ export interface IDialogProps extends ILangProps {
   children: React.ReactNode;
   onClose?: () => void;
   header?: IDialogHeader;
-  additionalButton?: IFooterButtonsItem;
+  additionalButton?: Omit<IFooterButtonsItem, "variant">;
   footerButtons?: IFooterButtonsItem[];
   size?: TDialogSize;
   isDividerTop?: boolean;

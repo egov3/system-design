@@ -5,6 +5,8 @@ import { fn } from "storybook/test";
 
 import { Button, Checkbox, Dialog, Typography } from "~baseComponents";
 
+import { CardWrapperItem } from "../CardWrapperItem";
+
 type DialogProps = React.ComponentProps<typeof Dialog>;
 
 const DialogWithState: React.FC<DialogProps> = (args) => {
@@ -53,27 +55,39 @@ const CheckboxList = () => {
           key={label}
           label={label}
           checked={Boolean(checked[label])}
-          setChecked={(value) =>
-            setChecked((prev) => ({ ...prev, [label]: value }))
-          }
+          setChecked={(value) => {
+            setChecked((prev) => ({ ...prev, [label]: value }));
+          }}
         />
       ))}
     </div>
   );
 };
 
-const meta: Meta<typeof Dialog> = {
+const meta = {
   title: "BaseComponents/Dialog",
   component: Dialog,
   parameters: {
     layout: "centered",
-    docs: {
-      story: {
-        inline: false,
-        iframeHeight: 640,
-      },
-    },
+    docs: { story: { inline: true } },
   },
+  decorators: [
+    (Story) => (
+      <CardWrapperItem>
+        <div
+          style={{
+            width: 600,
+            height: 400,
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Story />
+        </div>
+      </CardWrapperItem>
+    ),
+  ],
   args: {
     lang: "ru",
     size: "S",
@@ -103,11 +117,11 @@ const meta: Meta<typeof Dialog> = {
     isAnimated: { control: "boolean" },
   },
   render: (args) => <DialogWithState {...args} />,
-};
+} satisfies Meta<typeof Dialog>;
 
 export default meta;
 
-type Story = StoryObj<typeof Dialog>;
+type Story = StoryObj;
 
 export const Default: Story = {};
 
@@ -150,6 +164,7 @@ export const WithScrollableContent: Story = {
 };
 
 export const WithoutOverlay: Story = {
+  parameters: { layout: "padded" },
   args: {
     isWithOverlay: false,
   },

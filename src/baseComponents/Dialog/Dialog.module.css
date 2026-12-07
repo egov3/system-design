@@ -43,6 +43,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}
+
 .header {
   flex-shrink: 0;
   display: flex;
