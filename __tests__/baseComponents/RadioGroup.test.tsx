@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { RadioGroup } from "~baseComponents";
+import { CustomRadioButton, RadioGroup } from "~baseComponents";
 
 const radioGroupItems = [
   { label: "ID card", value: "idCard" },
@@ -74,5 +74,23 @@ describe("RadioGroup", () => {
       />,
     );
     expect(fieldset).toHaveClass("horizontal");
+  });
+
+  it("(4) Should hide the label visually and keep it as the radio name", () => {
+    render(
+      <CustomRadioButton
+        label={legend}
+        name={name}
+        value={radioGroupItems[0].value}
+        checked={false}
+        onChange={setSelectedOption}
+        isLabelHidden={true}
+      />,
+    );
+
+    expect(screen.getByTestId("RadioGroupItem_LABEL")).toHaveClass(
+      "labelHidden",
+    );
+    expect(screen.getByRole("radio", { name: legend })).toBeInTheDocument();
   });
 });

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { useState } from "react";
+import { useArgs } from "storybook/preview-api";
+import { fn } from "storybook/test";
 
 import { type IS022OfferTableProps, S022OfferTable } from "~components";
 import {
@@ -9,21 +10,6 @@ import {
 } from "~constants/mock/S022/S022OfferTable";
 
 import { CardWrapperItem } from "../../../CardWrapperItem";
-
-const S022OfferTableWithState = (args: IS022OfferTableProps) => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  return (
-    <CardWrapperItem>
-      <div style={{ width: 748 }}>
-        <S022OfferTable
-          {...args}
-          selection={{ selectedId, onSelect: setSelectedId }}
-        />
-      </div>
-    </CardWrapperItem>
-  );
-};
 
 const meta = {
   title: "Components/Services/S022/S022OfferTable",
@@ -37,6 +23,7 @@ const meta = {
     type: "vacancies",
     vacancies: S022_OFFER_TABLE_VACANCIES,
     lessons: [],
+    selection: { selectedId: null, onSelect: fn() },
   },
   argTypes: {
     lang: {
@@ -44,7 +31,24 @@ const meta = {
       options: ["ru", "kk", "en"],
     },
   },
-  render: (args) => <S022OfferTableWithState {...args} />,
+  render: (args) => {
+    const [{ selection }, updateArgs] = useArgs<IS022OfferTableProps>();
+    const handleSelect = (id: string) => {
+      updateArgs({ selection: selection && { ...selection, selectedId: id } });
+      selection?.onSelect(id);
+    };
+
+    return (
+      <CardWrapperItem>
+        <div style={{ width: 748 }}>
+          <S022OfferTable
+            {...args}
+            selection={selection && { ...selection, onSelect: handleSelect }}
+          />
+        </div>
+      </CardWrapperItem>
+    );
+  },
 } satisfies Meta<typeof S022OfferTable>;
 
 export default meta;
@@ -52,6 +56,22 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { isSearchable: true } };
+
+export const SelectedVacancy: Story = {
+  args: {
+    isSearchable: true,
+    selection: {
+      selectedId: S022_OFFER_TABLE_VACANCIES[1].id,
+      onSelect: fn(),
+    },
+  },
+};
+
+export const ReadOnly: Story = {
+  args: {
+    selection: undefined,
+  },
+};
 
 export const FewVacancies: Story = {
   args: {
