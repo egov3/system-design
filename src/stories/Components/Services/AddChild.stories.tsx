@@ -10,7 +10,7 @@ const meta = {
   component: AddChild,
   parameters: {
     layout: "padded",
-    docs: { story: { inline: false, iframeHeight: 640 } },
+    docs: { story: { height: "640px" } },
   },
   argTypes: {
     lang: { control: "select", options: ["ru", "kk", "en"] },

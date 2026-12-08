@@ -34,8 +34,12 @@ export const AddChild = ({
 }: IAddChildProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
   const handleConfirm = () => {
     onConfirm();
     closeModal();
@@ -76,7 +80,9 @@ export const AddChild = ({
           lang={lang}
           isOpen={isModalOpen}
           onClose={closeModal}
-          illustration={<EgovInfoIcon data-testid="AddChild_INFO_ICON" />}
+          illustration={
+            <EgovInfoIcon aria-hidden={true} data-testid="AddChild_INFO_ICON" />
+          }
           title={confirm.title}
           subtext={confirm.description}
           footerButtons={[
