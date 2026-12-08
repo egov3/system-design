@@ -3,8 +3,12 @@ import { useState } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
+import { joinClasses } from "~utils/joinClasses";
+
+import { BottomSheet } from "../../../baseComponents/BottomSheet";
 import { Button } from "../../../baseComponents/Button";
 import { EmptyState } from "../../../baseComponents/EmptyState";
+import { Title } from "../../../baseComponents/Title";
 import { Typography } from "../../../baseComponents/Typography";
 import { ScreenMessage } from "../../ScreenMessage";
 import styles from "./AddChild.module.css";
@@ -22,6 +26,8 @@ export interface IAddChildProps extends ILangProps {
   buttonText: string;
   confirm: IAddChildConfirmTexts;
   onConfirm: () => void;
+  isMobile?: boolean;
+  className?: string;
 }
 
 export const AddChild = ({
@@ -31,6 +37,8 @@ export const AddChild = ({
   buttonText,
   confirm,
   onConfirm,
+  isMobile = false,
+  className,
 }: IAddChildProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -52,12 +60,21 @@ export const AddChild = ({
           description={description}
           buttonText={buttonText}
           onButtonClick={openModal}
+          isMobile={isMobile}
+          className={className}
         />
       ) : (
-        <div className={styles.wrapper} data-testid="AddChild_WRAPPER">
+        <div
+          className={joinClasses(
+            styles.wrapper,
+            isMobile && styles.mobileWrapper,
+            className,
+          )}
+          data-testid="AddChild_WRAPPER"
+        >
           <Typography
             tag="span"
-            fontClass="body2Regular"
+            fontClass={isMobile ? "caption1Regular" : "body2Regular"}
             className={styles.description}
             data-testid="AddChild_DESCRIPTION"
           >
@@ -75,7 +92,7 @@ export const AddChild = ({
           </Button>
         </div>
       )}
-      {isModalOpen && (
+      {isModalOpen && !isMobile && (
         <ScreenMessage
           lang={lang}
           isOpen={isModalOpen}
@@ -99,6 +116,55 @@ export const AddChild = ({
             },
           ]}
         />
+      )}
+      {isModalOpen && isMobile && (
+        <BottomSheet
+          classNames={{ title: styles.mobileSheetTitle }}
+          setIsOpen={setIsModalOpen}
+          title={confirm.title}
+          variant="small"
+        >
+          <div className={styles.sheetBody} data-testid="AddChild_SHEET_BODY">
+            <div
+              className={styles.sheetIcon}
+              aria-hidden={true}
+              data-testid="AddChild_INFO_ICON_WRAPPER"
+            >
+              <EgovInfoIcon
+                aria-hidden={true}
+                data-testid="AddChild_INFO_ICON"
+              />
+            </div>
+            <Title
+              isCentered={true}
+              title={confirm.title}
+              size="medium"
+              subtext={confirm.description}
+            />
+            <div
+              className={styles.sheetActions}
+              data-testid="AddChild_ACTION_BUTTONS"
+            >
+              <Button
+                aria-label={confirm.confirmText}
+                size="large"
+                data-testid="AddChild_CONFIRM_BTN"
+                onClick={handleConfirm}
+              >
+                {confirm.confirmText}
+              </Button>
+              <Button
+                aria-label={confirm.cancelText}
+                size="large"
+                variant="secondary"
+                data-testid="AddChild_CANCEL_BTN"
+                onClick={closeModal}
+              >
+                {confirm.cancelText}
+              </Button>
+            </div>
+          </div>
+        </BottomSheet>
       )}
     </>
   );
