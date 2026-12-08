@@ -11,7 +11,9 @@ describe("DigitalIdStep", () => {
     expect(screen.getByTestId("DigitalIdStep_DESCRIPTION")).toHaveTextContent(
       i18n.DigitalIdStep.description.kk,
     );
-    fireEvent.click(screen.getByTestId("DigitalIdStep_BUTTON"));
+    fireEvent.click(
+      screen.getByRole("button", { name: i18n.DigitalIdStep.buttonLabel.kk }),
+    );
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });

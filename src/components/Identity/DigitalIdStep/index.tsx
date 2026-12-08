@@ -27,6 +27,7 @@ export const DigitalIdStep = ({
 
   return (
     <StepMessage
+      dataTestid="DigitalIdStep_WRAPPER"
       illustration={
         <div className={styles.iconWrapper} data-testid="DigitalIdStep_ICON">
           <DigitalIdIcon
@@ -41,6 +42,7 @@ export const DigitalIdStep = ({
         <Button
           variant="tinted"
           size="medium"
+          aria-label={langDic.buttonLabel[lang]}
           data-testid="DigitalIdStep_BUTTON"
           onClick={onClick}
         >
