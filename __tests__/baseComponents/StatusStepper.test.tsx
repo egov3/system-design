@@ -130,7 +130,7 @@ describe("StatusStepper", () => {
       { id: "last", title: "Last", state: "pending" },
     ]);
 
-    const connectors = screen.getAllByTestId("StatusStepper_CONNECTOR");
+    const connectors = screen.getAllByTestId("StatusStepper_CONNECTOR_BOTTOM");
     expect(connectors).toHaveLength(4);
     expect(connectors[0]).toHaveClass("completed");
     expect(connectors[1]).toHaveClass("current");

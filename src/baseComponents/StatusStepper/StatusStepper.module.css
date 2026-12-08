@@ -20,6 +20,11 @@
   gap: 16px;
   min-height: 58px;
 }
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
 .itemIsSmall {
   gap: 12px;
   min-height: 32px;
@@ -38,6 +43,11 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding-block: 8px;
+}
+
+.itemIsSmall .textColumn {
+  padding-block: 0;
 }
 
 .dot {
@@ -115,25 +125,37 @@
   color: var(--default-black-color);
 }
 
-.connector {
+.connectorTop,
+.connectorBottom {
   position: absolute;
   left: var(--connector-offset);
   transform: translateX(-50%);
-  top: 50%;
-  bottom: -50%;
   width: 4px;
   background-color: var(--surface-surface-tinted);
 }
 
-.connector.completed {
+.connectorTop {
+  top: 0;
+  bottom: 50%;
+}
+
+.connectorBottom {
+  top: 50%;
+  bottom: 0;
+}
+
+.connectorTop.completed,
+.connectorBottom.completed {
   background-color: var(--leaf);
 }
 
-.connector.current {
+.connectorTop.current,
+.connectorBottom.current {
   background-color: var(--surface-accent);
 }
 
-.connector.error {
+.connectorTop.error,
+.connectorBottom.error {
   background-color: var(--icon-error-color);
 }
 

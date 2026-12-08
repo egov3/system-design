@@ -94,11 +94,23 @@ export const StatusStepper = ({
           className={styles.iconColumn}
           data-testid="StatusStepper_ICON_COLUMN"
         >
+          {!isSmall && index > 0 && (
+            <span
+              data-testid="StatusStepper_CONNECTOR_TOP"
+              className={joinClasses(
+                styles.connectorTop,
+                styles[steps[index - 1].state],
+              )}
+            />
+          )}
           <StepIcon step={step} isSmall={isSmall} />
           {!isSmall && index < steps.length - 1 && (
             <span
-              data-testid="StatusStepper_CONNECTOR"
-              className={joinClasses(styles.connector, styles[step.state])}
+              data-testid="StatusStepper_CONNECTOR_BOTTOM"
+              className={joinClasses(
+                styles.connectorBottom,
+                styles[step.state],
+              )}
             />
           )}
         </div>
