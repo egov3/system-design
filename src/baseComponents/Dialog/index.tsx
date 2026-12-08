@@ -3,7 +3,6 @@ import type React from "react";
 import { CloseIcon } from "@egov3/graphics/General/Close";
 import { useId } from "react";
 
-import type { TButtonVariant } from "~interfaces/Button";
 import type { ILangProps } from "~interfaces/common";
 
 import { i18n } from "~constants/i18n";
@@ -11,26 +10,12 @@ import { joinClasses } from "~utils/joinClasses";
 
 import typography from "../../styles/typography.module.css";
 import { Button } from "../Button";
+import type { IFooterButtonsItem } from "../Modal";
 import { Overlay } from "../Overlay";
 import { Typography } from "../Typography";
 import styles from "./Dialog.module.css";
 
-export type TDialogSize = "S";
-
-export interface IDialogAction {
-  text: string;
-  onClick: () => void;
-  isDisabled?: boolean;
-  dataTestid?: string;
-}
-
-export interface IDialogFooterButton {
-  text: string;
-  onClick: () => void;
-  isDisabled?: boolean;
-  dataTestid?: string;
-  variant?: TButtonVariant;
-}
+export type TDialogSize = "S" | "M" | "L";
 
 export interface IDialogHeader {
   title?: string;
@@ -41,21 +26,24 @@ export interface IDialogProps extends ILangProps {
   children: React.ReactNode;
   onClose?: () => void;
   header?: IDialogHeader;
-  additionalButton?: IDialogAction;
-  footerButtons?: IDialogFooterButton[];
+  additionalButton?: Omit<IFooterButtonsItem, "variant">;
+  footerButtons?: IFooterButtonsItem[];
   size?: TDialogSize;
   isDividerTop?: boolean;
   isDividerBottom?: boolean;
   isContentScroll?: boolean;
   isWithOverlay?: boolean;
+  isAnimated?: boolean;
   wrapperClassName?: string;
   className?: string;
 }
 
-const EMPTY_FOOTER_BUTTONS: IDialogFooterButton[] = [];
+const EMPTY_FOOTER_BUTTONS: IFooterButtonsItem[] = [];
 
 const SIZE_CLASS: Record<TDialogSize, string> = {
   S: styles.sizeS,
+  M: styles.sizeM,
+  L: styles.sizeL,
 };
 
 const PlainWrapper = (
@@ -77,6 +65,7 @@ export const Dialog = ({
   isDividerBottom = false,
   isContentScroll = true,
   isWithOverlay = true,
+  isAnimated = true,
   wrapperClassName,
   className,
 }: IDialogProps) => {
@@ -91,7 +80,12 @@ export const Dialog = ({
         aria-modal={isWithOverlay || undefined}
         aria-labelledby={header?.title ? titleId : undefined}
         data-testid="Dialog_WRAPPER"
-        className={joinClasses(styles.dialog, SIZE_CLASS[size], className)}
+        className={joinClasses(
+          styles.dialog,
+          SIZE_CLASS[size],
+          !isAnimated && styles.noAnimation,
+          className,
+        )}
       >
         {header && (
           <div
