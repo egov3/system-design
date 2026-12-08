@@ -38,7 +38,7 @@ describe("DropdownMenuAction", () => {
     render(renderAction());
     fireEvent.click(getButton());
     fireEvent.mouseDown(getItem());
-    fireEvent.keyDown(document, { key: "Enter" });
+    fireEvent.keyDown(getItem(), { key: "Enter" });
     expect(queryItem()).toBeInTheDocument();
 
     fireEvent.mouseDown(document.body);
