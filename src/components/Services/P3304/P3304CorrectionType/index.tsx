@@ -1,8 +1,9 @@
 import type { ILangProps } from "~interfaces/common";
 
-import { Checkbox, InputField } from "~baseComponents";
 import { i18n } from "~constants/i18n";
 
+import { Checkbox } from "../../../../baseComponents/Checkbox";
+import { InputField } from "../../../../baseComponents/InputField";
 import styles from "./P3304CorrectionType.module.css";
 
 export interface IP3304CorrectionTypeProps extends ILangProps {
@@ -28,8 +29,8 @@ export const P3304CorrectionType = ({
   onCauseChange,
 }: IP3304CorrectionTypeProps) => (
   <div className={styles.wrapper} data-testid="P3304CorrectionType_WRAPPER">
-    <div
-      role="group"
+    <fieldset
+      className={styles.group}
       aria-label={groupLabel}
       data-testid="P3304CorrectionType_CHECKBOXES"
     >
@@ -43,7 +44,7 @@ export const P3304CorrectionType = ({
         checked={isAddressChecked}
         setChecked={onAddressChange}
       />
-    </div>
+    </fieldset>
     <InputField
       id="P3304CorrectionType_CAUSE"
       labelText={langDic.cause[lang]}

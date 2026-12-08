@@ -2,3 +2,9 @@
   display: grid;
   gap: 16px;
 }
+
+.group {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
