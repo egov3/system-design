@@ -8,6 +8,7 @@ import { Agreement } from "./Identity/Agreement";
 import { Auth } from "./Identity/Auth";
 import { AuthQR } from "./Identity/AuthQR";
 import { CodeInput } from "./Identity/CodeInput";
+import { DigitalIdStep } from "./Identity/DigitalIdStep";
 import { EdsSuccess } from "./Identity/EdsSuccess";
 import { ErrorIdentity } from "./Identity/ErrorIdentity";
 import { LoadingSkeleton } from "./LoadingSkeleton";
@@ -42,6 +43,7 @@ export const i18n = {
   Common,
   ConsentCheckbox,
   ContactFields,
+  DigitalIdStep,
   DropdownSelect,
   DocCard,
   EDSPrecheck,
