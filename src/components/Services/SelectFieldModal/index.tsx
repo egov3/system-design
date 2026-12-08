@@ -1,10 +1,11 @@
-import { type JSX, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
 import { i18n } from "~constants/i18n";
 import { joinClasses } from "~utils/joinClasses";
 
+import { EmptyState } from "../../../baseComponents/EmptyState";
 import { Modal } from "../../../baseComponents/Modal";
 import {
   type IRadioGroupItem,
@@ -20,7 +21,7 @@ export interface ISelectFieldModalProps extends ILangProps {
   selected: string;
   isWithSearch?: boolean;
   isFixedHeight?: boolean;
-  emptyState?: JSX.Element;
+  emptyText?: string;
   confirmLabel?: string;
   onConfirm: (value: string) => void;
   onClose: () => void;
@@ -33,7 +34,7 @@ export const SelectFieldModal = ({
   selected,
   isWithSearch,
   isFixedHeight,
-  emptyState,
+  emptyText,
   confirmLabel,
   onConfirm,
   onClose,
@@ -107,7 +108,9 @@ export const SelectFieldModal = ({
               setSelectedOption={setPending}
             />
           ) : (
-            (emptyState ?? i18n.SelectFieldModal.NoResults[lang])
+            <EmptyState
+              description={emptyText ?? i18n.SelectFieldModal.NoResults[lang]}
+            />
           )}
         </div>
       </div>

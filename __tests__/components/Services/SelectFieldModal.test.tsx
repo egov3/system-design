@@ -32,7 +32,7 @@ describe("SelectFieldModal", () => {
       <SelectFieldModal
         {...defaultProps}
         isWithSearch={true}
-        emptyState={<div data-testid="EMPTY" />}
+        emptyText="Custom empty"
       />,
     );
     const input = screen.getByTestId("SearchBar_INPUT");
@@ -44,7 +44,9 @@ describe("SelectFieldModal", () => {
     expect(screen.getByText("Second")).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: "zzz" } });
-    expect(await screen.findByTestId("EMPTY")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("EmptyState_DESCRIPTION"),
+    ).toHaveTextContent("Custom empty");
   });
 
   it("(3) Should show default empty text, custom label and restore options on clear", async () => {

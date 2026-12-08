@@ -60,3 +60,13 @@ export const WithSearch: Story = {
   },
   parameters: { storyHeight: "1000px" },
 };
+
+export const Empty: Story = {
+  args: {
+    name: "vehicleEmpty",
+    options: [],
+    isWithSearch: true,
+    isFixedHeight: true,
+  },
+  parameters: { storyHeight: "1000px" },
+};
