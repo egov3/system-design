@@ -1,10 +1,4 @@
 .wrapper {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: 16px;
-}
-
-.checkboxes {
-  display: flex;
-  flex-direction: column;
 }

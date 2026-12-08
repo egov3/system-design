@@ -11,9 +11,9 @@ export interface IP3304CorrectionTypeProps extends ILangProps {
   isNameChecked: boolean;
   isAddressChecked: boolean;
   cause: string;
-  setIsNameChecked: (isChecked: boolean) => void;
-  setIsAddressChecked: (isChecked: boolean) => void;
-  setCause: (cause: string) => void;
+  onNameChange: (isChecked: boolean) => void;
+  onAddressChange: (isChecked: boolean) => void;
+  onCauseChange: (cause: string) => void;
 }
 
 const langDic = i18n.P3304CorrectionType;
@@ -24,36 +24,34 @@ export const P3304CorrectionType = ({
   isNameChecked,
   isAddressChecked,
   cause,
-  setIsNameChecked,
-  setIsAddressChecked,
-  setCause,
+  onNameChange,
+  onAddressChange,
+  onCauseChange,
 }: IP3304CorrectionTypeProps) => (
   <div className={styles.wrapper} data-testid="P3304CorrectionType_WRAPPER">
     <div
       role="group"
       aria-label={groupLabel}
-      className={styles.checkboxes}
       data-testid="P3304CorrectionType_CHECKBOXES"
     >
       <Checkbox
         label={langDic.correctName[lang]}
         checked={isNameChecked}
-        setChecked={setIsNameChecked}
+        setChecked={onNameChange}
       />
       <Checkbox
         label={langDic.correctAddress[lang]}
         checked={isAddressChecked}
-        setChecked={setIsAddressChecked}
+        setChecked={onAddressChange}
       />
     </div>
     <InputField
       id="P3304CorrectionType_CAUSE"
-      type="text"
       labelText={langDic.cause[lang]}
       aria-label={langDic.cause[lang]}
       value={cause}
       onChange={(event) => {
-        setCause(event.target.value);
+        onCauseChange(event.target.value);
       }}
       required={true}
       isClearable={true}

@@ -17,30 +17,32 @@ const meta = {
     isNameChecked: false,
     isAddressChecked: false,
     cause: "",
-    setIsNameChecked: fn(),
-    setIsAddressChecked: fn(),
-    setCause: fn(),
+    onNameChange: fn(),
+    onAddressChange: fn(),
+    onCauseChange: fn(),
   },
   render: (args) => {
     const [, updateArgs] = useArgs();
 
     return (
       <CardWrapperItem>
-        <P3304CorrectionType
-          {...args}
-          setIsNameChecked={(isNameChecked) => {
-            args.setIsNameChecked(isNameChecked);
-            updateArgs({ isNameChecked });
-          }}
-          setIsAddressChecked={(isAddressChecked) => {
-            args.setIsAddressChecked(isAddressChecked);
-            updateArgs({ isAddressChecked });
-          }}
-          setCause={(cause) => {
-            args.setCause(cause);
-            updateArgs({ cause });
-          }}
-        />
+        <div style={{ width: 600 }}>
+          <P3304CorrectionType
+            {...args}
+            onNameChange={(isNameChecked) => {
+              args.onNameChange(isNameChecked);
+              updateArgs({ isNameChecked });
+            }}
+            onAddressChange={(isAddressChecked) => {
+              args.onAddressChange(isAddressChecked);
+              updateArgs({ isAddressChecked });
+            }}
+            onCauseChange={(cause) => {
+              args.onCauseChange(cause);
+              updateArgs({ cause });
+            }}
+          />
+        </div>
       </CardWrapperItem>
     );
   },
