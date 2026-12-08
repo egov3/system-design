@@ -2,6 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 import { Dialog } from "~baseComponents";
 
+import styles from "../../src/baseComponents/Dialog/Dialog.module.css";
+
 describe("Dialog", () => {
   it("(1) Should render dialog with content and overlay by default", () => {
     render(
@@ -105,8 +107,8 @@ describe("Dialog", () => {
     expect(onMain).toHaveBeenCalledTimes(1);
   });
 
-  it("(6) Should toggle top and bottom dividers", () => {
-    const { rerender } = render(
+  it("(6) Should render without dividers by default", () => {
+    render(
       <Dialog
         lang="ru"
         header={{ title: "Title" }}
@@ -117,17 +119,19 @@ describe("Dialog", () => {
     );
 
     expect(screen.getByTestId("Dialog_HEADER")).not.toHaveClass(
-      "headerDivider",
+      styles.headerDivider,
     );
     expect(screen.getByTestId("Dialog_FOOTER")).not.toHaveClass(
-      "footerDivider",
+      styles.footerDivider,
     );
+  });
 
-    rerender(
+  it("(7) Should render top and bottom dividers", () => {
+    render(
       <Dialog
         lang="ru"
-        isDividerTop
-        isDividerBottom
+        isDividerTop={true}
+        isDividerBottom={true}
         header={{ title: "Title" }}
         footerButtons={[{ text: "Approve", onClick: () => {} }]}
       >
@@ -135,17 +139,23 @@ describe("Dialog", () => {
       </Dialog>,
     );
 
-    expect(screen.getByTestId("Dialog_HEADER")).toHaveClass("headerDivider");
-    expect(screen.getByTestId("Dialog_FOOTER")).toHaveClass("footerDivider");
+    expect(screen.getByTestId("Dialog_HEADER")).toHaveClass(
+      styles.headerDivider,
+    );
+    expect(screen.getByTestId("Dialog_FOOTER")).toHaveClass(
+      styles.footerDivider,
+    );
   });
 
-  it("(7) Should disable the open animation when isAnimated is false", () => {
+  it("(8) Should disable the open animation when isAnimated is false", () => {
     render(
       <Dialog lang="ru" isAnimated={false}>
         <p>Dialog content</p>
       </Dialog>,
     );
 
-    expect(screen.getByTestId("Dialog_WRAPPER")).toHaveClass("noAnimation");
+    expect(screen.getByTestId("Dialog_WRAPPER")).toHaveClass(
+      styles.noAnimation,
+    );
   });
 });
