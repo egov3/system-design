@@ -11,6 +11,9 @@ import { CardWrapperItem } from "../../../CardWrapperItem";
 const meta = {
   title: "Components/Services/P3304/P3304CorrectionType",
   component: P3304CorrectionType,
+  argTypes: {
+    lang: { control: "select", options: ["ru", "kk", "en"] },
+  },
   args: {
     lang: "ru",
     groupLabel: P3304_CORRECTION_TYPE_MOCK.GROUP_LABEL,
@@ -23,7 +26,6 @@ const meta = {
   },
   render: (args) => {
     const [, updateArgs] = useArgs();
-
     return (
       <CardWrapperItem>
         <div style={{ width: 600 }}>
