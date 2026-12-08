@@ -1,9 +1,8 @@
 import type { ILangProps } from "~interfaces/common";
 
+import { Checkbox, InputField } from "~baseComponents";
 import { i18n } from "~constants/i18n";
 
-import { Checkbox } from "../../../../baseComponents/Checkbox";
-import { InputField } from "../../../../baseComponents/InputField";
 import styles from "./P3304CorrectionType.module.css";
 
 export interface IP3304CorrectionTypeProps extends ILangProps {
