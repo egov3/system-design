@@ -1,0 +1,16 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.editHint {
+  flex: 1;
+  color: var(--text-secondary);
+}
