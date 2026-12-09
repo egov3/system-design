@@ -12,6 +12,8 @@ export type { IDialogHeader, IDialogProps, TDialogSize } from "./Dialog";
 export { Dialog } from "./Dialog";
 export type { IDropdownMenuItem, IDropdownMenuProps } from "./DropdownMenu";
 export { DropdownMenu } from "./DropdownMenu";
+export type { IDropdownMenuActionProps } from "./DropdownMenuAction";
+export { DropdownMenuAction } from "./DropdownMenuAction";
 export type {
   IDropdownSelectItem,
   IDropdownSelectProps,
