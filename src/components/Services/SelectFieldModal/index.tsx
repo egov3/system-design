@@ -62,7 +62,8 @@ export const SelectFieldModal = ({
         {
           text: confirmLabel ?? i18n.Common.Select[lang],
           onClick: () => onConfirm(pending),
-          isDisabled: !pending,
+          isDisabled:
+            !pending || !filteredOptions.some((item) => item.value === pending),
           dataTestid: "SelectFieldModal_CONFIRM_BTN",
         },
       ]}
@@ -85,7 +86,9 @@ export const SelectFieldModal = ({
               showClearButton={true}
               debounceDelay={0}
               handleOnChange={setQuery}
-              handleOnClear={() => setQuery("")}
+              handleOnClear={() => {
+                setQuery("");
+              }}
             />
           </div>
         )}

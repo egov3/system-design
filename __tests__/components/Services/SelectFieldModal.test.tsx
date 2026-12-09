@@ -27,26 +27,20 @@ describe("SelectFieldModal", () => {
     expect(defaultProps.onConfirm).toHaveBeenCalledWith("2");
   });
 
-  it("(2) Should filter options by search and show empty state", async () => {
-    render(
-      <SelectFieldModal
-        {...defaultProps}
-        isWithSearch={true}
-        emptyText="Custom empty"
-      />,
-    );
-    const input = screen.getByTestId("SearchBar_INPUT");
+  it("(2) Should disable confirm while the selected option is hidden by search", async () => {
+    render(<SelectFieldModal {...defaultProps} isWithSearch={true} />);
+    const confirmBtn = screen.getByTestId("SelectFieldModal_CONFIRM_BTN");
+    fireEvent.click(screen.getAllByTestId("RadioGroupItem_INPUT")[1]);
+    expect(confirmBtn).toBeEnabled();
 
-    fireEvent.change(input, { target: { value: "sec" } });
-    await waitFor(() =>
-      expect(screen.getAllByTestId("RadioGroupItem_TEXT")).toHaveLength(1),
-    );
-    expect(screen.getByText("Second")).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("SearchBar_INPUT"), {
+      target: { value: "zzz" },
+    });
+    await screen.findByTestId("EmptyState_DESCRIPTION");
+    expect(confirmBtn).toBeDisabled();
 
-    fireEvent.change(input, { target: { value: "zzz" } });
-    expect(
-      await screen.findByTestId("EmptyState_DESCRIPTION"),
-    ).toHaveTextContent("Custom empty");
+    fireEvent.click(screen.getByTestId("SearchBar_CLEAR_BUTTON"));
+    await waitFor(() => expect(confirmBtn).toBeEnabled());
   });
 
   it("(3) Should show default empty text, custom label and restore options on clear", async () => {
