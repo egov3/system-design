@@ -55,4 +55,38 @@ describe("ConsentCheckbox", () => {
       CONSENT_CHECKBOX_TEXT.MODAL_TEXT.split("\n")[0],
     );
   });
+
+  it("(3) Should pass the new state to setIsChecked by the checkbox click", () => {
+    const setIsChecked = jest.fn();
+    render(
+      <ConsentCheckbox
+        lang="ru"
+        isChecked={false}
+        setIsChecked={setIsChecked}
+        modalText={CONSENT_CHECKBOX_TEXT.MODAL_TEXT}
+      />,
+    );
+
+    fireEvent.click(screen.getByTestId("Checkbox_INPUT"));
+
+    expect(setIsChecked).toHaveBeenCalledWith(true);
+  });
+
+  it("(4) Should disable the checkbox and keep the action working", () => {
+    render(
+      <ConsentCheckbox
+        lang="ru"
+        isChecked={true}
+        isDisabled={true}
+        modalText={CONSENT_CHECKBOX_TEXT.MODAL_TEXT}
+      />,
+    );
+
+    expect(screen.getByTestId("Checkbox_INPUT")).toBeDisabled();
+    fireEvent.click(screen.getByTestId("Checkbox_ACTION"));
+
+    expect(
+      screen.getByTestId("ConsentCheckbox_MODAL_TEXT"),
+    ).toBeInTheDocument();
+  });
 });
