@@ -13,6 +13,7 @@ export interface IAccordionProps {
   setOpen: Dispatch<React.SetStateAction<boolean>>;
   children: React.ReactNode;
   title: JSX.Element;
+  buttonClassName?: string;
   variant?: TAccordionVariant;
 }
 
@@ -21,6 +22,7 @@ export const Accordion = ({
   setOpen,
   children,
   title,
+  buttonClassName,
   variant = "default",
 }: IAccordionProps) => {
   const contentId = useId();
@@ -33,7 +35,11 @@ export const Accordion = ({
         aria-controls={contentId}
         aria-expanded={open}
         data-testid="Accordion_BUTTON"
-        className={joinClasses(styles.accordionBtn, isCell && styles.cell)}
+        className={joinClasses(
+          styles.accordionBtn,
+          buttonClassName,
+          isCell && styles.cell,
+        )}
         onClick={() => {
           setOpen(!open);
         }}
