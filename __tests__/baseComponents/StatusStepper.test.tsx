@@ -130,13 +130,26 @@ describe("StatusStepper", () => {
       { id: "last", title: "Last", state: "pending" },
     ]);
 
-    const connectors = screen.getAllByTestId("StatusStepper_CONNECTOR");
-    expect(connectors).toHaveLength(4);
-    expect(connectors[0]).toHaveClass("completed");
-    expect(connectors[1]).toHaveClass("current");
-    expect(connectors[2]).toHaveClass("error");
-    expect(connectors[3]).toHaveClass("pending");
-    expect(connectors[3]).not.toHaveClass("completed", "current", "error");
+    const bottomConnectors = screen.getAllByTestId(
+      "StatusStepper_CONNECTOR_BOTTOM",
+    );
+    expect(bottomConnectors).toHaveLength(4);
+    expect(bottomConnectors[0]).toHaveClass("completed");
+    expect(bottomConnectors[1]).toHaveClass("current");
+    expect(bottomConnectors[2]).toHaveClass("error");
+    expect(bottomConnectors[3]).toHaveClass("pending");
+    expect(bottomConnectors[3]).not.toHaveClass(
+      "completed",
+      "current",
+      "error",
+    );
+
+    const topConnectors = screen.getAllByTestId("StatusStepper_CONNECTOR_TOP");
+    expect(topConnectors).toHaveLength(4);
+    expect(topConnectors[0]).toHaveClass("completed");
+    expect(topConnectors[1]).toHaveClass("current");
+    expect(topConnectors[2]).toHaveClass("error");
+    expect(topConnectors[3]).toHaveClass("pending");
   });
 
   it("(7) Should fall back to currentColor fill for a custom icon and keep an explicitly provided fill", () => {
@@ -176,7 +189,10 @@ describe("StatusStepper", () => {
     expect(root).toHaveAttribute("aria-label", "Статус заявки");
     expect(root).toHaveClass("customClass");
     expect(
-      screen.queryByTestId("StatusStepper_CONNECTOR"),
+      screen.queryByTestId("StatusStepper_CONNECTOR_TOP"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("StatusStepper_CONNECTOR_BOTTOM"),
     ).not.toBeInTheDocument();
   });
 

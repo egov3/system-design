@@ -7,7 +7,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  gap: 16px;
 }
 .layoutIsSmall {
   --icon-column-width: 28px;
@@ -19,7 +18,9 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  min-height: 58px;
 }
+
 .itemIsSmall {
   gap: 12px;
   min-height: 32px;
@@ -38,6 +39,11 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding-block: 8px;
+}
+
+.itemIsSmall .textColumn {
+  padding-block: 0;
 }
 
 .dot {
@@ -48,7 +54,6 @@
   margin: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 0 5px var(--surface-surface-2);
   border: 4px solid var(--surface-surface-2);
 }
 
@@ -82,12 +87,13 @@
   justify-content: center;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: 0 0 0 5px var(--surface-surface-2);
+  border: 4px solid var(--surface-surface-2);
 }
 
 .circleIsSmall {
   width: 28px;
   height: 28px;
+  border: 0;
 }
 
 .circle.completed {
@@ -115,25 +121,37 @@
   color: var(--default-black-color);
 }
 
-.connector {
+.connectorTop,
+.connectorBottom {
   position: absolute;
   left: var(--connector-offset);
   transform: translateX(-50%);
-  top: var(--connector-offset);
-  bottom: calc(-1 * var(--connector-offset) - 22px);
   width: 4px;
   background-color: var(--surface-surface-tinted);
 }
 
-.connector.completed {
+.connectorTop {
+  top: 0;
+  bottom: 50%;
+}
+
+.connectorBottom {
+  top: 50%;
+  bottom: 0;
+}
+
+.connectorTop.completed,
+.connectorBottom.completed {
   background-color: var(--leaf);
 }
 
-.connector.current {
+.connectorTop.current,
+.connectorBottom.current {
   background-color: var(--surface-accent);
 }
 
-.connector.error {
+.connectorTop.error,
+.connectorBottom.error {
   background-color: var(--icon-error-color);
 }
 
