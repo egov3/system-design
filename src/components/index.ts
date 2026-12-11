@@ -1,4 +1,5 @@
 import "../styles/colors";
+export { ApplicationStepsStatus } from "./ApplicationStepsStatus";
 
 export type { ICalendarProps } from "./Calendar";
 export { Calendar } from "./Calendar";
