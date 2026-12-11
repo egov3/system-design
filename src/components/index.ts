@@ -97,6 +97,8 @@ export type {
   TPrecheckStatus,
 } from "./Services/PrecheckList";
 export { PrecheckList } from "./Services/PrecheckList";
+export type { IPrecheckStepProps } from "./Services/PrecheckStep";
+export { PrecheckStep } from "./Services/PrecheckStep";
 export type { IRadioQuestionProps } from "./Services/RadioQuestion";
 export { RadioQuestion } from "./Services/RadioQuestion";
 export type {
