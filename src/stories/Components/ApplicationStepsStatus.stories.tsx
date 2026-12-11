@@ -59,11 +59,9 @@ const meta: Meta<typeof ApplicationStepsStatus> = {
     layout: "centered",
   },
   args: {
-    handleUpdateOrDownload: () => {},
-    isWithButton: true,
     statusStepItem: defaultSteps,
+    isSmallVariant: true,
     title: "Шаги",
-    titleBtn: "Обновить статус",
   },
   decorators: [
     (Story) => (
@@ -80,19 +78,21 @@ const meta: Meta<typeof ApplicationStepsStatus> = {
 export default meta;
 type Story = StoryObj<typeof ApplicationStepsStatus>;
 
-export const Default: Story = {};
+export const presaleStep: Story = {
+  args: {
+    buttonConfig: {
+      onClick: () => {},
+      isDisabled: false,
+      titleBtn: "Заказать услугу",
+      ariaTitleBtn: "Заказать услугу",
+    },
+  },
+};
 
 export const servicesStep: Story = {
   args: {
     isSmallVariant: false,
-    isWithButton: false,
     statusStepItem: servicesSteps,
     title: "Статус",
-  },
-};
-
-export const presaleStep: Story = {
-  args: {
-    isSmallVariant: true,
   },
 };

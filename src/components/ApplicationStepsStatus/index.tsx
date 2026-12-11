@@ -6,21 +6,23 @@ import { IStatusStepItem } from "~interfaces/StatusStepper";
 
 import styles from "./ApplicationStepsStatus.module.css";
 
+interface IStepStatusBtnItem {
+  isDisabled: boolean;
+  titleBtn: string;
+  ariaTitleBtn: string;
+  onClick: () => void;
+}
 interface IApplicationStepsStatusProps {
-  handleUpdateOrDownload: () => void;
-  isWithButton: boolean;
+  buttonConfig?: IStepStatusBtnItem;
   statusStepItem: IStatusStepItem[];
   title: string;
-  titleBtn: string;
   isSmallVariant: boolean;
 }
 
 export const ApplicationStepsStatus = ({
-  handleUpdateOrDownload,
-  isWithButton,
+  buttonConfig,
   statusStepItem,
   title,
-  titleBtn,
   isSmallVariant,
 }: Readonly<IApplicationStepsStatusProps>): React.ReactNode => (
   <div
@@ -37,20 +39,22 @@ export const ApplicationStepsStatus = ({
     </Typography>
     <div
       className={
-        isSmallVariant ? styles.presaleStatusWrapper : styles.statusStepWrapper
+        isSmallVariant ? styles.isSmallStatusWrapper : styles.statusStepWrapper
       }
-      data-testid="StepsComponent_PRESALE_WRAPPER"
+      data-testid="StatusStepper_WRAPPER"
     >
       <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
     </div>
-    {isWithButton && (
+    {buttonConfig && (
       <Button
+        aria-label={buttonConfig.ariaTitleBtn}
         className={styles.updAndDownloadBtn}
         size="large"
-        onClick={handleUpdateOrDownload}
-        data-testid="RequestStatusBtn_UPDATE"
+        onClick={buttonConfig.onClick}
+        disabled={buttonConfig.isDisabled}
+        data-testid="ApplicationStepsStatusBtn_UPDATE"
       >
-        {titleBtn}
+        {buttonConfig.titleBtn}
       </Button>
     )}
   </div>
