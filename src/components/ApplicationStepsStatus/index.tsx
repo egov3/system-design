@@ -12,6 +12,7 @@ interface IApplicationStepsStatusProps {
   statusStepItem: IStatusStepItem[];
   title: string;
   titleBtn: string;
+  isSmallVariant: boolean;
 }
 
 export const ApplicationStepsStatus = ({
@@ -20,6 +21,7 @@ export const ApplicationStepsStatus = ({
   statusStepItem,
   title,
   titleBtn,
+  isSmallVariant,
 }: Readonly<IApplicationStepsStatusProps>): React.ReactNode => (
   <div
     className={styles.statusWrapper}
@@ -34,10 +36,12 @@ export const ApplicationStepsStatus = ({
       {title}
     </Typography>
     <div
-      className={styles.presaleStatusWrapper}
+      className={
+        isSmallVariant ? styles.presaleStatusWrapper : styles.statusStepWrapper
+      }
       data-testid="StepsComponent_PRESALE_WRAPPER"
     >
-      <StatusStepper steps={statusStepItem} isSmall={true} />
+      <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
     </div>
     {isWithButton && (
       <Button

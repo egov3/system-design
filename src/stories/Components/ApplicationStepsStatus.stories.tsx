@@ -5,26 +5,49 @@ import { EditNoteIcon } from "@egov3/graphics/General/EditNote";
 import { HourglassIcon } from "@egov3/graphics/General/Hourglass";
 
 import { ApplicationStepsStatus } from "src/components/ApplicationStepsStatus";
+import { IStatusStepItem } from "~interfaces/StatusStepper";
 
 import { CardWrapperItem } from "../CardWrapperItem";
 
-const defaultSteps = [
+const defaultSteps: IStatusStepItem[] = [
   {
     icon: <EditNoteIcon width={16} height={16} />,
     id: "sent",
-    state: "default" as const,
+    state: "default",
     title: "Заполнение данных",
   },
   {
     icon: <HourglassIcon width={16} height={16} />,
     id: "response",
-    state: "default" as const,
+    state: "default",
     title: "Обработка запроса",
   },
   {
     icon: <CheckIcon width={16} height={16} />,
     id: "result",
-    state: "default" as const,
+    state: "default",
+    title: "Результат услуги",
+  },
+];
+
+const servicesSteps: IStatusStepItem[] = [
+  {
+    icon: <EditNoteIcon width={16} height={16} />,
+    id: "sent",
+    state: "current",
+    title: "Заполнение данных",
+    variant: "dot",
+  },
+  {
+    icon: <HourglassIcon width={16} height={16} />,
+    id: "response",
+    state: "pending",
+    title: "Обработка запроса",
+  },
+  {
+    icon: <CheckIcon width={16} height={16} />,
+    id: "result",
+    state: "pending",
     title: "Результат услуги",
   },
 ];
@@ -58,3 +81,18 @@ export default meta;
 type Story = StoryObj<typeof ApplicationStepsStatus>;
 
 export const Default: Story = {};
+
+export const servicesStep: Story = {
+  args: {
+    isSmallVariant: false,
+    isWithButton: false,
+    statusStepItem: servicesSteps,
+    title: "Статус",
+  },
+};
+
+export const presaleStep: Story = {
+  args: {
+    isSmallVariant: true,
+  },
+};
