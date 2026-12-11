@@ -90,6 +90,8 @@ export type { IIllustratedInstructionsProps } from "./Services/IllustratedInstru
 export { IllustratedInstructions } from "./Services/IllustratedInstructions";
 export type { INextStepComponentProps } from "./Services/NextStepComponent";
 export { NextStepComponent } from "./Services/NextStepComponent";
+export type { IP3304CorrectionTypeProps } from "./Services/P3304/P3304CorrectionType";
+export { P3304CorrectionType } from "./Services/P3304/P3304CorrectionType";
 export { PersonalIDTemplate } from "./Services/PersonalIDTemplate";
 export type {
   IPrecheckListItem,
