@@ -60,7 +60,6 @@ const meta: Meta<typeof StatusStepsBlock> = {
   },
   args: {
     statusStepItem: defaultSteps,
-    isSmallVariant: true,
     title: "Шаги",
   },
   decorators: [
@@ -80,6 +79,7 @@ type Story = StoryObj<typeof StatusStepsBlock>;
 
 export const presaleStep: Story = {
   args: {
+    isSmallVariant: true,
     buttonConfig: {
       onClick: () => {},
       isDisabled: false,
@@ -91,7 +91,6 @@ export const presaleStep: Story = {
 
 export const servicesStep: Story = {
   args: {
-    isSmallVariant: false,
     statusStepItem: servicesSteps,
     title: "Статус",
   },

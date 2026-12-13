@@ -14,11 +14,11 @@ interface IButtonConfigItem {
   onClick: () => void;
 }
 interface IStatusStepsBlockProps {
-  buttonConfig?: IButtonConfigItem;
   statusStepItem: IStatusStepItem[];
   title: string;
+  buttonConfig?: IButtonConfigItem;
   isSmallVariant?: boolean;
-  className?: string;
+  isMobile?: boolean;
 }
 
 export const StatusStepsBlock = ({
@@ -26,44 +26,58 @@ export const StatusStepsBlock = ({
   statusStepItem,
   title,
   isSmallVariant,
-  className,
-}: IStatusStepsBlockProps) => (
-  <div
-    className={joinClasses(styles.statusWrapper, className)}
-    data-testid="StatusStepsBlock_WRAPPER"
-  >
-    <Typography
-      tag="span"
-      fontClass="body1Medium"
-      className={styles.serviceStatusLabel}
-      data-testid="StatusStepsBlock_STATUS_LABEL"
+  isMobile,
+}: IStatusStepsBlockProps) => {
+  const isMobileStyles = isMobile ? styles.mobileStatusWrapper : undefined;
+  const wrapperStyles = isSmallVariant ? isMobileStyles : styles.statusWrapper;
+
+  const buttonBlock = buttonConfig && (
+    <Button
+      aria-label={buttonConfig.ariaTitleBtn}
+      className={!isSmallVariant ? styles.buttonConfig : undefined}
+      size="large"
+      onClick={buttonConfig.onClick}
+      disabled={buttonConfig.isDisabled}
+      data-testid="StatusStepsBlock_BUTTON"
     >
-      {title}
-    </Typography>
-    <div
-      className={
-        isSmallVariant ? styles.isSmallStatusWrapper : styles.statusStepWrapper
-      }
-      data-testid="StatusStepper_WRAPPER"
-    >
-      <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
-    </div>
-    {buttonConfig && (
-      <div
-        data-testid="StatusStepperButton_WRAPPER"
-        className={isSmallVariant && styles.isMobileBtn}
-      >
-        <Button
-          aria-label={buttonConfig.ariaTitleBtn}
-          className={!isSmallVariant && styles.buttonConfig}
-          size="large"
-          onClick={buttonConfig.onClick}
-          disabled={buttonConfig.isDisabled}
-          data-testid="StatusStepsBlock_BUTTON"
+      {buttonConfig.titleBtn}
+    </Button>
+  );
+
+  return (
+    <>
+      <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
+        <Typography
+          tag="span"
+          fontClass="body1Medium"
+          className={styles.serviceStatusLabel}
+          data-testid="StatusStepsBlock_STATUS_LABEL"
         >
-          {buttonConfig.titleBtn}
-        </Button>
+          {title}
+        </Typography>
+        <div
+          className={
+            isSmallVariant
+              ? styles.isSmallStatusWrapper
+              : styles.statusStepWrapper
+          }
+          data-testid="StatusStepper_WRAPPER"
+        >
+          <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
+        </div>
+        {!isSmallVariant && buttonBlock}
       </div>
-    )}
-  </div>
-);
+      {isSmallVariant && (
+        <div
+          data-testid="StatusStepperButton_WRAPPER"
+          className={joinClasses(
+            styles.orderServiceBtnWrapper,
+            isMobile && styles.isMobileBtn,
+          )}
+        >
+          {buttonBlock}
+        </div>
+      )}
+    </>
+  );
+};
