@@ -4,7 +4,7 @@ import { CheckIcon } from "@egov3/graphics/Basic/Check";
 import { EditNoteIcon } from "@egov3/graphics/General/EditNote";
 import { HourglassIcon } from "@egov3/graphics/General/Hourglass";
 
-import { ApplicationStepsStatus } from "src/components/ApplicationStepsStatus";
+import { StatusStepsBlock } from "src/components/StatusStepsBlock";
 import { IStatusStepItem } from "~interfaces/StatusStepper";
 
 import { CardWrapperItem } from "../CardWrapperItem";
@@ -52,9 +52,9 @@ const servicesSteps: IStatusStepItem[] = [
   },
 ];
 
-const meta: Meta<typeof ApplicationStepsStatus> = {
-  title: "Components/ApplicationStepsStatus",
-  component: ApplicationStepsStatus,
+const meta: Meta<typeof StatusStepsBlock> = {
+  title: "Components/StatusStepsBlock",
+  component: StatusStepsBlock,
   parameters: {
     layout: "centered",
   },
@@ -76,7 +76,7 @@ const meta: Meta<typeof ApplicationStepsStatus> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof ApplicationStepsStatus>;
+type Story = StoryObj<typeof StatusStepsBlock>;
 
 export const presaleStep: Story = {
   args: {

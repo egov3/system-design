@@ -25,7 +25,7 @@
   color: var(--text-secondary);
 }
 
-.updAndDownloadBtn {
+.buttonConfig {
   margin: 16px;
   display: flex;
   flex-direction: column;
@@ -40,4 +40,16 @@
 
 .statusStepWrapper {
   padding: 12px 16px;
+}
+
+.isMobileBtn {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-surface-1);
+  bottom: 0;
+  box-sizing: border-box;
+  margin: auto -16px 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  position: sticky;
+  z-index: 7;
 }
