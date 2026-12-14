@@ -1,18 +1,17 @@
-import { Button } from "@egov3/system-design/baseComponents/Button";
-import { Typography } from "@egov3/system-design/baseComponents/Typography";
+import type { IStatusStepItem } from "~interfaces/StatusStepper";
 
-import { StatusStepper } from "~baseComponents";
-import { IStatusStepItem } from "~interfaces/StatusStepper";
-
+import { Button } from "../../baseComponents/Button";
+import { StatusStepper } from "../../baseComponents/StatusStepper";
+import { Typography } from "../../baseComponents/Typography";
 import styles from "./StatusStepsBlock.module.css";
 
-interface IButtonConfigItem {
+export interface IButtonConfigItem {
   isDisabled: boolean;
   titleBtn: string;
   ariaTitleBtn: string;
   onClick: () => void;
 }
-interface IStatusStepsBlockProps {
+export interface IStatusStepsBlockProps {
   statusStepItem: IStatusStepItem[];
   title: string;
   buttonConfig?: IButtonConfigItem;
@@ -25,18 +24,6 @@ export const StatusStepsBlock = ({
   isSmallVariant,
 }: IStatusStepsBlockProps) => {
   const wrapperStyles = isSmallVariant ? undefined : styles.statusWrapper;
-  const buttonBlock = buttonConfig && (
-    <Button
-      aria-label={buttonConfig.ariaTitleBtn}
-      className={!isSmallVariant ? styles.buttonConfig : undefined}
-      size="large"
-      onClick={buttonConfig.onClick}
-      disabled={buttonConfig.isDisabled}
-      data-testid="StatusStepsBlock_BUTTON"
-    >
-      {buttonConfig.titleBtn}
-    </Button>
-  );
   return (
     <>
       <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
@@ -54,18 +41,26 @@ export const StatusStepsBlock = ({
               ? styles.isSmallStatusWrapper
               : styles.statusStepWrapper
           }
-          data-testid="StatusStepper_WRAPPER"
+          data-testid="StatusStepsBlock_STEPPER"
         >
           <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
         </div>
-        {!isSmallVariant && buttonBlock}
       </div>
-      {isSmallVariant && (
+      {isSmallVariant && buttonConfig && (
         <div
-          data-testid="StatusStepperButton_WRAPPER"
+          data-testid="StatusStepsBlock_BUTTON_WRAPPER"
           className={styles.orderServiceBtnWrapper}
         >
-          {buttonBlock}
+          <Button
+            aria-label={buttonConfig.ariaTitleBtn}
+            className={!isSmallVariant ? styles.buttonConfig : undefined}
+            size="large"
+            onClick={buttonConfig.onClick}
+            disabled={buttonConfig.isDisabled}
+            data-testid="StatusStepsBlock_BUTTON"
+          >
+            {buttonConfig.titleBtn}
+          </Button>
         </div>
       )}
     </>

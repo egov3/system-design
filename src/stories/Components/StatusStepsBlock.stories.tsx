@@ -3,9 +3,11 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { CheckIcon } from "@egov3/graphics/Basic/Check";
 import { EditNoteIcon } from "@egov3/graphics/General/EditNote";
 import { HourglassIcon } from "@egov3/graphics/General/Hourglass";
+import { fn } from "storybook/test";
 
-import { StatusStepsBlock } from "src/components/StatusStepsBlock";
-import { IStatusStepItem } from "~interfaces/StatusStepper";
+import type { IStatusStepItem } from "~interfaces/StatusStepper";
+
+import { StatusStepsBlock } from "~components";
 
 import { CardWrapperItem } from "../CardWrapperItem";
 
@@ -50,7 +52,7 @@ const servicesSteps: IStatusStepItem[] = [
     title: "Результат услуги",
   },
 ];
-const meta: Meta<typeof StatusStepsBlock> = {
+const meta = {
   title: "Components/StatusStepsBlock",
   component: StatusStepsBlock,
   parameters: {
@@ -63,21 +65,25 @@ const meta: Meta<typeof StatusStepsBlock> = {
   decorators: [
     (Story) => (
       <CardWrapperItem>
-        <div style={{ backgroundColor: "#fff", width: "282px" }}>
+        <div
+          style={{
+            backgroundColor: "var(--surface-surface-2)",
+            width: "282px",
+          }}
+        >
           <Story />
         </div>
       </CardWrapperItem>
     ),
   ],
-  tags: ["autodocs"],
-};
+} satisfies Meta<typeof StatusStepsBlock>;
 export default meta;
-type Story = StoryObj<typeof StatusStepsBlock>;
+type Story = StoryObj<typeof meta>;
 export const presaleStep: Story = {
   args: {
     isSmallVariant: true,
     buttonConfig: {
-      onClick: () => {},
+      onClick: fn(),
       isDisabled: false,
       titleBtn: "Заказать услугу",
       ariaTitleBtn: "Заказать услугу",
