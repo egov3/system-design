@@ -65,7 +65,16 @@ const meta: Meta<typeof StatusStepsBlock> = {
   decorators: [
     (Story) => (
       <CardWrapperItem>
-        <div style={{ backgroundColor: "#fff", width: "282px" }}>
+        <div
+          style={{
+            backgroundColor: "#fff",
+            width: "282px",
+            display: "flex",
+            flexDirection: "column",
+            height: "fitContent",
+            padding: "16px 16px 0px",
+          }}
+        >
           <Story />
         </div>
       </CardWrapperItem>
@@ -79,6 +88,19 @@ type Story = StoryObj<typeof StatusStepsBlock>;
 
 export const presaleStep: Story = {
   args: {
+    isSmallVariant: true,
+    buttonConfig: {
+      onClick: () => {},
+      isDisabled: false,
+      titleBtn: "Заказать услугу",
+      ariaTitleBtn: "Заказать услугу",
+    },
+  },
+};
+
+export const presaleStepIsMobile: Story = {
+  args: {
+    isMobile: true,
     isSmallVariant: true,
     buttonConfig: {
       onClick: () => {},
