@@ -46,6 +46,12 @@ const meta = {
   args: {
     steps: defaultSteps,
     title: "Шаги",
+    "aria-label": "Шаги",
+    button: {
+      onClick: fn(),
+      label: "Заказать услугу",
+      ariaLabel: "Заказать услугу",
+    },
   },
   argTypes: { steps: { control: false }, button: { control: false } },
   decorators: [
@@ -68,30 +74,16 @@ type Story = StoryObj<typeof meta>;
 export const presaleStep: Story = {
   args: {
     isSmall: true,
-    "aria-label": "Шаги",
-    button: {
-      onClick: fn(),
-      label: "Заказать услугу",
-      ariaLabel: "Заказать услугу",
-    },
   },
 };
 export const servicesStep: Story = {
   args: {
     steps: servicesSteps,
-    title: "Статус",
-    "aria-label": "Статус",
+    button: undefined,
   },
 };
 export const servicesStepWithButton: Story = {
   args: {
     steps: servicesSteps,
-    title: "Статус",
-    "aria-label": "Статус",
-    button: {
-      onClick: fn(),
-      label: "Заказать услугу",
-      ariaLabel: "Заказать услугу",
-    },
   },
 };
