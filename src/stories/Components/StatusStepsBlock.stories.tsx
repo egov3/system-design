@@ -8,8 +8,14 @@ import { fn } from "storybook/test";
 import type { IStatusStepItem } from "~interfaces/StatusStepper";
 
 import { StatusStepsBlock } from "src/components/StatusStepsBlock";
+import { IStatusStepsBlockBaseProps } from "~interfaces/StatusStepsBlock";
 
 import { CardWrapperItem } from "../CardWrapperItem";
+
+export type TStatusStepsBlockStoryProps = IStatusStepsBlockBaseProps & {
+  isSmall?: boolean;
+  isMobile?: boolean;
+};
 
 const defaultSteps: IStatusStepItem[] = [
   {
@@ -74,7 +80,9 @@ const meta = {
   ],
 } satisfies Meta<typeof StatusStepsBlock>;
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<{
+  args: TStatusStepsBlockStoryProps;
+}>;
 export const presaleStep: Story = {
   args: {
     isSmall: true,
