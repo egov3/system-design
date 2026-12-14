@@ -13,45 +13,30 @@ import { CardWrapperItem } from "../CardWrapperItem";
 
 const defaultSteps: IStatusStepItem[] = [
   {
-    icon: <EditNoteIcon width={16} height={16} />,
     id: "sent",
+    icon: <EditNoteIcon width={16} height={16} />,
     state: "default",
     title: "Заполнение данных",
   },
   {
-    icon: <HourglassIcon width={16} height={16} />,
     id: "response",
+    icon: <HourglassIcon width={16} height={16} />,
     state: "default",
     title: "Обработка запроса",
   },
   {
-    icon: <CheckIcon width={16} height={16} />,
     id: "result",
+    icon: <CheckIcon width={16} height={16} />,
     state: "default",
     title: "Результат услуги",
   },
 ];
-const servicesSteps: IStatusStepItem[] = [
-  {
-    icon: <EditNoteIcon width={16} height={16} />,
-    id: "sent",
-    state: "current",
-    title: "Заполнение данных",
-    variant: "dot",
-  },
-  {
-    icon: <HourglassIcon width={16} height={16} />,
-    id: "response",
-    state: "pending",
-    title: "Обработка запроса",
-  },
-  {
-    icon: <CheckIcon width={16} height={16} />,
-    id: "result",
-    state: "pending",
-    title: "Результат услуги",
-  },
-];
+
+const servicesSteps: IStatusStepItem[] = defaultSteps.map((step, i) => ({
+  ...step,
+  state: i === 0 ? "current" : "pending",
+  variant: i === 0 ? "dot" : undefined,
+}));
 const meta = {
   title: "Components/StatusStepsBlock",
   component: StatusStepsBlock,
