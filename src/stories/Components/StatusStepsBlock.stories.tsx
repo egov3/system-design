@@ -7,7 +7,7 @@ import { fn } from "storybook/test";
 
 import type { IStatusStepItem } from "~interfaces/StatusStepper";
 
-import { StatusStepsBlock } from "~components";
+import { StatusStepsBlock } from "src/components/StatusStepsBlock";
 
 import { CardWrapperItem } from "../CardWrapperItem";
 
@@ -44,9 +44,10 @@ const meta = {
     layout: "centered",
   },
   args: {
-    statusStepItem: defaultSteps,
+    steps: defaultSteps,
     title: "Шаги",
   },
+  argTypes: { steps: { control: false }, button: { control: false } },
   decorators: [
     (Story) => (
       <CardWrapperItem>
@@ -66,18 +67,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const presaleStep: Story = {
   args: {
-    isSmallVariant: true,
-    buttonConfig: {
+    isSmall: true,
+    "aria-label": "Шаги",
+    button: {
       onClick: fn(),
-      isDisabled: false,
-      titleBtn: "Заказать услугу",
-      ariaTitleBtn: "Заказать услугу",
+      label: "Заказать услугу",
+      ariaLabel: "Заказать услугу",
     },
   },
 };
 export const servicesStep: Story = {
   args: {
-    statusStepItem: servicesSteps,
+    steps: servicesSteps,
     title: "Статус",
+    "aria-label": "Статус",
+  },
+};
+export const servicesStepWithButton: Story = {
+  args: {
+    steps: servicesSteps,
+    title: "Статус",
+    "aria-label": "Статус",
+    button: {
+      onClick: fn(),
+      label: "Заказать услугу",
+      ariaLabel: "Заказать услугу",
+    },
   },
 };

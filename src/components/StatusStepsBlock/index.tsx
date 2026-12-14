@@ -5,25 +5,39 @@ import { StatusStepper } from "../../baseComponents/StatusStepper";
 import { Typography } from "../../baseComponents/Typography";
 import styles from "./StatusStepsBlock.module.css";
 
-export interface IButtonConfigItem {
-  isDisabled: boolean;
-  titleBtn: string;
-  ariaTitleBtn: string;
+export interface IStatusStepsBlockButton {
+  label: string;
+  ariaLabel?: string;
+  disabled?: boolean;
   onClick: () => void;
 }
 export interface IStatusStepsBlockProps {
-  statusStepItem: IStatusStepItem[];
+  steps: IStatusStepItem[];
   title: string;
-  buttonConfig?: IButtonConfigItem;
-  isSmallVariant?: boolean;
+  button?: IStatusStepsBlockButton;
+  isSmall?: boolean;
+  "aria-label"?: string;
 }
 export const StatusStepsBlock = ({
-  buttonConfig,
-  statusStepItem,
+  button,
+  steps,
   title,
-  isSmallVariant,
+  isSmall,
+  "aria-label": ariaLabel,
 }: IStatusStepsBlockProps) => {
-  const wrapperStyles = isSmallVariant ? undefined : styles.statusWrapper;
+  const wrapperStyles = isSmall ? undefined : styles.statusWrapper;
+  const statusStepBtn = (
+    <Button
+      aria-label={button?.ariaLabel}
+      className={!isSmall ? styles.buttonConfig : undefined}
+      size="large"
+      onClick={button?.onClick}
+      disabled={button?.disabled}
+      data-testid="StatusStepsBlock_BUTTON"
+    >
+      {button?.label}
+    </Button>
+  );
   return (
     <>
       <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
@@ -37,30 +51,24 @@ export const StatusStepsBlock = ({
         </Typography>
         <div
           className={
-            isSmallVariant
-              ? styles.isSmallStatusWrapper
-              : styles.statusStepWrapper
+            isSmall ? styles.isSmallStatusWrapper : styles.statusStepWrapper
           }
           data-testid="StatusStepsBlock_STEPPER"
         >
-          <StatusStepper steps={statusStepItem} isSmall={isSmallVariant} />
+          <StatusStepper
+            steps={steps}
+            isSmall={isSmall}
+            aria-label={ariaLabel}
+          />
         </div>
+        {!isSmall && button && statusStepBtn}
       </div>
-      {isSmallVariant && buttonConfig && (
+      {isSmall && button && (
         <div
           data-testid="StatusStepsBlock_BUTTON_WRAPPER"
           className={styles.orderServiceBtnWrapper}
         >
-          <Button
-            aria-label={buttonConfig.ariaTitleBtn}
-            className={!isSmallVariant ? styles.buttonConfig : undefined}
-            size="large"
-            onClick={buttonConfig.onClick}
-            disabled={buttonConfig.isDisabled}
-            data-testid="StatusStepsBlock_BUTTON"
-          >
-            {buttonConfig.titleBtn}
-          </Button>
+          {statusStepBtn}
         </div>
       )}
     </>
