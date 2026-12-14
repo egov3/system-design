@@ -42,6 +42,7 @@ export const StatusStepsBlock = ({
       </Button>
     </div>
   );
+  
   return (
     <>
       <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
