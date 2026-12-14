@@ -29,7 +29,6 @@ const defaultSteps: IStatusStepItem[] = [
     title: "Результат услуги",
   },
 ];
-
 const servicesSteps: IStatusStepItem[] = [
   {
     icon: <EditNoteIcon width={16} height={16} />,
@@ -51,7 +50,6 @@ const servicesSteps: IStatusStepItem[] = [
     title: "Результат услуги",
   },
 ];
-
 const meta: Meta<typeof StatusStepsBlock> = {
   title: "Components/StatusStepsBlock",
   component: StatusStepsBlock,
@@ -73,10 +71,8 @@ const meta: Meta<typeof StatusStepsBlock> = {
   ],
   tags: ["autodocs"],
 };
-
 export default meta;
 type Story = StoryObj<typeof StatusStepsBlock>;
-
 export const presaleStep: Story = {
   args: {
     isSmallVariant: true,
@@ -88,7 +84,6 @@ export const presaleStep: Story = {
     },
   },
 };
-
 export const servicesStep: Story = {
   args: {
     statusStepItem: servicesSteps,

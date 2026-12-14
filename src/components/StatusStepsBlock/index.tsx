@@ -3,7 +3,6 @@ import { Typography } from "@egov3/system-design/baseComponents/Typography";
 
 import { StatusStepper } from "~baseComponents";
 import { IStatusStepItem } from "~interfaces/StatusStepper";
-import { joinClasses } from "~utils/joinClasses";
 
 import styles from "./StatusStepsBlock.module.css";
 
@@ -18,19 +17,14 @@ interface IStatusStepsBlockProps {
   title: string;
   buttonConfig?: IButtonConfigItem;
   isSmallVariant?: boolean;
-  isMobile?: boolean;
 }
-
 export const StatusStepsBlock = ({
   buttonConfig,
   statusStepItem,
   title,
   isSmallVariant,
-  isMobile,
 }: IStatusStepsBlockProps) => {
-  const isMobileStyles = isMobile ? styles.mobileStatusWrapper : undefined;
-  const wrapperStyles = isSmallVariant ? isMobileStyles : styles.statusWrapper;
-
+  const wrapperStyles = isSmallVariant ? undefined : styles.statusWrapper;
   const buttonBlock = buttonConfig && (
     <Button
       aria-label={buttonConfig.ariaTitleBtn}
@@ -43,7 +37,6 @@ export const StatusStepsBlock = ({
       {buttonConfig.titleBtn}
     </Button>
   );
-
   return (
     <>
       <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
@@ -70,10 +63,7 @@ export const StatusStepsBlock = ({
       {isSmallVariant && (
         <div
           data-testid="StatusStepperButton_WRAPPER"
-          className={joinClasses(
-            styles.orderServiceBtnWrapper,
-            isMobile && styles.isMobileBtn,
-          )}
+          className={styles.orderServiceBtnWrapper}
         >
           {buttonBlock}
         </div>
