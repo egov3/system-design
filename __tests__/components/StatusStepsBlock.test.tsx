@@ -28,41 +28,21 @@ const mockButton = {
 };
 
 describe("StatusStepsBlock", () => {
-  it("(1) Should render the StatusStepsBlock component with the provided steps and title", () => {
-    render(<StatusStepsBlock steps={mockDefaultSteps} title="Steps" />);
-
+  it("(1)  Should render the StatusStepsBlock component and display the button when the button prop is provided", () => {
+    render(
+      <StatusStepsBlock
+        steps={mockDefaultSteps}
+        title="Steps"
+        button={mockButton}
+      />,
+    );
     expect(screen.getByTestId("StatusStepsBlock_WRAPPER")).toBeInTheDocument();
-  });
-
-  it("(2)  Should display the button when the button prop is provided", () => {
-    render(
-      <StatusStepsBlock
-        steps={mockDefaultSteps}
-        title="Steps"
-        button={mockButton}
-      />,
-    );
-
-    expect(screen.getByTestId("StatusStepsBlock_BUTTON")).toBeInTheDocument();
-  });
-  it("(3) Should apply the correct CSS classes for the small layout when isSmall is set to true.", () => {
-    render(
-      <StatusStepsBlock
-        steps={mockDefaultSteps}
-        title="Steps"
-        isSmall={true}
-        button={mockButton}
-      />,
-    );
-
-    expect(screen.getByTestId("StatusStepsBlock_STEPPER")).toHaveClass(
-      "isSmallStatusWrapper",
-    );
     expect(screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER")).toHaveClass(
       "orderServiceBtnWrapper",
     );
+    expect(screen.getByTestId("StatusStepsBlock_BUTTON")).toBeInTheDocument();
   });
-  it("(4) Should apply the correct CSS classes for the mobile layout when both isSmall and isMobile are set to true", () => {
+  it("(2) Should apply the correct CSS classes for the mobile layout when both isSmall and isMobile props are true", () => {
     render(
       <StatusStepsBlock
         steps={mockDefaultSteps}
@@ -72,7 +52,9 @@ describe("StatusStepsBlock", () => {
         button={mockButton}
       />,
     );
-
+    expect(screen.getByTestId("StatusStepsBlock_STEPPER")).toHaveClass(
+      "isSmallStatusWrapper",
+    );
     expect(screen.getByTestId("StatusStepsBlock_WRAPPER")).toHaveClass(
       "mobileStatusWrapper",
     );

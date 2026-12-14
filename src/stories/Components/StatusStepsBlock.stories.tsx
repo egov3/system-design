@@ -69,7 +69,6 @@ const meta = {
             width: "282px",
             display: "flex",
             flexDirection: "column",
-            height: "400px",
             padding: "16px 16px 0px",
           }}
         >
@@ -93,9 +92,7 @@ export const presaleStepIsMobile: Story = {
     isMobile: true,
     isSmall: true,
     button: {
-      onClick: () => {},
       label: "Заказать услугу",
-      ariaLabel: "Заказать услугу",
     },
   },
 };
