@@ -6,17 +6,6 @@
   flex-direction: column;
   height: fit-content;
 }
-@media (min-width: 768px) {
-  .statusWrapper {
-    width: 100%;
-  }
-}
-@media (min-width: 1024px) {
-  .statusWrapper {
-    width: 282px;
-  }
-}
-
 .serviceStatusLabel {
   display: flex;
   padding: 12px 16px;
