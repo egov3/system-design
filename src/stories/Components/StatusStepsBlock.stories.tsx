@@ -61,6 +61,10 @@ const meta = {
           style={{
             backgroundColor: "var(--surface-surface-2)",
             width: "282px",
+            display: "flex",
+            flexDirection: "column",
+            height: "400px",
+            padding: "16px 16px 0px",
           }}
         >
           <Story />
@@ -74,6 +78,17 @@ type Story = StoryObj<typeof meta>;
 export const presaleStep: Story = {
   args: {
     isSmall: true,
+  },
+};
+export const presaleStepIsMobile: Story = {
+  args: {
+    isMobile: true,
+    isSmall: true,
+    button: {
+      onClick: () => {},
+      label: "Заказать услугу",
+      ariaLabel: "Заказать услугу",
+    },
   },
 };
 export const servicesStep: Story = {

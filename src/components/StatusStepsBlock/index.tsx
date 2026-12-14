@@ -1,5 +1,7 @@
 import type { IStatusStepItem } from "~interfaces/StatusStepper";
 
+import { joinClasses } from "~utils/joinClasses";
+
 import { Button } from "../../baseComponents/Button";
 import { StatusStepper } from "../../baseComponents/StatusStepper";
 import { Typography } from "../../baseComponents/Typography";
@@ -17,15 +19,18 @@ export interface IStatusStepsBlockProps {
   button?: IStatusStepsBlockButton;
   isSmall?: boolean;
   "aria-label"?: string;
+  isMobile?: boolean;
 }
 export const StatusStepsBlock = ({
   button,
   steps,
   title,
   isSmall,
+  isMobile,
   "aria-label": ariaLabel,
 }: IStatusStepsBlockProps) => {
-  const wrapperStyles = isSmall ? undefined : styles.statusWrapper;
+  const isMobileStyles = isMobile ? styles.mobileStatusWrapper : undefined;
+  const wrapperStyles = isSmall ? isMobileStyles : styles.statusWrapper;
   const statusStepBtn = (
     <div
       data-testid="StatusStepsBlock_BUTTON_WRAPPER"
@@ -42,7 +47,6 @@ export const StatusStepsBlock = ({
       </Button>
     </div>
   );
-  
   return (
     <>
       <div className={wrapperStyles} data-testid="StatusStepsBlock_WRAPPER">
