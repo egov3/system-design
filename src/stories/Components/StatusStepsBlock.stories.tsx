@@ -77,13 +77,12 @@ export const presaleStep: Story = {
   },
 };
 export const servicesStep: Story = {
-  args: {
-    steps: servicesSteps,
-    button: undefined,
-  },
+  args: { steps: servicesSteps, title: "Статус", button: undefined },
 };
 export const servicesStepWithButton: Story = {
   args: {
     steps: servicesSteps,
+    title: "Статус",
+    button: { label: "Обновить статус", onClick: fn() },
   },
 };

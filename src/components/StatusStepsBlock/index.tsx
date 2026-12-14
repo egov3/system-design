@@ -27,16 +27,20 @@ export const StatusStepsBlock = ({
 }: IStatusStepsBlockProps) => {
   const wrapperStyles = isSmall ? undefined : styles.statusWrapper;
   const statusStepBtn = (
-    <Button
-      aria-label={button?.ariaLabel}
-      className={!isSmall ? styles.buttonConfig : undefined}
-      size="large"
-      onClick={button?.onClick}
-      disabled={button?.disabled}
-      data-testid="StatusStepsBlock_BUTTON"
+    <div
+      data-testid="StatusStepsBlock_BUTTON_WRAPPER"
+      className={styles.orderServiceBtnWrapper}
     >
-      {button?.label}
-    </Button>
+      <Button
+        aria-label={button?.ariaLabel}
+        size="large"
+        onClick={button?.onClick}
+        disabled={button?.disabled}
+        data-testid="StatusStepsBlock_BUTTON"
+      >
+        {button?.label}
+      </Button>
+    </div>
   );
   return (
     <>
@@ -63,14 +67,7 @@ export const StatusStepsBlock = ({
         </div>
         {!isSmall && button && statusStepBtn}
       </div>
-      {isSmall && button && (
-        <div
-          data-testid="StatusStepsBlock_BUTTON_WRAPPER"
-          className={styles.orderServiceBtnWrapper}
-        >
-          {statusStepBtn}
-        </div>
-      )}
+      {isSmall && button && statusStepBtn}
     </>
   );
 };

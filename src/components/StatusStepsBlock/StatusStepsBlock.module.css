@@ -13,14 +13,6 @@
   align-self: stretch;
   color: var(--text-secondary);
 }
-.buttonConfig {
-  margin: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  align-self: stretch;
-}
 .isSmallStatusWrapper {
   padding: 16px;
 }
