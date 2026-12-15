@@ -29,7 +29,7 @@ const mockButton = {
 };
 
 describe("StatusStepsBlock", () => {
-  it("(1)  Should render the StatusStepsBlock component and display the button when the button prop is provided", () => {
+  it("(1)  Should render the StatusStepsBlock component, display the button when the button prop is provided, and call the onClick handler when the button is clicked", () => {
     render(
       <StatusStepsBlock
         steps={mockDefaultSteps}
