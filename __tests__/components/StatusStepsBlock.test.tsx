@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+
+import type { IStatusStepItem } from "~interfaces/StatusStepper";
 
 import { StatusStepsBlock } from "~components";
-import { IStatusStepItem } from "~interfaces/StatusStepper";
 
 const mockDefaultSteps: IStatusStepItem[] = [
   {
@@ -20,9 +21,9 @@ const mockDefaultSteps: IStatusStepItem[] = [
     title: "Результат услуги",
   },
 ];
-
+const mockOnClick = jest.fn();
 const mockButton = {
-  onClick: jest.fn(),
+  onClick: mockOnClick,
   label: "Заказать услугу",
   ariaLabel: "Заказать услугу",
 };
@@ -36,11 +37,17 @@ describe("StatusStepsBlock", () => {
         button={mockButton}
       />,
     );
-    expect(screen.getByTestId("StatusStepsBlock_WRAPPER")).toBeInTheDocument();
-    expect(screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER")).toHaveClass(
-      "orderServiceBtnWrapper",
-    );
-    expect(screen.getByTestId("StatusStepsBlock_BUTTON")).toBeInTheDocument();
+    const wrapper = screen.getByTestId("StatusStepsBlock_WRAPPER");
+    const buttonWrapper = screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER");
+    expect(wrapper).toContainElement(buttonWrapper);
+
+    expect(wrapper).toBeInTheDocument();
+    expect(buttonWrapper).toBeInTheDocument();
+    expect(buttonWrapper).toHaveClass("orderServiceBtnWrapper");
+    const btn = screen.getByTestId("StatusStepsBlock_BUTTON");
+    expect(btn).toBeInTheDocument();
+    fireEvent.click(btn);
+    expect(mockOnClick).toHaveBeenCalledTimes(1);
   });
   it("(2) Should apply the correct CSS classes for the mobile layout when both isSmall and isMobile props are true", () => {
     render(
@@ -52,14 +59,14 @@ describe("StatusStepsBlock", () => {
         button={mockButton}
       />,
     );
+    const wrapper = screen.getByTestId("StatusStepsBlock_WRAPPER");
+    const buttonWrapper = screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER");
+    expect(wrapper).not.toContainElement(buttonWrapper);
+
     expect(screen.getByTestId("StatusStepsBlock_STEPPER")).toHaveClass(
       "isSmallStatusWrapper",
     );
-    expect(screen.getByTestId("StatusStepsBlock_WRAPPER")).toHaveClass(
-      "mobileStatusWrapper",
-    );
-    expect(screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER")).toHaveClass(
-      "isMobileBtn",
-    );
+    expect(wrapper).toHaveClass("mobileStatusWrapper");
+    expect(buttonWrapper).toHaveClass("isMobileBtn");
   });
 });

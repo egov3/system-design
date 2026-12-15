@@ -1,4 +1,4 @@
-import { IStatusStepItem } from "./StatusStepper";
+import type { IStatusStepItem } from "./StatusStepper";
 
 export interface IStatusStepsBlockButton {
   label: string;

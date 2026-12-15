@@ -8,7 +8,7 @@ import { fn } from "storybook/test";
 import type { IStatusStepItem } from "~interfaces/StatusStepper";
 import type { TStatusStepsBlockProps } from "~interfaces/StatusStepsBlock";
 
-import { StatusStepsBlock } from "src/components/StatusStepsBlock";
+import { StatusStepsBlock } from "~components";
 
 import { CardWrapperItem } from "../CardWrapperItem";
 
