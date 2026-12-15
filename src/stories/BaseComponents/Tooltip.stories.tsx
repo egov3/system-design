@@ -13,15 +13,7 @@ const meta = {
     children: <Button disabled>Госуслуги</Button>,
   },
   render: (args) => (
-    <div
-      style={{
-        width: 277,
-        height: 220,
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "flex-end",
-      }}
-    >
+    <div style={{ width: 277, height: 220, textAlign: "right" }}>
       <Tooltip {...args} />
     </div>
   ),
@@ -29,6 +21,4 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {};
+export const Default = {} satisfies StoryObj<typeof meta>;

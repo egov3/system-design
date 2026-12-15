@@ -17,9 +17,8 @@ export interface ITooltipProps {
 export const Tooltip = ({ text, children }: ITooltipProps) => {
   const id = useId();
   const [dismissed, setDismissed] = useState(false);
-  const describedBy = [children.props["aria-describedby"], id]
-    .filter(Boolean)
-    .join(" ");
+  const describedBy =
+    `${children.props["aria-describedby"] ?? ""} ${id}`.trim();
 
   useEffect(() => {
     const dismissOnEscape = (event: KeyboardEvent) => {

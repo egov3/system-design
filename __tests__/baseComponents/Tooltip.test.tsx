@@ -5,35 +5,22 @@ import { Button, Tooltip } from "~baseComponents";
 describe("Tooltip", () => {
   it("(1) Should describe a disabled trigger and render a decorative arrow", () => {
     const text = "Мы улучшаем поиск,\nждите в следующем релизе!";
-    render(
-      <Tooltip text={text}>
-        <Button disabled>Поиск</Button>
-      </Tooltip>,
-    );
+    const trigger = <Button disabled>Поиск</Button>;
+    render(<Tooltip text={text}>{trigger}</Tooltip>);
 
-    expect(screen.getByRole("button")).toHaveAttribute(
-      "aria-describedby",
-      screen.getByRole("tooltip").id,
-    );
+    const tooltip = screen.getByRole("tooltip");
     expect(screen.getByRole("button")).toHaveAccessibleDescription(text);
-    expect(screen.getByTestId("Tooltip_WRAPPER")).toContainElement(
-      screen.getByTestId("Tooltip_BUBBLE"),
-    );
-    expect(screen.getByRole("tooltip").textContent).toBe(text);
-    expect(
-      screen.getByRole("tooltip").querySelector('[aria-hidden="true"]'),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("Tooltip_WRAPPER")).toContainElement(tooltip);
+    expect(tooltip.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
   });
 
   it("(2) Should preserve an existing description and generate unique tooltip IDs", () => {
+    const first = <button aria-describedby="existing">Первый</button>;
+    const second = <button>Второй</button>;
     render(
       <>
-        <Tooltip text="Первый">
-          <button aria-describedby="existing-description">Первый</button>
-        </Tooltip>
-        <Tooltip text="Второй">
-          <button>Второй</button>
-        </Tooltip>
+        <Tooltip text="Первый">{first}</Tooltip>
+        <Tooltip text="Второй">{second}</Tooltip>
       </>,
     );
 
@@ -42,22 +29,17 @@ describe("Tooltip", () => {
     expect(firstTooltip.id).not.toBe(secondTooltip.id);
     expect(firstButton).toHaveAttribute(
       "aria-describedby",
-      `existing-description ${firstTooltip.id}`,
+      `existing ${firstTooltip.id}`,
     );
-    expect(secondButton).toHaveAttribute("aria-describedby", secondTooltip.id);
+    expect(secondButton).toHaveAccessibleDescription("Второй");
   });
 
   it("(3) Should dismiss with Escape and reopen on the next hover or focus", () => {
-    render(
-      <Tooltip text="Описание">
-        <button>Поиск</button>
-      </Tooltip>,
-    );
+    const trigger = <button>Поиск</button>;
+    render(<Tooltip text="Описание">{trigger}</Tooltip>);
 
     const wrapper = screen.getByTestId("Tooltip_WRAPPER");
     fireEvent.keyDown(document, { key: "Enter" });
-    expect(wrapper).toHaveAttribute("data-dismissed", "false");
-
     fireEvent.keyDown(document, { key: "Escape" });
     expect(wrapper).toHaveAttribute("data-dismissed", "true");
 

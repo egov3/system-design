@@ -9,9 +9,6 @@
   top: calc(100% + 16px);
   right: 0;
   display: none;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
   box-sizing: border-box;
   width: max-content;
   max-width: 277px;
@@ -64,7 +61,6 @@
 }
 
 .text {
-  width: 100%;
   text-align: center;
   white-space: pre-line;
   word-break: break-word;
