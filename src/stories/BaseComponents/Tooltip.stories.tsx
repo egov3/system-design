@@ -6,7 +6,6 @@ const meta = {
   title: "BaseComponents/Tooltip",
   component: Tooltip,
   parameters: { layout: "centered" },
-  tags: ["autodocs"],
   argTypes: { children: { control: false } },
   args: {
     text: "Мы улучшаем поиск,\nждите в следующем релизе!",
@@ -21,4 +20,6 @@ const meta = {
 
 export default meta;
 
-export const Default = {} satisfies StoryObj<typeof meta>;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
