@@ -30,3 +30,10 @@ export type {
   TStatusStepIcon,
   TStatusStepState,
 } from "./StatusStepper";
+export type {
+  TStatusStepsBlockProps,
+  IStatusStepsBlockBaseProps,
+  IStatusStepsBlockDefaultProps,
+  IStatusStepsBlockSmallProps,
+  IStatusStepsBlockButton,
+} from "./StatusStepsBlock";

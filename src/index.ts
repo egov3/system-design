@@ -27,6 +27,11 @@ export type {
   TStatusStepIcon,
   TStatusStepState,
   TTimeUnit,
+  TStatusStepsBlockProps,
+  IStatusStepsBlockBaseProps,
+  IStatusStepsBlockDefaultProps,
+  IStatusStepsBlockSmallProps,
+  IStatusStepsBlockButton,
 } from "./interfaces";
 // TODO: когда создаем коммит, линтер не срабатывает,
 // TODO: test:unit:coverage не срабатывает
