@@ -27,10 +27,7 @@ export type {
   TStatusStepIcon,
   TStatusStepState,
   TTimeUnit,
-  TStatusStepsBlockProps,
-  IStatusStepsBlockBaseProps,
-  IStatusStepsBlockDefaultProps,
-  IStatusStepsBlockSmallProps,
+  IStatusStepsBlockProps,
   IStatusStepsBlockButton,
 } from "./interfaces";
 // TODO: когда создаем коммит, линтер не срабатывает,

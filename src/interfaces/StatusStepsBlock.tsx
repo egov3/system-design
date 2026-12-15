@@ -6,22 +6,10 @@ export interface IStatusStepsBlockButton {
   disabled?: boolean;
   onClick: () => void;
 }
-export interface IStatusStepsBlockBaseProps {
+export interface IStatusStepsBlockProps {
   steps: IStatusStepItem[];
   title: string;
   button?: IStatusStepsBlockButton;
   "aria-label"?: string;
+  variant?: "small" | "smallMobile";
 }
-
-export interface IStatusStepsBlockDefaultProps {
-  isSmall?: false;
-  isMobile?: never;
-}
-
-export interface IStatusStepsBlockSmallProps {
-  isSmall: true;
-  isMobile?: boolean;
-}
-
-export type TStatusStepsBlockProps = IStatusStepsBlockBaseProps &
-  (IStatusStepsBlockDefaultProps | IStatusStepsBlockSmallProps);

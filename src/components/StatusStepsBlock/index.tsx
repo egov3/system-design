@@ -1,4 +1,4 @@
-import type { TStatusStepsBlockProps } from "~interfaces/StatusStepsBlock";
+import type { IStatusStepsBlockProps } from "~interfaces/StatusStepsBlock";
 
 import { joinClasses } from "~utils/joinClasses";
 
@@ -11,10 +11,11 @@ export const StatusStepsBlock = ({
   button,
   steps,
   title,
-  isSmall,
-  isMobile,
+  variant,
   "aria-label": ariaLabel,
-}: TStatusStepsBlockProps) => {
+}: IStatusStepsBlockProps) => {
+  const isMobile = variant === "smallMobile";
+  const isSmall = variant === "small" || isMobile;
   const isMobileStyle = isMobile ? styles.mobileStatusWrapper : undefined;
   const wrapperStyles = isSmall ? isMobileStyle : styles.statusWrapper;
   const statusStepBtn = (

@@ -6,7 +6,6 @@ import { HourglassIcon } from "@egov3/graphics/General/Hourglass";
 import { fn } from "storybook/test";
 
 import type { IStatusStepItem } from "~interfaces/StatusStepper";
-import type { TStatusStepsBlockProps } from "~interfaces/StatusStepsBlock";
 
 import { StatusStepsBlock } from "~components";
 
@@ -38,6 +37,26 @@ const servicesSteps: IStatusStepItem[] = defaultSteps.map((step, i) => ({
   state: i === 0 ? "current" : "pending",
   variant: i === 0 ? "dot" : undefined,
 }));
+
+const withCard = (Story: React.ComponentType, isPadding = false) => (
+  <CardWrapperItem>
+    <div
+      style={{
+        backgroundColor: "var(--surface-surface-2)",
+        width: "282px",
+        ...(isPadding && {
+          display: "flex",
+          flexDirection: "column",
+          height: "300px",
+          padding: "16px 16px 0",
+        }),
+      }}
+    >
+      <Story />
+    </div>
+  </CardWrapperItem>
+);
+
 const meta = {
   title: "Components/StatusStepsBlock",
   component: StatusStepsBlock,
@@ -54,58 +73,30 @@ const meta = {
       ariaLabel: "Заказать услугу",
     },
   },
-  argTypes: { steps: { control: false }, button: { control: false } },
   decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <div
-          style={{
-            backgroundColor: "var(--surface-surface-2)",
-            width: "282px",
-          }}
-        >
-          <Story />
-        </div>
-      </CardWrapperItem>
-    ),
+    (Story, context) => withCard(Story, context.parameters.isPadding === true),
   ],
+  argTypes: { steps: { control: false }, button: { control: false } },
 } satisfies Meta<typeof StatusStepsBlock>;
 export default meta;
-type Story = StoryObj<{
-  args: TStatusStepsBlockProps;
-}>;
+type Story = StoryObj<typeof meta>;
+
 export const presaleStep: Story = {
   args: {
-    isSmall: true,
+    variant: "small",
   },
 };
 export const presaleStepIsMobile: Story = {
   args: {
-    isMobile: true,
-    isSmall: true,
+    variant: "smallMobile",
     button: {
       label: "Заказать услугу",
       onClick: fn(),
     },
   },
-  decorators: [
-    (Story) => (
-      <CardWrapperItem>
-        <div
-          style={{
-            backgroundColor: "var(--surface-surface-2)",
-            width: "282px",
-            display: "flex",
-            flexDirection: "column",
-            height: "300px",
-            padding: "16px 16px 0px",
-          }}
-        >
-          <Story />
-        </div>
-      </CardWrapperItem>
-    ),
-  ],
+  parameters: {
+    isPadding: true,
+  },
 };
 export const servicesStep: Story = {
   args: { steps: servicesSteps, title: "Статус", button: undefined },
