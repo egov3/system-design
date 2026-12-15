@@ -62,9 +62,6 @@ const meta = {
           style={{
             backgroundColor: "var(--surface-surface-2)",
             width: "282px",
-            display: "flex",
-            flexDirection: "column",
-            padding: "16px 16px 0px",
           }}
         >
           <Story />
@@ -88,8 +85,27 @@ export const presaleStepIsMobile: Story = {
     isSmall: true,
     button: {
       label: "Заказать услугу",
+      onClick: fn(),
     },
   },
+  decorators: [
+    (Story) => (
+      <CardWrapperItem>
+        <div
+          style={{
+            backgroundColor: "var(--surface-surface-2)",
+            width: "282px",
+            display: "flex",
+            flexDirection: "column",
+            height: "300px",
+            padding: "16px 16px 0px",
+          }}
+        >
+          <Story />
+        </div>
+      </CardWrapperItem>
+    ),
+  ],
 };
 export const servicesStep: Story = {
   args: { steps: servicesSteps, title: "Статус", button: undefined },
