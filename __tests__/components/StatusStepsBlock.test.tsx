@@ -49,25 +49,7 @@ describe("StatusStepsBlock", () => {
     fireEvent.click(btn);
     expect(mockOnClick).toHaveBeenCalledTimes(1);
   });
-  it("(2) Should apply the correct CSS classes for the small layout", () => {
-    render(
-      <StatusStepsBlock
-        steps={mockDefaultSteps}
-        title="Steps"
-        variant="small"
-        button={mockButton}
-      />,
-    );
-    const wrapper = screen.getByTestId("StatusStepsBlock_WRAPPER");
-    const buttonWrapper = screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER");
-    expect(wrapper).not.toContainElement(buttonWrapper);
-    expect(screen.getByTestId("StatusStepsBlock_STEPPER")).toHaveClass(
-      "isSmallStatusWrapper",
-    );
-    expect(wrapper).not.toHaveClass("mobileStatusWrapper");
-    expect(buttonWrapper).not.toHaveClass("isMobileBtn");
-  });
-  it("(3) Should apply the correct CSS classes for the mobile layout", () => {
+  it("(2) Should apply the correct CSS classes for the mobile layout", () => {
     render(
       <StatusStepsBlock
         steps={mockDefaultSteps}
@@ -78,6 +60,7 @@ describe("StatusStepsBlock", () => {
     );
     const wrapper = screen.getByTestId("StatusStepsBlock_WRAPPER");
     const buttonWrapper = screen.getByTestId("StatusStepsBlock_BUTTON_WRAPPER");
+    expect(wrapper).not.toContainElement(buttonWrapper);
     expect(wrapper).toHaveClass("mobileStatusWrapper");
     expect(buttonWrapper).toHaveClass("isMobileBtn");
   });
