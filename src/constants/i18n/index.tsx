@@ -33,6 +33,7 @@ import { EDSPrecheck } from "./Services/EDS/EDSPrecheck";
 import { Feedback } from "./Services/Feedback";
 import { FileUpload } from "./Services/FileUpload";
 import { GAZ01GasEquipmentModal } from "./Services/GAZ01/GAZ01GasEquipmentModal";
+import { GAZ01GasEquipmentTable } from "./Services/GAZ01/GAZ01GasEquipmentTable";
 import { S022OfferTable } from "./Services/S022/S022OfferTable";
 import { SelectFieldModal } from "./Services/SelectFieldModal";
 import { YesNoQuestion } from "./Services/YesNoQuestion";
@@ -70,6 +71,7 @@ export const i18n = {
   MsgComponentHeader,
   FileUpload,
   GAZ01GasEquipmentModal,
+  GAZ01GasEquipmentTable,
   PrivacyModal,
   S022OfferTable,
   ScreenMessage,
