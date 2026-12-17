@@ -192,4 +192,34 @@ describe("UploadFile", () => {
       `${UPLOAD_FILE_MOCK.DESCRIPTION} ${UPLOAD_FILE_MOCK.HINT}`,
     );
   });
+
+  it("(9) Should render the error text between the description and the button", () => {
+    render(
+      <UploadFile
+        {...defaultProps}
+        files={[]}
+        description={UPLOAD_FILE_MOCK.DESCRIPTION}
+        errorText={UPLOAD_FILE_MOCK.ERROR_TEXT}
+      />,
+    );
+    const error = screen.getByTestId("UPLOAD_FILE_ERROR");
+    const button = screen.getByRole("button", { name: "Прикрепить файл" });
+    expect(error).toHaveTextContent(UPLOAD_FILE_MOCK.ERROR_TEXT);
+    expect(
+      screen
+        .getByTestId("UPLOAD_FILE_DESCRIPTION")
+        .compareDocumentPosition(error),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(error.compareDocumentPosition(button)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(button).toHaveAccessibleDescription(
+      `${UPLOAD_FILE_MOCK.DESCRIPTION} ${UPLOAD_FILE_MOCK.ERROR_TEXT}`,
+    );
+  });
+
+  it("(10) Should render no error text when it is not passed", () => {
+    render(<UploadFile {...defaultProps} files={[]} />);
+    expect(screen.queryByTestId("UPLOAD_FILE_ERROR")).not.toBeInTheDocument();
+  });
 });

@@ -13,6 +13,7 @@ export interface IUploadFileProps {
   label: string;
   lang: keyof ILangGeneric<string>;
   description?: string;
+  errorText?: string;
   hint?: string;
   accept?: string;
   isMultiple?: boolean;
@@ -27,6 +28,7 @@ export const UploadFile = ({
   label,
   lang,
   description,
+  errorText,
   hint,
   accept,
   isMultiple = false,
@@ -37,10 +39,12 @@ export const UploadFile = ({
 }: IUploadFileProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const descriptionId = useId();
+  const errorId = useId();
   const hintId = useId();
   const describedBy =
-    [description && descriptionId, hint && hintId].filter(Boolean).join(" ") ||
-    undefined;
+    [description && descriptionId, errorText && errorId, hint && hintId]
+      .filter(Boolean)
+      .join(" ") || undefined;
   const [selecting, setSelecting] = useState(false);
   const isDisabledValue = isDisabled || isLoading || selecting;
   const uploadedFiles = Array.isArray(files) ? files : [files];
@@ -66,6 +70,17 @@ export const UploadFile = ({
           data-testid="UPLOAD_FILE_DESCRIPTION"
         >
           {description}
+        </Typography>
+      )}
+      {errorText && (
+        <Typography
+          id={errorId}
+          tag="p"
+          fontClass="caption1Regular"
+          className={styles.error}
+          data-testid="UPLOAD_FILE_ERROR"
+        >
+          {errorText}
         </Typography>
       )}
       {uploadedFiles.length > 0 && (

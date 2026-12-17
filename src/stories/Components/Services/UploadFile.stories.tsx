@@ -89,6 +89,13 @@ export const WithDescriptionAndHint: Story = {
     hint: UPLOAD_FILE_MOCK.HINT,
   },
 };
+export const WithErrorText: Story = {
+  args: {
+    description: UPLOAD_FILE_MOCK.DESCRIPTION,
+    errorText: UPLOAD_FILE_MOCK.ERROR_TEXT,
+    hint: UPLOAD_FILE_MOCK.HINT,
+  },
+};
 export const ErrorState: Story = {
   args: { files: mockFile("technical-passport.pdf", false, true) },
 };

@@ -8,6 +8,9 @@
 .fileList {
   width: 100%;
 }
+.error {
+  color: var(--text-error);
+}
 .hint {
   color: var(--text-secondary);
 }
