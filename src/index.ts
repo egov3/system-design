@@ -18,6 +18,8 @@ export type {
   IServiceCardComponentProps,
   IStatusStepItem,
   IStatusStepperProps,
+  IStatusStepsBlockButton,
+  IStatusStepsBlockProps,
   IStrictSelectedPeriod,
   TCalendarMode,
   TNotificationType,
@@ -27,8 +29,6 @@ export type {
   TStatusStepIcon,
   TStatusStepState,
   TTimeUnit,
-  IStatusStepsBlockButton,
-  IStatusStepsBlockProps,
 } from "./interfaces";
 // TODO: когда создаем коммит, линтер не срабатывает,
 // TODO: test:unit:coverage не срабатывает
