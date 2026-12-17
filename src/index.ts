@@ -18,6 +18,8 @@ export type {
   IServiceCardComponentProps,
   IStatusStepItem,
   IStatusStepperProps,
+  IStatusStepsBlockButton,
+  IStatusStepsBlockProps,
   IStrictSelectedPeriod,
   TCalendarMode,
   TNotificationType,

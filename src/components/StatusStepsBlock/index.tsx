@@ -1,35 +1,30 @@
-import type { IStatusStepItem } from "~interfaces/StatusStepper";
+import type { IStatusStepsBlockProps } from "~interfaces/StatusStepsBlock";
+
+import { joinClasses } from "~utils/joinClasses";
 
 import { Button } from "../../baseComponents/Button";
 import { StatusStepper } from "../../baseComponents/StatusStepper";
 import { Typography } from "../../baseComponents/Typography";
 import styles from "./StatusStepsBlock.module.css";
 
-export interface IStatusStepsBlockButton {
-  label: string;
-  ariaLabel?: string;
-  disabled?: boolean;
-  onClick: () => void;
-}
-export interface IStatusStepsBlockProps {
-  steps: IStatusStepItem[];
-  title: string;
-  button?: IStatusStepsBlockButton;
-  isSmall?: boolean;
-  "aria-label"?: string;
-}
 export const StatusStepsBlock = ({
   button,
   steps,
   title,
-  isSmall,
+  variant,
   "aria-label": ariaLabel,
 }: IStatusStepsBlockProps) => {
-  const wrapperStyles = isSmall ? undefined : styles.statusWrapper;
+  const isMobile = variant === "smallMobile";
+  const isSmall = variant === "small" || isMobile;
+  const isMobileStyle = isMobile ? styles.mobileStatusWrapper : undefined;
+  const wrapperStyles = isSmall ? isMobileStyle : styles.statusWrapper;
   const statusStepBtn = (
     <div
       data-testid="StatusStepsBlock_BUTTON_WRAPPER"
-      className={styles.orderServiceBtnWrapper}
+      className={joinClasses(
+        styles.orderServiceBtnWrapper,
+        isMobile && styles.isMobileBtn,
+      )}
     >
       <Button
         aria-label={button?.ariaLabel}

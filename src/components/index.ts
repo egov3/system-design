@@ -132,4 +132,5 @@ export type { IScreenMessageProps } from "./ScreenMessage";
 export { ScreenMessage } from "./ScreenMessage";
 export type { ISocialCardProps } from "./SocialCard";
 export { SocialCard } from "./SocialCard";
+export { StatusStepsBlock } from "./StatusStepsBlock";
 export { UploadFile } from "./UploadFile";
