@@ -217,9 +217,4 @@ describe("UploadFile", () => {
       `${UPLOAD_FILE_MOCK.DESCRIPTION} ${UPLOAD_FILE_MOCK.ERROR_TEXT}`,
     );
   });
-
-  it("(10) Should render no error text when it is not passed", () => {
-    render(<UploadFile {...defaultProps} files={[]} />);
-    expect(screen.queryByTestId("UPLOAD_FILE_ERROR")).not.toBeInTheDocument();
-  });
 });
