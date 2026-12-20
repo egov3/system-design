@@ -190,14 +190,16 @@ export const S022OfferTable = ({
           </tbody>
         </Table>
       )}
-      <Typography
-        tag="span"
-        fontClass="caption1Regular"
-        className={styles.hint}
-        data-testid="S022OfferTable_HINT"
-      >
-        {langDic.hint[lang]}
-      </Typography>
+      {selection && (
+        <Typography
+          tag="span"
+          fontClass="caption1Regular"
+          className={styles.hint}
+          data-testid="S022OfferTable_HINT"
+        >
+          {langDic.hint[lang]}
+        </Typography>
+      )}
     </div>
   );
 };

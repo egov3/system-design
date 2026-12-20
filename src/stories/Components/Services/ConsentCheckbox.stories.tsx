@@ -19,6 +19,7 @@ const meta = {
     lang: { control: "select", options: ["ru", "kk", "en"] },
     isChecked: { table: { disable: true } },
     isHintShown: { control: "boolean" },
+    isDisabled: { control: "boolean" },
     setIsChecked: { table: { disable: true } },
   },
   args: {
@@ -28,7 +29,7 @@ const meta = {
     setIsChecked: () => undefined,
   },
   render: (args) => {
-    const [isChecked, setIsChecked] = useState<boolean>(false);
+    const [isChecked, setIsChecked] = useState<boolean>(args.isChecked);
 
     return (
       <div
@@ -60,5 +61,14 @@ export const CustomTexts: Story = {
   args: {
     label: CONSENT_CHECKBOX_TEXT.LABEL,
     actionLabel: CONSENT_CHECKBOX_TEXT.ACTION_LABEL,
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    isChecked: true,
+    isDisabled: true,
+    label: CONSENT_CHECKBOX_TEXT.ACCEPTED_LABEL,
+    actionLabel: CONSENT_CHECKBOX_TEXT.ACCEPTED_ACTION_LABEL,
   },
 };

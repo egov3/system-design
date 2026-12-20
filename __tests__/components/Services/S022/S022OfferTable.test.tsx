@@ -38,6 +38,7 @@ describe("S022OfferTable", () => {
     expect(
       screen.getByText(S022_OFFER_TABLE_VACANCIES[4].workNature),
     ).toBeInTheDocument();
+    expect(screen.queryByTestId("S022OfferTable_HINT")).not.toBeInTheDocument();
   });
 
   it("(2) Should render the lesson columns and the empty state without lessons", () => {
@@ -89,6 +90,9 @@ describe("S022OfferTable", () => {
 
     const [firstRadio, secondRadio] = screen.getAllByRole("radio");
     expect(firstRadio).toBeChecked();
+    expect(screen.getByTestId("S022OfferTable_HINT")).toHaveTextContent(
+      langDic.hint.kk,
+    );
     expect(
       screen.getByRole("radio", {
         name: S022_OFFER_TABLE_VACANCIES[1].organization,

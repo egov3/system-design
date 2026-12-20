@@ -19,10 +19,10 @@ export interface ICheckboxProps {
 }
 
 const getIconColor = (checked: boolean, disabled: boolean) => {
-  if (disabled) {
+  if (disabled && !checked) {
     return "var(--icon-disabled-color)";
   }
-  if (checked) {
+  if (checked && !disabled) {
     return "var(--icon-accent-color)";
   }
   return "var(--icon-tertiary)";
