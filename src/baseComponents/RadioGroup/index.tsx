@@ -32,6 +32,7 @@ export interface IRadioGroupProps {
   legend: string;
   required?: boolean;
   direction?: TRadioGroupDirection;
+  disabled?: boolean;
 }
 
 export const CustomRadioButton = ({
@@ -88,12 +89,14 @@ export const RadioGroup = ({
   legend,
   required,
   direction = "vertical",
+  disabled = false,
 }: IRadioGroupProps) => {
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value);
   };
   return (
     <fieldset
+      disabled={disabled}
       className={joinClasses(
         styles.fieldsetGroup,
         direction === "horizontal" && styles.horizontal,

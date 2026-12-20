@@ -64,6 +64,18 @@ input:checked + .radioBtn {
   border: 2px solid var(--button-primary-default);
 }
 
+.fieldsetGroup:disabled .radio {
+  cursor: not-allowed;
+}
+
+.radio input:disabled + .radioBtn {
+  border-color: var(--icon-tertiary);
+}
+
+.radio input:disabled + .radioBtn::after {
+  background: var(--icon-tertiary);
+}
+
 .radioBtnText {
   width: fit-content;
 }
