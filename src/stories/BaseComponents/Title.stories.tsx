@@ -88,3 +88,7 @@ export const LongSubtext: Story = {
       "Сведения о выбранном лице не найдены. Проверьте корректность введенных данных и попробуйте еще раз или актуализируйте сведения в базе данных.",
   },
 };
+
+export const SecondarySubtext: Story = {
+  args: { isSubtextSecondary: true },
+};

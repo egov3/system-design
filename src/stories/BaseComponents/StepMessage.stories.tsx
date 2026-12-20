@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-webpack5";
 
-import { RegistrationErrorIllustration } from "@egov3/graphics/Illustrations/RegistrationError";
+import { InfoStrokeIcon } from "@egov3/graphics/General/InfoStroke";
 import { fn } from "storybook/test";
 
 import { Button, StepMessage, Title } from "~baseComponents";
@@ -17,18 +17,18 @@ const meta = {
     button: { control: false },
   },
   args: {
-    illustration: <RegistrationErrorIllustration />,
+    illustration: <InfoStrokeIcon width={80} height={80} />,
     children: (
       <Title
         isCentered={true}
         size="medium"
-        title="Не удалось подтвердить оплату"
-        subtext="Попробуйте проверить оплату повторно."
+        title="Заголовок сообщения"
+        subtext="Описание сообщения"
       />
     ),
     button: (
       <Button variant="tinted" size="medium" onClick={fn()}>
-        Вернуться к оплате
+        Действие
       </Button>
     ),
   },
