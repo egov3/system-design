@@ -11,9 +11,10 @@ export interface IRadioQuestionProps {
   question: string;
   items: IRadioGroupItem[];
   selected: string | null;
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   direction?: TRadioGroupDirection;
   isMobile?: boolean;
+  isDisabled?: boolean;
 }
 
 export const RadioQuestion = ({
@@ -24,6 +25,7 @@ export const RadioQuestion = ({
   onChange,
   direction,
   isMobile = false,
+  isDisabled = false,
 }: IRadioQuestionProps) => (
   <div className={styles.wrapper} data-testid="RadioQuestion_WRAPPER">
     <SectionTitle isMobile={isMobile} label={question} />
@@ -33,7 +35,10 @@ export const RadioQuestion = ({
       legend={question}
       radioGroupItems={items}
       selectedOption={selected ?? ""}
-      setSelectedOption={onChange}
+      setSelectedOption={(value) => {
+        onChange?.(value);
+      }}
+      disabled={isDisabled || !onChange}
     />
   </div>
 );

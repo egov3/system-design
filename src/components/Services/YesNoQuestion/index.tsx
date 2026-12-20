@@ -10,8 +10,9 @@ export interface IYesNoQuestionProps extends ILangProps {
   name: string;
   question: string;
   answer: TYesNoAnswer | null;
-  onChange: (answer: TYesNoAnswer) => void;
+  onChange?: (answer: TYesNoAnswer) => void;
   isMobile?: boolean;
+  isDisabled?: boolean;
 }
 const langDic = i18n.YesNoQuestion;
 export const YesNoQuestion = ({
@@ -21,19 +22,19 @@ export const YesNoQuestion = ({
   answer,
   onChange,
   isMobile = false,
+  isDisabled = false,
 }: IYesNoQuestionProps) => (
   <RadioQuestion
     name={name}
     question={question}
     direction="horizontal"
     isMobile={isMobile}
+    isDisabled={isDisabled}
     items={[
       { value: "yes", label: langDic.yes[lang] },
       { value: "no", label: langDic.no[lang] },
     ]}
     selected={answer}
-    onChange={(value) => {
-      onChange(value === "yes" ? "yes" : "no");
-    }}
+    onChange={onChange && ((value) => onChange(value === "yes" ? "yes" : "no"))}
   />
 );

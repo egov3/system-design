@@ -27,7 +27,7 @@ const meta = {
     onChange: fn(),
   },
   render: (args) => {
-    const [answer, setAnswer] = useState<TYesNoAnswer | null>(null);
+    const [answer, setAnswer] = useState<TYesNoAnswer | null>(args.answer);
 
     return (
       <CardWrapperItem>
@@ -36,7 +36,7 @@ const meta = {
           answer={answer}
           onChange={(value) => {
             setAnswer(value);
-            args.onChange(value);
+            args.onChange?.(value);
           }}
         />
       </CardWrapperItem>
@@ -49,3 +49,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const Disabled: Story = {
+  args: { answer: "yes", isDisabled: true },
+};

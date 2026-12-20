@@ -3,6 +3,7 @@
 import type { Meta } from "@storybook/react-webpack5";
 
 import { useState } from "react";
+import { fn } from "storybook/test";
 
 import { RadioGroup } from "../../baseComponents";
 import { CardWrapperItem } from "../CardWrapperItem";
@@ -62,3 +63,20 @@ export const RadioGroupHorizontalStory = () => {
     </CardWrapperItem>
   );
 };
+
+export const RadioGroupDisabledStory = () => (
+  <CardWrapperItem>
+    <RadioGroup
+      radioGroupItems={[
+        { label: "Да", value: "yes" },
+        { label: "Нет", value: "no" },
+      ]}
+      setSelectedOption={fn()}
+      selectedOption="yes"
+      name="yesNoDisabled"
+      legend="Выберите ответ"
+      direction="horizontal"
+      disabled={true}
+    />
+  </CardWrapperItem>
+);

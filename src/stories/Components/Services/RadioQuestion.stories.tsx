@@ -32,7 +32,7 @@ const meta = {
     onChange: fn(),
   },
   render: (args) => {
-    const [selected, setSelected] = useState<string | null>(null);
+    const [selected, setSelected] = useState<string | null>(args.selected);
     return (
       <CardWrapperItem>
         <div
@@ -46,7 +46,7 @@ const meta = {
             selected={selected}
             onChange={(value) => {
               setSelected(value);
-              args.onChange(value);
+              args.onChange?.(value);
             }}
           />
         </div>
@@ -66,5 +66,11 @@ export const Horizontal: Story = {
 export const Mobile: Story = {
   args: {
     isMobile: true,
+  },
+};
+export const Disabled: Story = {
+  args: {
+    selected: "spouse",
+    isDisabled: true,
   },
 };
