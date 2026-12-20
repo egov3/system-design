@@ -32,7 +32,6 @@
 
 .disabled {
   cursor: not-allowed;
-  color: var(--text-disabled-color);
 }
 .labelWrap {
   display: block;

@@ -12,18 +12,21 @@ describe("Checkbox", () => {
     expect(setChecked).toHaveBeenCalledWith(true);
   });
 
-  it("(2) Should support checked and disabled states", () => {
-    render(
-      <Checkbox
-        label="Consent"
-        checked={true}
-        setChecked={jest.fn()}
-        disabled={true}
-      />,
-    );
+  it("(2) Should be disabled and color the control by its checked state", () => {
+    const props = { label: "Consent", setChecked: jest.fn(), disabled: true };
+    const { rerender } = render(<Checkbox {...props} checked={true} />);
     const input = screen.getByTestId("Checkbox_INPUT");
     expect(input).toBeChecked();
     expect(input).toBeDisabled();
+    expect(
+      screen.getByTestId("Checkbox_CONTROL").querySelector("path"),
+    ).toHaveAttribute("fill", "var(--icon-tertiary)");
+
+    rerender(<Checkbox {...props} checked={false} />);
+
+    expect(
+      screen.getByTestId("Checkbox_CONTROL").querySelector("path"),
+    ).toHaveAttribute("fill", "var(--icon-disabled-color)");
   });
 
   it("(3) Should support checked and enabled states", () => {

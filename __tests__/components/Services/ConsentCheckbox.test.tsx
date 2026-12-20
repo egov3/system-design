@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { ConsentCheckbox } from "~components";
+import { ConsentCheckbox, type IConsentCheckboxProps } from "~components";
 import { i18n } from "~constants/i18n";
 import { CONSENT_CHECKBOX_TEXT } from "~constants/mock/ConsentCheckbox";
 
@@ -29,12 +29,11 @@ describe("ConsentCheckbox", () => {
     );
   });
 
-  it("(2) Should render the custom texts and open the modal by the action", () => {
+  it("(2) Should render the custom texts and open the modal by the action while disabled without a handler", () => {
     render(
       <ConsentCheckbox
         lang="ru"
-        isChecked={false}
-        setIsChecked={jest.fn()}
+        isChecked={true}
         modalText={CONSENT_CHECKBOX_TEXT.MODAL_TEXT}
         label={CONSENT_CHECKBOX_TEXT.LABEL}
         actionLabel={CONSENT_CHECKBOX_TEXT.ACTION_LABEL}
@@ -44,6 +43,7 @@ describe("ConsentCheckbox", () => {
     expect(screen.getByTestId("Checkbox_TEXT")).toHaveTextContent(
       CONSENT_CHECKBOX_TEXT.LABEL,
     );
+    expect(screen.getByTestId("Checkbox_INPUT")).toBeDisabled();
     expect(screen.queryByTestId("Modal_WRAPPER")).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("Checkbox_ACTION"));
@@ -54,5 +54,23 @@ describe("ConsentCheckbox", () => {
     expect(screen.getByTestId("ConsentCheckbox_MODAL_TEXT")).toHaveTextContent(
       CONSENT_CHECKBOX_TEXT.MODAL_TEXT.split("\n")[0],
     );
+  });
+
+  it("(3) Should pass the new state by the checkbox click unless it is disabled", () => {
+    const props: IConsentCheckboxProps = {
+      lang: "ru",
+      isChecked: false,
+      setIsChecked: jest.fn(),
+      modalText: CONSENT_CHECKBOX_TEXT.MODAL_TEXT,
+    };
+    const { rerender } = render(<ConsentCheckbox {...props} />);
+
+    fireEvent.click(screen.getByTestId("Checkbox_INPUT"));
+
+    expect(props.setIsChecked).toHaveBeenCalledWith(true);
+
+    rerender(<ConsentCheckbox {...props} isDisabled={true} />);
+
+    expect(screen.getByTestId("Checkbox_INPUT")).toBeDisabled();
   });
 });
