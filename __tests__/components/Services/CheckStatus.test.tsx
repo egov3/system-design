@@ -13,9 +13,8 @@ describe("CheckStatus", () => {
       />,
     );
     expect(screen.getByTestId("ProgressBar_VALUE")).toHaveTextContent("40%");
-    expect(screen.getByTestId("Title_TITLE")).toHaveTextContent(
-      "Идет проверка",
-    );
+    expect(screen.getByRole("status")).toHaveTextContent("Идет проверка");
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true");
   });
 
   it("(2) Should call the action from the error state", () => {
@@ -28,7 +27,11 @@ describe("CheckStatus", () => {
         action={{ label: "Ввести код из eGov Mobile", onClick }}
       />,
     );
-    expect(screen.getByTestId("CheckStatus_ERROR_ICON")).toBeInTheDocument();
+    expect(screen.getByTestId("CheckStatus_ERROR_ICON")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "false");
     fireEvent.click(
       screen.getByRole("button", { name: "Ввести код из eGov Mobile" }),
     );

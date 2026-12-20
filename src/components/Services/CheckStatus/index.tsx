@@ -18,9 +18,17 @@ export interface ICheckStatusProps {
 
 const resultIllustrations = {
   success: (
-    <RegistrationSuccessIllustration data-testid="CheckStatus_SUCCESS_ICON" />
+    <RegistrationSuccessIllustration
+      aria-hidden={true}
+      data-testid="CheckStatus_SUCCESS_ICON"
+    />
   ),
-  error: <RegistrationErrorIllustration data-testid="CheckStatus_ERROR_ICON" />,
+  error: (
+    <RegistrationErrorIllustration
+      aria-hidden={true}
+      data-testid="CheckStatus_ERROR_ICON"
+    />
+  ),
 };
 
 export const CheckStatus = ({
@@ -53,12 +61,14 @@ export const CheckStatus = ({
       )
     }
   >
-    <Title
-      isCentered={true}
-      isSubtextSecondary={true}
-      size="medium"
-      title={title}
-      subtext={description}
-    />
+    <div role="status" aria-busy={status === "loading"}>
+      <Title
+        isCentered={true}
+        isSubtextSecondary={true}
+        size="medium"
+        title={title}
+        subtext={description}
+      />
+    </div>
   </StepMessage>
 );
