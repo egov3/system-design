@@ -22,7 +22,7 @@ export interface IDropdownSelectProps extends ILangProps {
   name: string;
   options: IDropdownSelectItem[];
   selectedOption: string;
-  setSelectedOption: (value: string) => void;
+  setSelectedOption?: (value: string) => void;
   disabled?: boolean;
   error?: boolean;
   isWithSearch?: boolean;
@@ -63,7 +63,7 @@ export const DropdownSelect = ({
   };
 
   const handleSelect = (value: string) => {
-    setSelectedOption(value);
+    setSelectedOption?.(value);
     close();
   };
 

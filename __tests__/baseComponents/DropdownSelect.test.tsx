@@ -123,4 +123,23 @@ describe("DropdownSelect", () => {
 
     expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
   });
+
+  it("(8) Should work without setSelectedOption", () => {
+    render(
+      <DropdownSelect
+        labelText="Select document type"
+        name="Document type"
+        options={options}
+        selectedOption=""
+        lang="ru"
+      />,
+    );
+
+    fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
+    fireEvent.click(screen.getByText("Passport"));
+
+    expect(
+      screen.queryByTestId("DropdownSelect_PANEL"),
+    ).not.toBeInTheDocument();
+  });
 });
