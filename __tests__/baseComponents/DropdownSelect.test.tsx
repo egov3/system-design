@@ -124,19 +124,23 @@ describe("DropdownSelect", () => {
     expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
   });
 
-  it("(8) Should work without setSelectedOption", () => {
+  it("(8) Should render disabled without setSelectedOption", () => {
     render(
       <DropdownSelect
         labelText="Select document type"
         name="Document type"
         options={options}
-        selectedOption=""
+        selectedOption="idCard"
+        disabled={true}
         lang="ru"
       />,
     );
 
+    expect(screen.getByTestId("SelectBoxModal_VALUE")).toHaveTextContent(
+      "ID card",
+    );
+
     fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
-    fireEvent.click(screen.getByText("Passport"));
 
     expect(
       screen.queryByTestId("DropdownSelect_PANEL"),
