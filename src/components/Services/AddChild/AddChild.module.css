@@ -1,0 +1,17 @@
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  gap: 16px;
+  width: 100%;
+}
+
+.addChildBtn {
+  flex-shrink: 0;
+}
+
+.description {
+  color: var(--text-secondary);
+  white-space: pre-line;
+}
