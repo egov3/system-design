@@ -99,7 +99,7 @@ export const DropdownSelect = ({
       <SelectBoxButton
         labelText={labelText}
         modalValue={selectedLabel}
-        disabled={disabled}
+        disabled={disabled || !setSelectedOption}
         error={error}
         isOpen={isOpen}
         lang={lang}
