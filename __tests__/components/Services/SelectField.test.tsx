@@ -1,9 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
+import type { ILangProps } from "~interfaces/common";
+
 import { SelectField } from "~components";
 
+const lang: ILangProps["lang"] = "ru";
+
 const createProps = () => ({
-  lang: "ru" as const,
+  lang,
   label: "Регион*",
   title: "Выберите регион",
   name: "region",
@@ -36,5 +40,13 @@ describe("SelectField", () => {
     fireEvent.click(screen.getByRole("button", { name: "Закрыть" }));
     expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
     expect(props.onConfirm).not.toHaveBeenCalled();
+  });
+
+  it("(3) Should not open the list when disabled", () => {
+    render(<SelectField {...createProps()} isDisabled={true} />);
+    const field = screen.getByRole("button", { name: "Регион* Астана" });
+    expect(field).toBeDisabled();
+    fireEvent.click(field);
+    expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
   });
 });
