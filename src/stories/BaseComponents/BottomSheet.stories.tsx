@@ -3,6 +3,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import { useState } from "react";
+import { fn } from "storybook/test";
 
 import { BottomSheet, Button } from "~baseComponents";
 
@@ -14,7 +15,12 @@ const BottomSheetWithState: React.FC<BottomSheetProps> = (args) => {
   return isOpen ? (
     <BottomSheet {...args} setIsOpen={setIsOpen} />
   ) : (
-    <Button onClick={() => setIsOpen(true)} size="small" variant="tinted">
+    <Button
+      aria-label="Открыть"
+      onClick={() => setIsOpen(true)}
+      size="small"
+      variant="tinted"
+    >
       Открыть
     </Button>
   );
@@ -44,7 +50,9 @@ const meta: Meta<typeof BottomSheet> = {
     layout: "fullscreen",
   },
   decorators: [PhoneFrame],
+  argTypes: { isInPortal: { control: false } },
   args: {
+    lang: "ru",
     variant: "small",
     title: "BottomSheet Title",
     children: <div style={{ padding: 16 }}>BottomSheet content</div>,
@@ -65,6 +73,13 @@ export const Large: Story = {
     children: (
       <div style={{ padding: 16, height: 400 }}>Large BottomSheet content</div>
     ),
+  },
+};
+
+export const WithFooterButtons: Story = {
+  args: {
+    title: "BottomSheet with footer buttons",
+    footerButtons: [{ text: "Выбрать", onClick: fn() }],
   },
 };
 

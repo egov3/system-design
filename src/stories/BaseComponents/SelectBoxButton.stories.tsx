@@ -68,7 +68,6 @@ const InteractiveSelectBoxButton = (
         disabled={args.disabled}
         error={args.error}
         modalValue={selectedOption}
-        lang={args.lang}
         handleClick={() => {
           setIsOpen(!isOpen);
         }}
@@ -112,7 +111,6 @@ export const SelectBoxButtonPreselectedValue: Story = {
   args: {
     disabled: false,
     error: false,
-    lang: "ru",
     labelText: "Very long Select Box Button label text that might overflow",
   },
   render: (args) => (
@@ -124,7 +122,6 @@ export const SelectBoxButtonWithError: Story = {
   args: {
     disabled: false,
     error: true,
-    lang: "ru",
     labelText: "Select Box Button",
   },
   render: (args) => (
@@ -136,7 +133,6 @@ export const SelectBoxButtonEmptyValue: Story = {
   args: {
     disabled: false,
     error: false,
-    lang: "ru",
     labelText: "Select Box Button",
   },
   render: (args) => (
@@ -148,7 +144,6 @@ export const SelectBoxButtonDisabled: Story = {
   args: {
     disabled: true,
     error: false,
-    lang: "ru",
     labelText: "Select Box Button",
   },
   render: (args) => (

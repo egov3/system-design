@@ -193,6 +193,7 @@ export const Calendar = ({
   if (isMobile) {
     return (
       <BottomSheet
+        lang={lang}
         variant="small"
         title={modalTitle}
         setIsOpen={(nextIsOpen) => {

@@ -102,7 +102,6 @@ export const DropdownSelect = ({
         disabled={disabled || !setSelectedOption}
         error={error}
         isOpen={isOpen}
-        lang={lang}
         handleClick={() => {
           if (isOpen) {
             close();

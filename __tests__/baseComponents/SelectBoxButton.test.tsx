@@ -13,7 +13,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={false}
-        lang="en"
       />,
     );
 
@@ -29,7 +28,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={false}
-        lang="en"
       />,
     );
 
@@ -48,7 +46,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={true}
-        lang="en"
       />,
     );
 
@@ -64,16 +61,15 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         isOpen={true}
-        lang="en"
       />,
     );
 
-    expect(screen.getByTestId("SelectBoxModal_BUTTON")).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "SelectBox" })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
-    expect(screen.getByTestId("SelectBoxModal_CHEVRON_ICON")).toHaveClass(
-      "chevronIconOpen",
-    );
+    const chevron = screen.getByTestId("SelectBoxModal_CHEVRON_ICON");
+    expect(chevron).toHaveClass("chevronIconOpen");
+    expect(chevron).toHaveAttribute("aria-hidden", "true");
   });
 });

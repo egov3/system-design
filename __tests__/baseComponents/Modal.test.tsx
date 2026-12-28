@@ -121,10 +121,7 @@ describe("Modal", () => {
     );
 
     expect(screen.getByTestId("ModalClose_ICON")).toBeInTheDocument();
-    const closeButton = screen.getByTestId("ModalHeaderBtn_CLOSE");
-    expect(closeButton).toBeInTheDocument();
-
-    fireEvent.click(closeButton);
+    fireEvent.click(screen.getByRole("button", { name: "Закрыть" }));
     expect(mockSetOpen).toHaveBeenCalledWith(false);
   });
 

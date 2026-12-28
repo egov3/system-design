@@ -26,7 +26,6 @@ import { ProfileHealthGeneral } from "./Profile/ProfileHealthGeneral";
 import { SetUpAccess } from "./Profile/SetUpAccess";
 import { ScreenMessage } from "./ScreenMessage";
 import { SearchBar } from "./SearchBar";
-import { SelectBoxButton } from "./SelectBoxButton";
 import { ConsentCheckbox } from "./Services/ConsentCheckbox";
 import { ContactFields } from "./Services/ContactFields";
 import { EDSPrecheck } from "./Services/EDS/EDSPrecheck";
@@ -52,7 +51,6 @@ export const i18n = {
   Modal,
   PaymentCheckFailure,
   PaymentCheckSuccess,
-  SelectBoxButton,
   ErrorModal,
   SetUpAccess,
   ProfileHealthGeneral,

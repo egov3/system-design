@@ -81,4 +81,62 @@ describe("BottomSheet", () => {
       ).not.toBeInTheDocument();
     });
   });
+
+  it("(6) Should render footer buttons below the body and call onClick", () => {
+    const onClick = jest.fn();
+    render(
+      <BottomSheet
+        variant="small"
+        title="Sheet Title"
+        setIsOpen={jest.fn()}
+        footerButtons={[{ text: "Выбрать", onClick }]}
+      >
+        <p>BottomSheet content</p>
+      </BottomSheet>,
+    );
+
+    const button = screen.getByRole("button", { name: "Выбрать" });
+    expect(screen.getByTestId("BottomSheet_BODY")).not.toContainElement(button);
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("(7) Should render in document.body when isInPortal is passed", () => {
+    const { container } = render(
+      <BottomSheet
+        variant="small"
+        title="Sheet Title"
+        setIsOpen={jest.fn()}
+        isInPortal={true}
+      >
+        <p>BottomSheet content</p>
+      </BottomSheet>,
+    );
+
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByTestId("Overlay_WRAP").parentElement).toBe(
+      document.body,
+    );
+  });
+
+  it("(8) Should be a dialog named by its title with a named close button", () => {
+    const setIsOpen = jest.fn();
+    render(
+      <BottomSheet
+        variant="small"
+        title="Sheet Title"
+        setIsOpen={setIsOpen}
+        lang="ru"
+      >
+        <p>BottomSheet content</p>
+      </BottomSheet>,
+    );
+
+    expect(screen.getByRole("dialog", { name: "Sheet Title" })).toHaveAttribute(
+      "aria-modal",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Закрыть" }));
+    expect(setIsOpen).toHaveBeenCalledWith(false);
+  });
 });
