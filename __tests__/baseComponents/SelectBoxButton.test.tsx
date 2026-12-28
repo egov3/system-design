@@ -68,12 +68,12 @@ describe("SelectBox", () => {
       />,
     );
 
-    expect(screen.getByTestId("SelectBoxModal_BUTTON")).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "SelectBox" })).toHaveAttribute(
       "aria-expanded",
       "true",
     );
-    expect(screen.getByTestId("SelectBoxModal_CHEVRON_ICON")).toHaveClass(
-      "chevronIconOpen",
-    );
+    const chevron = screen.getByTestId("SelectBoxModal_CHEVRON_ICON");
+    expect(chevron).toHaveClass("chevronIconOpen");
+    expect(chevron).toHaveAttribute("aria-hidden", "true");
   });
 });

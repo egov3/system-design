@@ -132,6 +132,7 @@ export const Modal = ({
             )}
             {header?.isClosable && (
               <button
+                aria-label={i18n.Common.CloseBtn[lang]}
                 className={styles.posRight}
                 type="button"
                 data-testid="ModalHeaderBtn_CLOSE"

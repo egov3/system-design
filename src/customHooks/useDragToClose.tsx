@@ -18,7 +18,7 @@ interface IDragToClose {
     onPointerUp: (event: PointerEvent<HTMLDivElement>) => void;
     style: { touchAction: "none" };
   };
-  sheetRef: RefObject<HTMLDivElement | null>;
+  sheetRef: RefObject<HTMLDialogElement | null>;
 }
 
 /* Note Drag the grabber to translate the sheet 1:1 with the finger; on release,
@@ -26,7 +26,7 @@ interface IDragToClose {
 export const useDragToClose = (
   setIsOpen: Dispatch<SetStateAction<boolean>>,
 ): IDragToClose => {
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLDialogElement>(null);
   const dragStartY = useRef<number | null>(null);
 
   const setOffset = (px: number, animate: boolean): void => {

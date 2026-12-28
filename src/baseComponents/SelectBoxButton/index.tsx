@@ -3,7 +3,6 @@ import { ChevronDownSmallIcon } from "@egov3/graphics/Basic/ChevronDownSmall";
 
 import type { ILangProps } from "~interfaces/common";
 
-import { i18n } from "~constants/i18n";
 import { joinClasses } from "~utils/joinClasses";
 
 import { Typography } from "../Typography";
@@ -25,7 +24,6 @@ export const SelectBoxButton = ({
   error,
   modalValue,
   isOpen = false,
-  lang,
 }: ISelectBoxProps) => {
   const hasValue = modalValue && modalValue.length > 0;
 
@@ -65,7 +63,7 @@ export const SelectBoxButton = ({
         )}
       </div>
       <ChevronDownSmallIcon
-        aria-label={i18n.SelectBoxButton.AriaExpandButton[lang]}
+        aria-hidden={true}
         className={joinClasses(
           styles.chevronIcon,
           isOpen && styles.chevronIconOpen,
