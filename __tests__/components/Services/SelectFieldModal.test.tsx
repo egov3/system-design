@@ -68,4 +68,26 @@ describe("SelectFieldModal", () => {
       expect(screen.getAllByTestId("RadioGroupItem_TEXT")).toHaveLength(2),
     );
   });
+
+  it("(4) Should open a small sheet for a short list and a large one from 10 options", () => {
+    const { rerender } = render(
+      <SelectFieldModal {...defaultProps} isMobile={true} />,
+    );
+    const sheet = screen.getByRole("dialog", { name: "Title" });
+    expect(sheet).toHaveClass("smallVariant");
+    expect(screen.getByRole("button", { name: "Закрыть" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Выбрать" })).toBeDisabled();
+
+    rerender(
+      <SelectFieldModal
+        {...defaultProps}
+        isMobile={true}
+        options={Array.from({ length: 10 }, (_, index) => ({
+          value: String(index),
+          label: `Option ${index}`,
+        }))}
+      />,
+    );
+    expect(sheet).toHaveClass("largeVariant");
+  });
 });
