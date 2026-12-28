@@ -1,0 +1,40 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+
+import { SelectField } from "~components";
+
+const createProps = () => ({
+  lang: "ru" as const,
+  label: "Регион*",
+  title: "Выберите регион",
+  name: "region",
+  options: [
+    { value: "71", label: "Астана" },
+    { value: "75", label: "Алматы" },
+  ],
+  selected: "71",
+  onConfirm: jest.fn(),
+});
+
+describe("SelectField", () => {
+  it("(1) Should show the selected label, confirm a new option and close", () => {
+    const props = createProps();
+    render(<SelectField {...props} />);
+    expect(screen.getByTestId("SelectBoxModal_VALUE")).toHaveTextContent(
+      "Астана",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Регион* Астана" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Алматы" }));
+    fireEvent.click(screen.getByRole("button", { name: "Выбрать" }));
+    expect(props.onConfirm).toHaveBeenCalledWith("75");
+    expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
+  });
+
+  it("(2) Should close without confirming", () => {
+    const props = createProps();
+    render(<SelectField {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Регион* Астана" }));
+    fireEvent.click(screen.getByRole("button", { name: "Закрыть" }));
+    expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
+    expect(props.onConfirm).not.toHaveBeenCalled();
+  });
+});

@@ -111,6 +111,8 @@ export type {
 export { S022OfferTable } from "./Services/S022/S022OfferTable";
 export type { ISectionTitleProps } from "./Services/SectionTitle";
 export { SectionTitle } from "./Services/SectionTitle";
+export type { ISelectFieldProps } from "./Services/SelectField";
+export { SelectField } from "./Services/SelectField";
 export type { ISelectFieldModalProps } from "./Services/SelectFieldModal";
 export { SelectFieldModal } from "./Services/SelectFieldModal";
 export { ServiceCardComponent } from "./Services/ServiceCardComponent";
