@@ -13,7 +13,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={false}
-        lang="en"
       />,
     );
 
@@ -29,7 +28,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={false}
-        lang="en"
       />,
     );
 
@@ -48,7 +46,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         error={true}
-        lang="en"
       />,
     );
 
@@ -64,7 +61,6 @@ describe("SelectBox", () => {
         labelText="SelectBox"
         disabled={false}
         isOpen={true}
-        lang="en"
       />,
     );
 

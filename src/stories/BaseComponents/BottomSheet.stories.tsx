@@ -50,7 +50,9 @@ const meta: Meta<typeof BottomSheet> = {
     layout: "fullscreen",
   },
   decorators: [PhoneFrame],
+  argTypes: { isInPortal: { control: false } },
   args: {
+    lang: "ru",
     variant: "small",
     title: "BottomSheet Title",
     children: <div style={{ padding: 16 }}>BottomSheet content</div>,
