@@ -84,4 +84,12 @@ export const MobileShortList: Story = {
     options: meta.args.options.slice(0, 3),
   },
 };
-export const DesktopDisabled: Story = { args: { isDisabled: true } };
+export const DesktopDisabled: Story = {
+  args: { isDisabled: true, selected: "4" },
+};
+export const DesktopError: Story = {
+  args: {
+    selected: "0",
+    errorText: "В выбранном регионе нет ЦОНов. Выберите другой регион.",
+  },
+};

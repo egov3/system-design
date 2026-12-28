@@ -45,6 +45,11 @@
   color: var(--text-primary);
 }
 
+.selectContainer:disabled .label,
+.selectContainer:disabled .selectText {
+  color: var(--text-disabled-color);
+}
+
 .textOverflow {
   overflow: hidden;
   text-overflow: ellipsis;

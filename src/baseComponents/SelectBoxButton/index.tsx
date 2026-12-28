@@ -15,6 +15,7 @@ export interface ISelectBoxProps extends Partial<ILangProps> {
   error?: boolean;
   modalValue?: string;
   isOpen?: boolean;
+  "aria-describedby"?: string;
 }
 
 export const SelectBoxButton = ({
@@ -24,6 +25,7 @@ export const SelectBoxButton = ({
   error,
   modalValue,
   isOpen = false,
+  "aria-describedby": ariaDescribedBy,
 }: ISelectBoxProps) => {
   const hasValue = modalValue && modalValue.length > 0;
 
@@ -34,6 +36,7 @@ export const SelectBoxButton = ({
       className={styles.selectContainer}
       disabled={disabled}
       aria-expanded={isOpen}
+      aria-describedby={ariaDescribedBy}
       onClick={handleClick}
     >
       <div data-testid="SelectBoxModal_TITLE" className={styles.labelWrapper}>
@@ -62,15 +65,17 @@ export const SelectBoxButton = ({
           </Typography>
         )}
       </div>
-      <ChevronDownSmallIcon
-        aria-hidden={true}
-        className={joinClasses(
-          styles.chevronIcon,
-          isOpen && styles.chevronIconOpen,
-        )}
-        fill="var(--icon-secondary-color)"
-        data-testid="SelectBoxModal_CHEVRON_ICON"
-      />
+      {!disabled && (
+        <ChevronDownSmallIcon
+          aria-hidden={true}
+          className={joinClasses(
+            styles.chevronIcon,
+            isOpen && styles.chevronIconOpen,
+          )}
+          fill="var(--icon-secondary-color)"
+          data-testid="SelectBoxModal_CHEVRON_ICON"
+        />
+      )}
     </button>
   );
 };
