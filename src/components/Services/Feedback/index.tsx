@@ -155,6 +155,7 @@ export const Feedback = ({
   if (isMobile) {
     return (
       <BottomSheet
+        lang={lang}
         title={langDic.TitleRating[lang]}
         setIsOpen={setOpen}
         variant="small"

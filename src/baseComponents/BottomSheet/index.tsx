@@ -29,21 +29,19 @@ export interface IBottomSheetProps extends Partial<ILangProps> {
   isInPortal?: boolean;
 }
 
-const EMPTY_FOOTER_BUTTONS: IFooterButtonsItem[] = [];
-
 export const BottomSheet = ({
   children,
   title,
   setIsOpen,
   variant,
   classNames,
-  footerButtons = EMPTY_FOOTER_BUTTONS,
+  footerButtons,
   isInPortal = false,
   lang,
 }: IBottomSheetProps): React.ReactNode => {
   const titleId = useId();
   const { grabberProps, sheetRef } = useDragToClose(setIsOpen);
-  const hasFooter = footerButtons.length > 0;
+  const hasFooter = !!footerButtons?.length;
 
   const sheet = (
     <Overlay>

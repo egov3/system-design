@@ -8,7 +8,7 @@ import { joinClasses } from "~utils/joinClasses";
 import { Typography } from "../Typography";
 import styles from "./SelectBoxButton.module.css";
 
-export interface ISelectBoxProps extends ILangProps {
+export interface ISelectBoxProps extends Partial<ILangProps> {
   labelText?: string;
   handleClick: () => void;
   disabled: boolean;
