@@ -65,7 +65,6 @@ const mobileStory = {
 };
 
 export const Desktop: Story = {};
-
 export const DesktopShortList: Story = {
   args: {
     isWithSearch: false,
@@ -73,12 +72,10 @@ export const DesktopShortList: Story = {
     options: meta.args.options.slice(0, 3),
   },
 };
-
 export const MobileWithSearch: Story = {
   ...mobileStory,
   args: { isMobile: true },
 };
-
 export const MobileShortList: Story = {
   ...mobileStory,
   args: {
@@ -87,5 +84,4 @@ export const MobileShortList: Story = {
     options: meta.args.options.slice(0, 3),
   },
 };
-
 export const DesktopDisabled: Story = { args: { isDisabled: true } };

@@ -32,7 +32,6 @@ describe("SelectField", () => {
     expect(props.onConfirm).toHaveBeenCalledWith("75");
     expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
   });
-
   it("(2) Should close without confirming", () => {
     const props = createProps();
     render(<SelectField {...props} />);
@@ -41,7 +40,6 @@ describe("SelectField", () => {
     expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
     expect(props.onConfirm).not.toHaveBeenCalled();
   });
-
   it("(3) Should not open the list when disabled", () => {
     render(<SelectField {...createProps()} isDisabled={true} />);
     const field = screen.getByRole("button", { name: "Регион* Астана" });

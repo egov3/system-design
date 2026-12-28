@@ -30,7 +30,9 @@ export const SelectField = ({
         modalValue={options.find(({ value }) => value === selected)?.label}
         disabled={isDisabled}
         isOpen={isOpen}
-        handleClick={() => setIsOpen(true)}
+        handleClick={() => {
+          setIsOpen(true);
+        }}
       />
       {isOpen && (
         <SelectFieldModal
@@ -39,7 +41,9 @@ export const SelectField = ({
             onConfirm(value);
             setIsOpen(false);
           }}
-          onClose={() => setIsOpen(false)}
+          onClose={() => {
+            setIsOpen(false);
+          }}
         />
       )}
     </>
