@@ -122,7 +122,11 @@ export const SelectFieldModal = ({
     return (
       <BottomSheet
         title={title}
-        variant={options.length >= LARGE_SHEET_MIN_OPTIONS ? "large" : "small"}
+        variant={
+          isWithSearch || options.length >= LARGE_SHEET_MIN_OPTIONS
+            ? "large"
+            : "small"
+        }
         setIsOpen={onClose}
         footerButtons={footerButtons}
         isInPortal={true}
