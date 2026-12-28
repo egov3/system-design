@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 
 import { SelectFieldModal } from "~components";
 
@@ -67,5 +73,34 @@ describe("SelectFieldModal", () => {
     await waitFor(() =>
       expect(screen.getAllByTestId("RadioGroupItem_TEXT")).toHaveLength(2),
     );
+  });
+
+  it("(4) Should open a short list in a mobile sheet and close it", () => {
+    render(<SelectFieldModal {...defaultProps} isMobile={true} />);
+    const sheet = screen.getByRole("dialog", { name: "Title" });
+    expect(within(sheet).getAllByRole("radio")).toHaveLength(2);
+
+    fireEvent.click(within(sheet).getByRole("button", { name: "Закрыть" }));
+    expect(defaultProps.onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("(5) Should confirm an option from a long list in a mobile sheet", () => {
+    render(
+      <SelectFieldModal
+        {...defaultProps}
+        isMobile={true}
+        options={Array.from({ length: 10 }, (_, index) => ({
+          value: String(index),
+          label: `Option ${index}`,
+        }))}
+      />,
+    );
+    const sheet = screen.getByRole("dialog", { name: "Title" });
+    const confirmBtn = within(sheet).getByRole("button", { name: "Выбрать" });
+    expect(confirmBtn).toBeDisabled();
+
+    fireEvent.click(within(sheet).getByRole("radio", { name: "Option 9" }));
+    fireEvent.click(confirmBtn);
+    expect(defaultProps.onConfirm).toHaveBeenCalledWith("9");
   });
 });

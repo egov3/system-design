@@ -10,9 +10,18 @@ const longOptions = Array.from({ length: 16 }, (_, i) => ({
   hintText: i % 2 ? "Снят с учёта" : "Действующий",
 }));
 
+const mobileStory = {
+  globals: { viewport: { value: "mobile2" } },
+  parameters: {
+    layout: "fullscreen",
+    docs: { story: { inline: false, height: "852px" } },
+  },
+};
+
 const meta = {
   title: "Components/Services/SelectFieldModal",
   component: SelectFieldModal,
+  argTypes: { isMobile: { control: false } },
   decorators: [
     (Story, { parameters }) => (
       <div
@@ -69,4 +78,38 @@ export const Empty: Story = {
     isFixedHeight: true,
   },
   parameters: { storyHeight: "1000px" },
+};
+
+export const MobileShortList: Story = {
+  ...mobileStory,
+  args: { name: "vehicleMobileShortList", isMobile: true },
+};
+
+export const MobileLongList: Story = {
+  ...mobileStory,
+  args: {
+    name: "vehicleMobileLongList",
+    options: longOptions,
+    isMobile: true,
+  },
+};
+
+export const MobileWithSearch: Story = {
+  ...mobileStory,
+  args: {
+    name: "vehicleMobileWithSearch",
+    options: longOptions,
+    isWithSearch: true,
+    isMobile: true,
+  },
+};
+
+export const MobileEmpty: Story = {
+  ...mobileStory,
+  args: {
+    name: "vehicleMobileEmpty",
+    options: [],
+    isWithSearch: true,
+    isMobile: true,
+  },
 };
