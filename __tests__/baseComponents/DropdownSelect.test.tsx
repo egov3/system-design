@@ -123,4 +123,25 @@ describe("DropdownSelect", () => {
 
     expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
   });
+
+  it("(8) Should open panel above the trigger when there is no space below", () => {
+    renderDropdownSelect();
+
+    screen.getByTestId("DropdownSelect_WRAPPER").getBoundingClientRect = () =>
+      ({
+        top: window.innerHeight - 100,
+        bottom: window.innerHeight - 50,
+      }) as DOMRect;
+    const offsetHeight = jest
+      .spyOn(HTMLElement.prototype, "offsetHeight", "get")
+      .mockReturnValue(200);
+
+    fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
+
+    expect(screen.getByTestId("DropdownSelect_PANEL").style.bottom).toBe(
+      "92px",
+    );
+
+    offsetHeight.mockRestore();
+  });
 });
