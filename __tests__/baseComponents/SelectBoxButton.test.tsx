@@ -12,7 +12,6 @@ describe("SelectBox", () => {
         modalValue=""
         labelText="SelectBox"
         disabled={false}
-        error={false}
       />,
     );
 
@@ -27,7 +26,6 @@ describe("SelectBox", () => {
         modalValue="select value"
         labelText="SelectBox"
         disabled={false}
-        error={false}
       />,
     );
 
@@ -71,5 +69,20 @@ describe("SelectBox", () => {
     const chevron = screen.getByTestId("SelectBoxModal_CHEVRON_ICON");
     expect(chevron).toHaveClass("chevronIconOpen");
     expect(chevron).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("(5) Should link the hint text to the button", () => {
+    render(
+      <SelectBoxButton
+        labelText="Регион"
+        modalValue="Астана"
+        disabled={false}
+        hintText="Подсказка"
+        handleClick={jest.fn()}
+      />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Регион Астана" }),
+    ).toHaveAccessibleDescription("Подсказка");
   });
 });

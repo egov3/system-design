@@ -66,7 +66,8 @@ const InteractiveSelectBoxButton = (
       <SelectBoxButton
         labelText={args.labelText}
         disabled={args.disabled}
-        error={args.error}
+        isError={args.isError}
+        hintText={args.hintText}
         modalValue={selectedOption}
         handleClick={() => {
           setIsOpen(!isOpen);
@@ -110,7 +111,6 @@ const InteractiveSelectBoxButton = (
 export const SelectBoxButtonPreselectedValue: Story = {
   args: {
     disabled: false,
-    error: false,
     labelText: "Very long Select Box Button label text that might overflow",
   },
   render: (args) => (
@@ -121,8 +121,31 @@ export const SelectBoxButtonPreselectedValue: Story = {
 export const SelectBoxButtonWithError: Story = {
   args: {
     disabled: false,
-    error: true,
+    isError: true,
     labelText: "Select Box Button",
+  },
+  render: (args) => (
+    <InteractiveSelectBoxButton isPreselected={true} {...args} />
+  ),
+};
+
+export const SelectBoxButtonWithHint: Story = {
+  args: {
+    disabled: false,
+    labelText: "Select Box Button",
+    hintText: "Hint text",
+  },
+  render: (args) => (
+    <InteractiveSelectBoxButton isPreselected={true} {...args} />
+  ),
+};
+
+export const SelectBoxButtonWithErrorHint: Story = {
+  args: {
+    disabled: false,
+    isError: true,
+    labelText: "Select Box Button",
+    hintText: "Error text",
   },
   render: (args) => (
     <InteractiveSelectBoxButton isPreselected={true} {...args} />
@@ -132,7 +155,6 @@ export const SelectBoxButtonWithError: Story = {
 export const SelectBoxButtonEmptyValue: Story = {
   args: {
     disabled: false,
-    error: false,
     labelText: "Select Box Button",
   },
   render: (args) => (
@@ -143,7 +165,6 @@ export const SelectBoxButtonEmptyValue: Story = {
 export const SelectBoxButtonDisabled: Story = {
   args: {
     disabled: true,
-    error: false,
     labelText: "Select Box Button",
   },
   render: (args) => (

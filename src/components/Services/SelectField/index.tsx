@@ -12,11 +12,15 @@ export interface ISelectFieldProps extends Omit<
 > {
   label: string;
   isDisabled?: boolean;
+  hintText?: string;
+  isError?: boolean;
 }
 
 export const SelectField = ({
   label,
   isDisabled = false,
+  hintText,
+  isError,
   onConfirm,
   ...modalProps
 }: ISelectFieldProps) => {
@@ -29,6 +33,8 @@ export const SelectField = ({
         labelText={label}
         modalValue={options.find(({ value }) => value === selected)?.label}
         disabled={isDisabled}
+        isError={isError}
+        hintText={hintText}
         isOpen={isOpen}
         handleClick={() => {
           setIsOpen(true);

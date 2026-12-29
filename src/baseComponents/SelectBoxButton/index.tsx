@@ -1,5 +1,6 @@
 // src/baseComponents/SelectBoxButton/index.tsx
 import { ChevronDownSmallIcon } from "@egov3/graphics/Basic/ChevronDownSmall";
+import { useId } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -12,9 +13,12 @@ export interface ISelectBoxProps extends Partial<ILangProps> {
   labelText?: string;
   handleClick: () => void;
   disabled: boolean;
+  /** @deprecated use isError */
   error?: boolean;
+  isError?: boolean;
   modalValue?: string;
   isOpen?: boolean;
+  hintText?: string;
 }
 
 export const SelectBoxButton = ({
@@ -22,18 +26,22 @@ export const SelectBoxButton = ({
   labelText,
   disabled,
   error,
+  isError = error,
   modalValue,
   isOpen = false,
+  hintText,
 }: ISelectBoxProps) => {
+  const hintId = useId();
   const hasValue = modalValue && modalValue.length > 0;
 
-  return (
+  const button = (
     <button
       type="button"
       data-testid="SelectBoxModal_BUTTON"
       className={styles.selectContainer}
       disabled={disabled}
       aria-expanded={isOpen}
+      aria-describedby={hintText ? hintId : undefined}
       onClick={handleClick}
     >
       <div data-testid="SelectBoxModal_TITLE" className={styles.labelWrapper}>
@@ -43,7 +51,7 @@ export const SelectBoxButton = ({
           data-testid="SelectBoxModal_LABEL"
           className={joinClasses(
             styles.textOverflow,
-            error ? styles.errorLabel : styles.label,
+            isError ? styles.errorLabel : styles.label,
           )}
           aria-label={labelText}
         >
@@ -68,9 +76,30 @@ export const SelectBoxButton = ({
           styles.chevronIcon,
           isOpen && styles.chevronIconOpen,
         )}
-        fill="var(--icon-secondary-color)"
+        fill={
+          disabled
+            ? "var(--icon-disabled-color)"
+            : "var(--icon-secondary-color)"
+        }
         data-testid="SelectBoxModal_CHEVRON_ICON"
       />
     </button>
+  );
+
+  return (
+    <div className={styles.wrapper} data-testid="SelectBoxModal_WRAPPER">
+      {button}
+      {hintText && (
+        <Typography
+          tag="span"
+          fontClass="caption1Regular"
+          id={hintId}
+          className={isError ? styles.errorHint : styles.hintText}
+          data-testid="SelectBoxModal_HINT"
+        >
+          {hintText}
+        </Typography>
+      )}
+    </div>
   );
 };
