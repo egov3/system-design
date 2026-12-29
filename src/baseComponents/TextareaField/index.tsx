@@ -101,10 +101,17 @@ export const TextareaField = forwardRef<
       hintText={hintText}
       isError={isError}
     >
-      {({ handleFocus, handleBlur, isShowPlaceholder, handleChange }) => (
+      {({
+        handleFocus,
+        handleBlur,
+        isShowPlaceholder,
+        handleChange,
+        hintId,
+      }) => (
         <textarea
           data-testid="TextAreaField_TEXTAREA"
           ref={setTextareaRef}
+          aria-describedby={hintId}
           {...htmlProps}
           id={id}
           value={value}

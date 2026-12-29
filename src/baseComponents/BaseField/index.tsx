@@ -1,7 +1,7 @@
 import type React from "react";
 
 import { ClearIcon } from "@egov3/graphics/General/Clear";
-import { forwardRef, type JSX, useState } from "react";
+import { forwardRef, type JSX, useId, useState } from "react";
 
 import { joinClasses } from "~utils/joinClasses";
 
@@ -29,6 +29,7 @@ export interface IBaseFieldProps<
     isFocused: boolean;
     isShowLabel: boolean;
     isShowPlaceholder: boolean;
+    hintId?: string;
     handleFocus: () => void;
     handleBlur: () => void;
     handleChange: (event: React.ChangeEvent<T>) => void;
@@ -59,6 +60,7 @@ const BaseFieldInner = <T extends HTMLInputElement | HTMLTextAreaElement>(
   }: IBaseFieldProps<T>,
   ref: React.Ref<HTMLDivElement>,
 ) => {
+  const hintId = useId();
   const [localFocused, setLocalFocused] = useState(false);
   const isFocused = controlledFocused ?? localFocused;
 
@@ -131,6 +133,7 @@ const BaseFieldInner = <T extends HTMLInputElement | HTMLTextAreaElement>(
               isFocused,
               isShowLabel: isLabelShown,
               isShowPlaceholder: isLabelPlaceholderShown,
+              hintId: hintText ? hintId : undefined,
               handleFocus,
               handleBlur,
               handleChange,
@@ -148,6 +151,7 @@ const BaseFieldInner = <T extends HTMLInputElement | HTMLTextAreaElement>(
       </div>
       {hintText && hintText.length > 0 && (
         <span
+          id={hintId}
           data-testid={`${dataTestid}_HINT_TEXT`}
           className={joinClasses(
             styles.hintText,

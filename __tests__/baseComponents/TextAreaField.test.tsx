@@ -132,4 +132,14 @@ describe("TextareaField", () => {
       "Textarea label",
     );
   });
+
+  it("(6) Should link hintText to the textarea", () => {
+    render(
+      <TextareaField id="textarea" aria-label="Comment" hintText="Hint text" />,
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Comment" }),
+    ).toHaveAccessibleDescription("Hint text");
+  });
 });

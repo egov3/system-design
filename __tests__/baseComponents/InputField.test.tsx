@@ -190,7 +190,7 @@ describe("InputField", () => {
     expect(() => fireEvent.click(clearIcon)).not.toThrow();
   });
 
-  it("(9) Should render hintText when provided", () => {
+  it("(9) Should show hintText and link it to the input", () => {
     render(
       <InputField
         id="input"
@@ -201,8 +201,9 @@ describe("InputField", () => {
       />,
     );
 
-    const hintText = screen.getByText("This is a hint text");
-    expect(hintText).toBeInTheDocument();
+    expect(
+      screen.getByRole("textbox", { name: "input field" }),
+    ).toHaveAccessibleDescription("This is a hint text");
   });
 
   it("(10) Should not render hintText when not provided", () => {

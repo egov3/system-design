@@ -73,10 +73,17 @@ export const InputField = forwardRef<HTMLInputElement, IInputFieldProps>(
         isError={isError}
         hintText={hintText}
       >
-        {({ handleFocus, handleBlur, isShowPlaceholder, handleChange }) => (
+        {({
+          handleFocus,
+          handleBlur,
+          isShowPlaceholder,
+          handleChange,
+          hintId,
+        }) => (
           <input
             data-testid="InputField_INPUT"
             ref={ref}
+            aria-describedby={hintId}
             {...htmlProps}
             id={id}
             value={value}
