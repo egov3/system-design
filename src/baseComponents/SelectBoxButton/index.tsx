@@ -26,7 +26,7 @@ export const SelectBoxButton = ({
   labelText,
   disabled,
   error,
-  isError = error,
+  isError,
   modalValue,
   isOpen = false,
   hintText,
@@ -51,7 +51,7 @@ export const SelectBoxButton = ({
           data-testid="SelectBoxModal_LABEL"
           className={joinClasses(
             styles.textOverflow,
-            isError ? styles.errorLabel : styles.label,
+            error || isError ? styles.errorLabel : styles.label,
           )}
           aria-label={labelText}
         >
@@ -95,7 +95,7 @@ export const SelectBoxButton = ({
         tag="span"
         fontClass="caption1Regular"
         id={hintId}
-        className={isError ? styles.errorHint : styles.hintText}
+        className={error || isError ? styles.errorHint : styles.hintText}
         data-testid="SelectBoxModal_HINT"
       >
         {hintText}
