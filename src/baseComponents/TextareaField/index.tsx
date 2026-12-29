@@ -112,6 +112,7 @@ export const TextareaField = forwardRef<
           data-testid="TextAreaField_TEXTAREA"
           ref={setTextareaRef}
           aria-describedby={hintId}
+          aria-invalid={isError || undefined}
           {...htmlProps}
           id={id}
           value={value}

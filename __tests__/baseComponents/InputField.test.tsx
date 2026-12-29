@@ -220,7 +220,7 @@ describe("InputField", () => {
     expect(hintText).not.toBeInTheDocument();
   });
 
-  it("(11) Should apply error class to label and hintText when error is true", () => {
+  it("(11) Should show the error state and mark the input as invalid", () => {
     render(
       <InputField
         id="input"
@@ -237,6 +237,7 @@ describe("InputField", () => {
 
     expect(label).toHaveClass("error");
     expect(hintText).toHaveClass("error");
+    expect(screen.getByRole("textbox", { name: "input field" })).toBeInvalid();
   });
 
   it("(12) Should not apply error class when error is false", () => {

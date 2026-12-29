@@ -142,4 +142,10 @@ describe("TextareaField", () => {
       screen.getByRole("textbox", { name: "Comment" }),
     ).toHaveAccessibleDescription("Hint text");
   });
+
+  it("(7) Should mark the textarea as invalid on error", () => {
+    render(<TextareaField id="textarea" aria-label="Comment" isError={true} />);
+
+    expect(screen.getByRole("textbox", { name: "Comment" })).toBeInvalid();
+  });
 });

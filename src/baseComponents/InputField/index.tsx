@@ -84,6 +84,7 @@ export const InputField = forwardRef<HTMLInputElement, IInputFieldProps>(
             data-testid="InputField_INPUT"
             ref={ref}
             aria-describedby={hintId}
+            aria-invalid={isError || undefined}
             {...htmlProps}
             id={id}
             value={value}
