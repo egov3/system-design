@@ -13,7 +13,9 @@ export interface ISelectBoxProps extends Partial<ILangProps> {
   labelText?: string;
   handleClick: () => void;
   disabled: boolean;
+  /** @deprecated use isError */
   error?: boolean;
+  isError?: boolean;
   modalValue?: string;
   isOpen?: boolean;
   hintText?: string;
@@ -24,6 +26,7 @@ export const SelectBoxButton = ({
   labelText,
   disabled,
   error,
+  isError = error,
   modalValue,
   isOpen = false,
   hintText,
@@ -48,7 +51,7 @@ export const SelectBoxButton = ({
           data-testid="SelectBoxModal_LABEL"
           className={joinClasses(
             styles.textOverflow,
-            error ? styles.errorLabel : styles.label,
+            isError ? styles.errorLabel : styles.label,
           )}
           aria-label={labelText}
         >
@@ -92,7 +95,7 @@ export const SelectBoxButton = ({
         tag="span"
         fontClass="caption1Regular"
         id={hintId}
-        className={error ? styles.errorHint : styles.hintText}
+        className={isError ? styles.errorHint : styles.hintText}
         data-testid="SelectBoxModal_HINT"
       >
         {hintText}

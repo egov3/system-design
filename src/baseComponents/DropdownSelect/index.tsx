@@ -100,7 +100,7 @@ export const DropdownSelect = ({
         labelText={labelText}
         modalValue={selectedLabel}
         disabled={disabled || !setSelectedOption}
-        error={error}
+        isError={error}
         isOpen={isOpen}
         handleClick={() => {
           if (isOpen) {

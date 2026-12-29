@@ -58,5 +58,8 @@ describe("SelectField", () => {
     expect(
       screen.getByRole("button", { name: "Регион* Астана" }),
     ).toHaveAccessibleDescription("Выберите регион");
+    expect(screen.getByTestId("SelectBoxModal_LABEL")).toHaveClass(
+      "errorLabel",
+    );
   });
 });

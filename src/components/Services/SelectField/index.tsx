@@ -33,7 +33,7 @@ export const SelectField = ({
         labelText={label}
         modalValue={options.find(({ value }) => value === selected)?.label}
         disabled={isDisabled}
-        error={isError}
+        isError={isError}
         hintText={hintText}
         isOpen={isOpen}
         handleClick={() => {

@@ -12,7 +12,6 @@ describe("SelectBox", () => {
         modalValue=""
         labelText="SelectBox"
         disabled={false}
-        error={false}
       />,
     );
 
@@ -27,7 +26,6 @@ describe("SelectBox", () => {
         modalValue="select value"
         labelText="SelectBox"
         disabled={false}
-        error={false}
       />,
     );
 
