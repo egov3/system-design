@@ -8,10 +8,12 @@
 
 .hintText {
   color: var(--text-secondary);
+  overflow-wrap: break-word;
 }
 
 .errorHint {
   color: var(--text-error);
+  overflow-wrap: break-word;
 }
 
 .selectContainer {

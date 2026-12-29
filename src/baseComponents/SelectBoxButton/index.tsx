@@ -70,36 +70,36 @@ export const SelectBoxButton = ({
           </Typography>
         )}
       </div>
-      {!disabled && (
-        <ChevronDownSmallIcon
-          aria-hidden={true}
-          className={joinClasses(
-            styles.chevronIcon,
-            isOpen && styles.chevronIconOpen,
-          )}
-          fill="var(--icon-secondary-color)"
-          data-testid="SelectBoxModal_CHEVRON_ICON"
-        />
-      )}
+      <ChevronDownSmallIcon
+        aria-hidden={true}
+        className={joinClasses(
+          styles.chevronIcon,
+          isOpen && styles.chevronIconOpen,
+        )}
+        fill={
+          disabled
+            ? "var(--icon-disabled-color)"
+            : "var(--icon-secondary-color)"
+        }
+        data-testid="SelectBoxModal_CHEVRON_ICON"
+      />
     </button>
   );
-
-  if (!hintText) {
-    return button;
-  }
 
   return (
     <div className={styles.wrapper} data-testid="SelectBoxModal_WRAPPER">
       {button}
-      <Typography
-        tag="span"
-        fontClass="caption1Regular"
-        id={hintId}
-        className={isError ? styles.errorHint : styles.hintText}
-        data-testid="SelectBoxModal_HINT"
-      >
-        {hintText}
-      </Typography>
+      {hintText && (
+        <Typography
+          tag="span"
+          fontClass="caption1Regular"
+          id={hintId}
+          className={isError ? styles.errorHint : styles.hintText}
+          data-testid="SelectBoxModal_HINT"
+        >
+          {hintText}
+        </Typography>
+      )}
     </div>
   );
 };

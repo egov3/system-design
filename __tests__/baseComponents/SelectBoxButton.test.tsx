@@ -71,22 +71,7 @@ describe("SelectBox", () => {
     expect(chevron).toHaveAttribute("aria-hidden", "true");
   });
 
-  it("(5) Should hide the arrow when the field is disabled", () => {
-    render(
-      <SelectBoxButton
-        labelText="Регион"
-        modalValue="Астана"
-        disabled={true}
-        handleClick={jest.fn()}
-      />,
-    );
-    expect(
-      screen.getByRole("button", { name: "Регион Астана" }),
-    ).toBeDisabled();
-    expect(screen.queryByTestId("SelectBoxModal_CHEVRON_ICON")).toBeNull();
-  });
-
-  it("(6) Should link the hint text to the button", () => {
+  it("(5) Should link the hint text to the button", () => {
     render(
       <SelectBoxButton
         labelText="Регион"
