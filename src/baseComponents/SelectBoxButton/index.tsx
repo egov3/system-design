@@ -1,5 +1,6 @@
 // src/baseComponents/SelectBoxButton/index.tsx
 import { ChevronDownSmallIcon } from "@egov3/graphics/Basic/ChevronDownSmall";
+import { useId } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -15,7 +16,7 @@ export interface ISelectBoxProps extends Partial<ILangProps> {
   error?: boolean;
   modalValue?: string;
   isOpen?: boolean;
-  "aria-describedby"?: string;
+  hintText?: string;
 }
 
 export const SelectBoxButton = ({
@@ -25,18 +26,19 @@ export const SelectBoxButton = ({
   error,
   modalValue,
   isOpen = false,
-  "aria-describedby": ariaDescribedBy,
+  hintText,
 }: ISelectBoxProps) => {
+  const hintId = useId();
   const hasValue = modalValue && modalValue.length > 0;
 
-  return (
+  const button = (
     <button
       type="button"
       data-testid="SelectBoxModal_BUTTON"
       className={styles.selectContainer}
       disabled={disabled}
       aria-expanded={isOpen}
-      aria-describedby={ariaDescribedBy}
+      aria-describedby={hintText ? hintId : undefined}
       onClick={handleClick}
     >
       <div data-testid="SelectBoxModal_TITLE" className={styles.labelWrapper}>
@@ -77,5 +79,24 @@ export const SelectBoxButton = ({
         />
       )}
     </button>
+  );
+
+  if (!hintText) {
+    return button;
+  }
+
+  return (
+    <div className={styles.wrapper} data-testid="SelectBoxModal_WRAPPER">
+      {button}
+      <Typography
+        tag="span"
+        fontClass="caption1Regular"
+        id={hintId}
+        className={error ? styles.errorHint : styles.hintText}
+        data-testid="SelectBoxModal_HINT"
+      >
+        {hintText}
+      </Typography>
+    </div>
   );
 };

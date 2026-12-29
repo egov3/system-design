@@ -87,9 +87,13 @@ export const MobileShortList: Story = {
 export const DesktopDisabled: Story = {
   args: { isDisabled: true, selected: "4" },
 };
+export const DesktopHint: Story = {
+  args: { hintText: "Регион, в котором находится нужный ЦОН" },
+};
 export const DesktopError: Story = {
   args: {
     selected: "0",
-    errorText: "В выбранном регионе нет ЦОНов. Выберите другой регион.",
+    isError: true,
+    hintText: "В выбранном регионе нет ЦОНов. Выберите другой регион.",
   },
 };

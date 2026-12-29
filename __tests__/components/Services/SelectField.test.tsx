@@ -47,8 +47,14 @@ describe("SelectField", () => {
     fireEvent.click(field);
     expect(screen.queryByTestId("SelectFieldModal_MODAL")).toBeNull();
   });
-  it("(4) Should link the error text to the field", () => {
-    render(<SelectField {...createProps()} errorText="Выберите регион" />);
+  it("(4) Should show the error text and link it to the field", () => {
+    render(
+      <SelectField
+        {...createProps()}
+        isError={true}
+        hintText="Выберите регион"
+      />,
+    );
     expect(
       screen.getByRole("button", { name: "Регион* Астана" }),
     ).toHaveAccessibleDescription("Выберите регион");

@@ -1,3 +1,19 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-self: stretch;
+  width: 100%;
+}
+
+.hintText {
+  color: var(--text-secondary);
+}
+
+.errorHint {
+  color: var(--text-error);
+}
+
 .selectContainer {
   display: flex;
   height: 56px;
