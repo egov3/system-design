@@ -4,7 +4,7 @@
 
 .panel {
   position: fixed;
-  z-index: 11;
+  z-index: 10;
   box-sizing: border-box;
   padding: 12px 16px;
   border-radius: 10px;

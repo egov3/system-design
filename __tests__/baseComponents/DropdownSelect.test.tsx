@@ -153,6 +153,7 @@ describe("DropdownSelect", () => {
 
     fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
     fireEvent.scroll(screen.getByTestId("DropdownSelect_PANEL"));
+    fireEvent.scroll(document);
 
     expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
 

@@ -69,15 +69,13 @@ export const DropdownSelect = ({
   };
 
   useLayoutEffect(() => {
-    if (!isOpen) return;
+    const wrapper = wrapperRef.current;
+    const panel = panelRef.current;
+    if (!wrapper || !panel) {
+      return;
+    }
 
     const updatePosition = () => {
-      const wrapper = wrapperRef.current;
-      const panel = panelRef.current;
-      if (!wrapper || !panel) {
-        return;
-      }
-
       const { top, bottom, left, width } = wrapper.getBoundingClientRect();
       const openUp =
         panel.offsetHeight > window.innerHeight - bottom &&
@@ -90,7 +88,11 @@ export const DropdownSelect = ({
     };
 
     const handleScroll = (event: Event) => {
-      if (panelRef.current?.contains(event.target as Node)) {
+      if (panel.contains(event.target as Node)) {
+        return;
+      }
+      if (event.target === document) {
+        updatePosition();
         return;
       }
       close();
