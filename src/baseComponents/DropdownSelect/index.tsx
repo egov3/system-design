@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -90,12 +89,19 @@ export const DropdownSelect = ({
       panel.style.bottom = openUp ? `${window.innerHeight - top - 8}px` : "";
     };
 
+    const handleScroll = (event: Event) => {
+      if (panelRef.current?.contains(event.target as Node)) {
+        return;
+      }
+      close();
+    };
+
     updatePosition();
-    window.addEventListener("scroll", updatePosition, true);
+    window.addEventListener("scroll", handleScroll, true);
     window.addEventListener("resize", updatePosition);
 
     return () => {
-      window.removeEventListener("scroll", updatePosition, true);
+      window.removeEventListener("scroll", handleScroll, true);
       window.removeEventListener("resize", updatePosition);
     };
   }, [isOpen]);
@@ -104,11 +110,7 @@ export const DropdownSelect = ({
     if (!isOpen) return;
 
     const handleOutsideClick = (event: MouseEvent) => {
-      const target = event.target as Node;
-      if (
-        !wrapperRef.current?.contains(target) &&
-        !panelRef.current?.contains(target)
-      ) {
+      if (!wrapperRef.current?.contains(event.target as Node)) {
         close();
       }
     };
@@ -147,64 +149,59 @@ export const DropdownSelect = ({
           setIsOpen(true);
         }}
       />
-      {isOpen &&
-        createPortal(
+      {isOpen && isWithSearch && (
+        <div
+          ref={panelRef}
+          className={joinClasses(styles.panel, styles.searchPanel)}
+          data-testid="DropdownSelect_PANEL"
+        >
           <div
-            ref={panelRef}
-            className={joinClasses(
-              styles.panel,
-              isWithSearch && styles.searchPanel,
-            )}
-            data-testid="DropdownSelect_PANEL"
+            className={styles.searchWrapper}
+            data-testid="DropdownSelect_SEARCH"
           >
-            {isWithSearch ? (
-              <>
-                <div
-                  className={styles.searchWrapper}
-                  data-testid="DropdownSelect_SEARCH"
-                >
-                  <SearchBar
-                    lang={lang}
-                    variant="base"
-                    loading={isLoading}
-                    debounceDelay={0}
-                    handleOnChange={setQuery}
-                  />
-                </div>
-                {!isLoading && filteredOptions.length > 0 ? (
-                  <div
-                    className={joinClasses(styles.list, styles.searchList)}
-                    data-testid="DropdownSelect_LIST"
-                  >
-                    <RadioGroup
-                      radioGroupItems={filteredOptions}
-                      selectedOption={selectedOption}
-                      setSelectedOption={handleSelect}
-                      name={name}
-                      legend={labelText}
-                    />
-                  </div>
-                ) : (
-                  <EmptyState
-                    className={styles.empty}
-                    description={emptyText}
-                  />
-                )}
-              </>
-            ) : (
-              <div className={styles.list}>
-                <RadioGroup
-                  radioGroupItems={options}
-                  selectedOption={selectedOption}
-                  setSelectedOption={handleSelect}
-                  name={name}
-                  legend={labelText}
-                />
-              </div>
-            )}
-          </div>,
-          document.body,
-        )}
+            <SearchBar
+              lang={lang}
+              variant="base"
+              loading={isLoading}
+              debounceDelay={0}
+              handleOnChange={setQuery}
+            />
+          </div>
+          {!isLoading && filteredOptions.length > 0 ? (
+            <div
+              className={joinClasses(styles.list, styles.searchList)}
+              data-testid="DropdownSelect_LIST"
+            >
+              <RadioGroup
+                radioGroupItems={filteredOptions}
+                selectedOption={selectedOption}
+                setSelectedOption={handleSelect}
+                name={name}
+                legend={labelText}
+              />
+            </div>
+          ) : (
+            <EmptyState className={styles.empty} description={emptyText} />
+          )}
+        </div>
+      )}
+      {isOpen && !isWithSearch && (
+        <div
+          ref={panelRef}
+          className={styles.panel}
+          data-testid="DropdownSelect_PANEL"
+        >
+          <div className={styles.list}>
+            <RadioGroup
+              radioGroupItems={options}
+              selectedOption={selectedOption}
+              setSelectedOption={handleSelect}
+              name={name}
+              legend={labelText}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -132,7 +132,9 @@ export const DropdownSelectInDialog: Story = {
       { label: "Нет", value: "no" },
     ],
   },
-  tags: ["!autodocs"],
+  parameters: {
+    docs: { story: { inline: false, height: "700px" } },
+  },
   render: (args) => (
     <Dialog
       lang={args.lang}

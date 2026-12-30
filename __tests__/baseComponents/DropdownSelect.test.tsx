@@ -147,4 +147,19 @@ describe("DropdownSelect", () => {
       `${window.innerHeight - top - 8}px`,
     );
   });
+
+  it("(9) Should close panel on outside scroll and keep it open on list scroll", () => {
+    renderDropdownSelect();
+
+    fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
+    fireEvent.scroll(screen.getByTestId("DropdownSelect_PANEL"));
+
+    expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
+
+    fireEvent.scroll(document.body);
+
+    expect(
+      screen.queryByTestId("DropdownSelect_PANEL"),
+    ).not.toBeInTheDocument();
+  });
 });
