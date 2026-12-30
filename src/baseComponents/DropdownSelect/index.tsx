@@ -73,8 +73,12 @@ export const DropdownSelect = ({
     if (!isOpen) return;
 
     const updatePosition = () => {
-      const wrapper = wrapperRef.current as HTMLDivElement;
-      const panel = panelRef.current as HTMLDivElement;
+      const wrapper = wrapperRef.current;
+      const panel = panelRef.current;
+      if (!wrapper || !panel) {
+        return;
+      }
+
       const { top, bottom, left, width } = wrapper.getBoundingClientRect();
       const openUp =
         panel.offsetHeight > window.innerHeight - bottom &&

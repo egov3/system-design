@@ -41,6 +41,10 @@ describe("DropdownSelect", () => {
     jest.clearAllMocks();
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it("(1) Should select option and close panel", () => {
     renderDropdownSelect();
 
@@ -127,21 +131,20 @@ describe("DropdownSelect", () => {
   it("(8) Should open panel above the trigger when there is no space below", () => {
     renderDropdownSelect();
 
+    const top = window.innerHeight - 100;
     screen.getByTestId("DropdownSelect_WRAPPER").getBoundingClientRect = () =>
       ({
-        top: window.innerHeight - 100,
+        top,
         bottom: window.innerHeight - 50,
       }) as DOMRect;
-    const offsetHeight = jest
+    jest
       .spyOn(HTMLElement.prototype, "offsetHeight", "get")
       .mockReturnValue(200);
 
     fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
 
     expect(screen.getByTestId("DropdownSelect_PANEL").style.bottom).toBe(
-      "92px",
+      `${window.innerHeight - top - 8}px`,
     );
-
-    offsetHeight.mockRestore();
   });
 });
