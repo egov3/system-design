@@ -13,7 +13,7 @@ import { joinClasses } from "~utils/joinClasses";
 import { BaseField } from "../BaseField";
 import styles from "../BaseField/BaseField.module.css";
 
-const TEXTAREA_MIN_HEIGHT = "24px";
+const TEXTAREA_MIN_HEIGHT = "20px";
 
 const resizeTextarea = (textarea: HTMLTextAreaElement) => {
   textarea.style.height = TEXTAREA_MIN_HEIGHT;
