@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import type { ILangProps } from "~interfaces/common";
 
@@ -45,6 +45,7 @@ export const DropdownSelect = ({
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const selectedLabel =
     options.find((option) => option.value === selectedOption)?.label ?? "";
 
@@ -66,6 +67,46 @@ export const DropdownSelect = ({
     setSelectedOption?.(value);
     close();
   };
+
+  useLayoutEffect(() => {
+    const wrapper = wrapperRef.current;
+    const panel = panelRef.current;
+    if (!wrapper || !panel) {
+      return;
+    }
+
+    const updatePosition = () => {
+      const { top, bottom, left, width } = wrapper.getBoundingClientRect();
+      const openUp =
+        panel.offsetHeight > window.innerHeight - bottom &&
+        top > window.innerHeight - bottom;
+
+      panel.style.left = `${left + 8}px`;
+      panel.style.width = `${width - 16}px`;
+      panel.style.top = openUp ? "" : `${bottom - 8}px`;
+      panel.style.bottom = openUp ? `${window.innerHeight - top - 8}px` : "";
+    };
+
+    const handleScroll = (event: Event) => {
+      if (panel.contains(event.target as Node)) {
+        return;
+      }
+      if (event.target === document) {
+        updatePosition();
+        return;
+      }
+      close();
+    };
+
+    updatePosition();
+    window.addEventListener("scroll", handleScroll, true);
+    window.addEventListener("resize", updatePosition);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -111,7 +152,11 @@ export const DropdownSelect = ({
         }}
       />
       {isOpen && isWithSearch && (
-        <div className={styles.searchPanel} data-testid="DropdownSelect_PANEL">
+        <div
+          ref={panelRef}
+          className={joinClasses(styles.panel, styles.searchPanel)}
+          data-testid="DropdownSelect_PANEL"
+        >
           <div
             className={styles.searchWrapper}
             data-testid="DropdownSelect_SEARCH"
@@ -143,7 +188,11 @@ export const DropdownSelect = ({
         </div>
       )}
       {isOpen && !isWithSearch && (
-        <div className={styles.panel} data-testid="DropdownSelect_PANEL">
+        <div
+          ref={panelRef}
+          className={styles.panel}
+          data-testid="DropdownSelect_PANEL"
+        >
           <div className={styles.list}>
             <RadioGroup
               radioGroupItems={options}

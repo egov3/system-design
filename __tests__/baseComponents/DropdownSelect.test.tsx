@@ -41,6 +41,10 @@ describe("DropdownSelect", () => {
     jest.clearAllMocks();
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it("(1) Should select option and close panel", () => {
     renderDropdownSelect();
 
@@ -122,5 +126,41 @@ describe("DropdownSelect", () => {
     fireEvent.keyDown(document, { key: "Enter" });
 
     expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
+  });
+
+  it("(8) Should open panel above the trigger when there is no space below", () => {
+    renderDropdownSelect();
+
+    const top = window.innerHeight - 100;
+    screen.getByTestId("DropdownSelect_WRAPPER").getBoundingClientRect = () =>
+      ({
+        top,
+        bottom: window.innerHeight - 50,
+      }) as DOMRect;
+    jest
+      .spyOn(HTMLElement.prototype, "offsetHeight", "get")
+      .mockReturnValue(200);
+
+    fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
+
+    expect(screen.getByTestId("DropdownSelect_PANEL").style.bottom).toBe(
+      `${window.innerHeight - top - 8}px`,
+    );
+  });
+
+  it("(9) Should close panel on outside scroll and keep it open on list scroll", () => {
+    renderDropdownSelect();
+
+    fireEvent.click(screen.getByTestId("SelectBoxModal_BUTTON"));
+    fireEvent.scroll(screen.getByTestId("DropdownSelect_PANEL"));
+    fireEvent.scroll(document);
+
+    expect(screen.getByTestId("DropdownSelect_PANEL")).toBeInTheDocument();
+
+    fireEvent.scroll(document.body);
+
+    expect(
+      screen.queryByTestId("DropdownSelect_PANEL"),
+    ).not.toBeInTheDocument();
   });
 });

@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from "@storybook/react-webpack5";
 import { useState } from "react";
 import { fn } from "storybook/internal/test";
 
-import { DropdownSelect } from "../../baseComponents";
+import { Dialog, DropdownSelect } from "../../baseComponents";
 import { CardWrapperItem } from "../CardWrapperItem";
 
 const options = [
@@ -122,4 +122,40 @@ export const DropdownSelectWithSearchLoading: Story = {
     isLoading: true,
   },
   render: (args) => <InteractiveDropdownSelect {...args} />,
+};
+
+export const DropdownSelectInDialog: Story = {
+  args: {
+    ...DropdownSelectDefault.args,
+    options: [
+      { label: "Да", value: "yes" },
+      { label: "Нет", value: "no" },
+    ],
+  },
+  parameters: {
+    docs: { story: { inline: false, height: "700px" } },
+  },
+  render: (args) => (
+    <Dialog
+      lang={args.lang}
+      size="M"
+      isAnimated={false}
+      isDividerBottom={true}
+      header={{ stepText: "Раздел 1 из 1", title: "Повышение температуры" }}
+      footerButtons={[{ text: "Далее", onClick: fn() }]}
+    >
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {["Температура", "Длительность", "Лекарства", "Обращение"].map(
+          (label) => (
+            <InteractiveDropdownSelect
+              key={label}
+              {...args}
+              labelText={label}
+              name={label}
+            />
+          ),
+        )}
+      </div>
+    </Dialog>
+  ),
 };
